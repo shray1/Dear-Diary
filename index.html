@@ -927,6 +927,142 @@
     font-size: 0.82em;
     margin: 10px 0 0;
   }
+
+  /* ── Reflections report — checkbox tracker (date range) ── */
+  .refl-range-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .refl-range-ctrl input[type="date"] { max-width: 165px; }
+  .refl-range-sep { color: var(--soft); }
+  .refl-range-presets { margin-left: 4px; }
+  .refl-range-presets .report-seg-btn { font-size: 0.82em; padding: 5px 10px; }
+
+  .refl-track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .refl-track-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+    background: #faf6ee;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.15s, border-color 0.15s;
+  }
+  .refl-track-tile:hover { background: #f3ede1; transform: translateY(-2px); }
+  .refl-track-tile.active {
+    background: #fffaf0;
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .refl-track-tile.empty { opacity: 0.62; }
+  .refl-track-emoji { font-size: 1.5em; line-height: 1; }
+  .refl-track-count { font-size: 1.7em; color: var(--accent); line-height: 1.1; }
+  .refl-track-title { color: var(--ink); font-size: 0.9em; }
+  .refl-track-sub { color: var(--soft); font-size: 0.76em; }
+  .refl-track-tile .refl-track-more {
+    color: var(--soft);
+    font-size: 0.72em;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .refl-track-summary {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background: #faf6ee;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.92em;
+    line-height: 1.7;
+  }
+
+  .refl-track-detail {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    background: #fffdf8;
+    padding: 14px 16px;
+  }
+  .refl-track-detail-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .refl-track-detail-title { flex: 1; min-width: 0; color: var(--accent); font-weight: bold; }
+  .refl-track-detail-sub { color: var(--soft); font-size: 0.85em; margin-top: 2px; font-weight: normal; }
+  .refl-track-close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--soft);
+    font-size: 1.1em;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .refl-track-close:hover { color: var(--accent); }
+
+  .refl-track-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 4px;
+  }
+  .refl-track-mchip {
+    background: #f6f1e7;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78em;
+    color: var(--ink);
+  }
+
+  .refl-track-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .refl-track-rdate { flex-shrink: 0; min-width: 132px; color: var(--soft); font-size: 0.85em; padding-top: 2px; }
+  .refl-track-rnote { flex: 1; min-width: 0; color: var(--ink); white-space: pre-line; line-height: 1.6; }
+  .refl-track-rnote.muted { color: var(--soft); font-style: italic; }
+  .refl-track-open {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.76em;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .refl-track-open:hover { background: #f3ede1; }
+
+  @media (max-width: 640px) {
+    .refl-track-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+    .refl-track-row { flex-wrap: wrap; gap: 6px; }
+    .refl-track-rdate { min-width: 0; width: 100%; }
+  }
   @media (max-width: 700px) {
     .book-page { padding: 20px 16px 14px; }
     .book-arrow { width: 34px; height: 34px; font-size: 1.2em; }
@@ -3864,6 +4000,24 @@
           <input type="checkbox" id="reflStarredOnly" onchange="toggleReflStarredOnly()">
           <span>★ starred only</span>
         </label>
+      </div>
+    </div>
+
+    <!-- Reflections checkbox tracker — date range -->
+    <div id="reportReflRangeRow" class="report-ctrl-row" style="display:none;">
+      <span class="report-ctrl-label">Range</span>
+      <div class="refl-range-ctrl">
+        <input type="date" id="reflFrom" onchange="setReflRange('from', this.value)" title="From date">
+        <span class="refl-range-sep">→</span>
+        <input type="date" id="reflTo" onchange="setReflRange('to', this.value)" title="To date">
+        <div class="report-seg refl-range-presets" id="reflRangePresets">
+          <button type="button" class="report-seg-btn" data-preset="7"     onclick="setReflRangePreset('7')">7d</button>
+          <button type="button" class="report-seg-btn" data-preset="30"    onclick="setReflRangePreset('30')">30d</button>
+          <button type="button" class="report-seg-btn" data-preset="90"    onclick="setReflRangePreset('90')">90d</button>
+          <button type="button" class="report-seg-btn" data-preset="month" onclick="setReflRangePreset('month')">This month</button>
+          <button type="button" class="report-seg-btn" data-preset="year"  onclick="setReflRangePreset('year')">This year</button>
+          <button type="button" class="report-seg-btn" data-preset="all"   onclick="setReflRangePreset('all')">All time</button>
+        </div>
       </div>
     </div>
   </div>
@@ -7165,7 +7319,11 @@ function initReportSelectors() {
     month:  now.getMonth(),        // 0–11
     weekIdx: defaultWeekIdx(now.getFullYear(), now.getMonth()),
     reflDate: null,                // Reflections book — current page (ISO date)
-    reflStarredOnly: false
+    reflStarredOnly: false,
+    reflFrom: null,                // Checkbox tracker — range start (ISO date)
+    reflTo:   null,                // Checkbox tracker — range end (ISO date)
+    reflPreset: '30',              // Which range preset is active ('' = custom)
+    reflFlag: null                 // Which flag's detailed view is open
   };
   renderReportControls();
 }
@@ -7219,6 +7377,7 @@ function renderReportControls() {
   show('reportWeekRow',  p === 'week');
   show('reportLast30Row', p === 'last30');
   show('reportReflRow',  p === 'reflections');
+  show('reportReflRangeRow', p === 'reflections');
 
   // Year label
   const yl = document.getElementById('reportYearLabel');
@@ -9062,6 +9221,7 @@ function updateReflectionControls() {
   if (di) di.value = reportState.reflDate || '';
   const so = document.getElementById('reflStarredOnly');
   if (so) so.checked = !!reportState.reflStarredOnly;
+  updateReflRangeControls();
 }
 
 function shiftReflectionPage(delta) {
@@ -9113,7 +9273,8 @@ function renderReflectionsBookReport(c) {
       + (reportState.reflStarredOnly
           ? 'No starred reflections yet — tap the ☆ next to any reflection to mark it.'
           : 'Nothing written yet. Fill in the Reflection section on the Today tab and it will show up here.')
-      + '</div></div>';
+      + '</div></div>'
+      + '<div id="reflTracker">' + renderReflectionTrackerHtml() + '</div>';
     return;
   }
 
@@ -9179,7 +9340,209 @@ function renderReflectionsBookReport(c) {
         + ' (starred ones also show in the Monthly report)</p>';
   html += '</div>';
 
+  html += '<div id="reflTracker">' + renderReflectionTrackerHtml() + '</div>';
+
   c.innerHTML = html;
+}
+
+/* ==========================================================================
+   REFLECTIONS — checkbox tracker (count the ⭐🍔🤒🚫💪 flags over a date range)
+   ========================================================================== */
+
+// Fill in a sensible default range the first time the tracker is rendered
+function ensureReflRange() {
+  if (!reportState.reflFrom || !reportState.reflTo) {
+    const end = new Date();
+    reportState.reflTo   = isoDate(end);
+    reportState.reflFrom = isoDate(addDays(end, -29));
+    reportState.reflPreset = '30';
+  }
+  // Tolerate a back-to-front range rather than showing nothing
+  if (reportState.reflFrom > reportState.reflTo) {
+    const t = reportState.reflFrom;
+    reportState.reflFrom = reportState.reflTo;
+    reportState.reflTo = t;
+  }
+  return { from: reportState.reflFrom, to: reportState.reflTo };
+}
+
+function updateReflRangeControls() {
+  const { from, to } = ensureReflRange();
+  const fi = document.getElementById('reflFrom');
+  const ti = document.getElementById('reflTo');
+  if (fi) fi.value = from;
+  if (ti) ti.value = to;
+  document.querySelectorAll('#reflRangePresets .report-seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.preset === reportState.reflPreset);
+  });
+}
+
+function setReflRange(which, value) {
+  if (!value) { updateReflRangeControls(); return; }
+  if (which === 'from') reportState.reflFrom = value; else reportState.reflTo = value;
+  reportState.reflPreset = '';
+  ensureReflRange();
+  updateReflRangeControls();
+  renderReflectionTracker();
+}
+
+function setReflRangePreset(preset) {
+  const today = new Date();
+  if (preset === 'all') {
+    const dates = Object.keys(getAllEntries()).sort();
+    reportState.reflFrom = dates.length ? dates[0] : isoDate(addDays(today, -29));
+    reportState.reflTo   = dates.length ? dates[dates.length - 1] : isoDate(today);
+  } else if (preset === 'month') {
+    reportState.reflFrom = isoDate(new Date(today.getFullYear(), today.getMonth(), 1));
+    reportState.reflTo   = isoDate(today);
+  } else if (preset === 'year') {
+    reportState.reflFrom = isoDate(new Date(today.getFullYear(), 0, 1));
+    reportState.reflTo   = isoDate(today);
+  } else {
+    reportState.reflFrom = isoDate(addDays(today, -(parseInt(preset, 10) - 1)));
+    reportState.reflTo   = isoDate(today);
+  }
+  reportState.reflPreset = preset;
+  updateReflRangeControls();
+  renderReflectionTracker();
+}
+
+// Open / close the detailed view for one flag
+function toggleReflFlagDetail(key) {
+  reportState.reflFlag = (reportState.reflFlag === key) ? null : key;
+  renderReflectionTracker();
+}
+
+function renderReflectionTracker() {
+  const el = document.getElementById('reflTracker');
+  if (el) el.innerHTML = renderReflectionTrackerHtml();
+}
+
+// Days in the range, inclusive of both ends
+function reflRangeDayCount(from, to) {
+  const a = new Date(from + 'T00:00:00'), b = new Date(to + 'T00:00:00');
+  return Math.round((b - a) / 86400000) + 1;
+}
+
+function formatReflRangeLabel(from, to) {
+  const a = formatBookDate(from), b = formatBookDate(to);
+  return a.full + ' → ' + b.full;
+}
+
+// Every date in [from, to] where this flag was checked, oldest → newest
+function getReflFlagHits(flag, from, to) {
+  const all = getAllEntries();
+  return Object.keys(all)
+    .filter(d => d >= from && d <= to && all[d] && all[d][flag.key])
+    .sort()
+    .map(d => ({ date: d, note: ((all[d][flag.textKey] || '').trim()) }));
+}
+
+function renderReflectionTrackerHtml() {
+  const { from, to } = ensureReflRange();
+  const span = reflRangeDayCount(from, to);
+  const hits = {};
+  REFLECTION_FLAGS.forEach(f => { hits[f.key] = getReflFlagHits(f, from, to); });
+
+  let html = '<div class="card">';
+  html += '<h2>📊 Reflection Tracker</h2>';
+  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">How often you ticked each daily reflection between '
+        + '<strong style="color:var(--ink);">' + esc(formatReflRangeLabel(from, to)) + '</strong> ('
+        + span + ' day' + (span === 1 ? '' : 's') + '). Tap any card to read every entry behind the count.</p>';
+
+  // The five counters
+  html += '<div class="refl-track-grid">';
+  REFLECTION_FLAGS.forEach(f => {
+    const n = hits[f.key].length;
+    const open = reportState.reflFlag === f.key;
+    const pct = span > 0 ? Math.round((n / span) * 100) : 0;
+    html += '<button type="button" class="refl-track-tile' + (open ? ' active' : '') + (n === 0 ? ' empty' : '') + '" '
+          + 'onclick="toggleReflFlagDetail(\'' + f.key + '\')" '
+          + 'title="' + esc(f.title) + ' — ' + n + ' of ' + span + ' days">';
+    html += '<span class="refl-track-emoji">' + f.emoji + '</span>';
+    html += '<span class="refl-track-count">' + n + '</span>';
+    html += '<span class="refl-track-title">' + f.title + '</span>';
+    html += '<span class="refl-track-sub">' + n + ' of ' + span + ' days · ' + pct + '%</span>';
+    html += '<span class="refl-track-more">' + (open ? 'Hide details' : (n ? 'View details' : 'Nothing logged')) + '</span>';
+    html += '</button>';
+  });
+  html += '</div>';
+
+  // Plain-English summary of the whole range
+  html += '<div class="refl-track-summary">';
+  REFLECTION_FLAGS.forEach(f => {
+    const n = hits[f.key].length;
+    html += '<div>' + f.emoji + ' You checked <strong>' + f.title + '</strong> '
+          + (n === 0 ? '<strong>no times</strong>' : '<strong>' + n + ' time' + (n === 1 ? '' : 's') + '</strong>')
+          + ' during this duration.</div>';
+  });
+  html += '</div>';
+
+  // Detailed view for the selected flag
+  const sel = REFLECTION_FLAGS.find(f => f.key === reportState.reflFlag);
+  if (sel) html += renderReflFlagDetailHtml(sel, hits[sel.key], from, to);
+
+  html += '</div>';
+  return html;
+}
+
+function renderReflFlagDetailHtml(flag, rows, from, to) {
+  let html = '<div class="refl-track-detail">';
+  html += '<div class="refl-track-detail-head">';
+  html += '<div class="refl-track-detail-title">' + flag.emoji + ' ' + flag.title
+        + '<div class="refl-track-detail-sub">Checked ' + rows.length + ' time' + (rows.length === 1 ? '' : 's')
+        + ' · ' + esc(formatReflRangeLabel(from, to)) + '</div></div>';
+  html += '<button type="button" class="refl-track-close" onclick="toggleReflFlagDetail(null)" title="Close">✕</button>';
+  html += '</div>';
+
+  if (rows.length === 0) {
+    html += '<div class="book-empty" style="padding:24px 0;">Never checked in this range.</div>';
+    html += '</div>';
+    return html;
+  }
+
+  // Month-by-month tally, so long ranges still read at a glance
+  const byMonth = {};
+  rows.forEach(r => {
+    const k = r.date.slice(0, 7);
+    byMonth[k] = (byMonth[k] || 0) + 1;
+  });
+  const months = Object.keys(byMonth).sort();
+  if (months.length > 1) {
+    html += '<div class="refl-track-months">';
+    months.forEach(k => {
+      const [y, m] = k.split('-');
+      html += '<span class="refl-track-mchip">' + MONTH_NAMES_SHORT[parseInt(m, 10) - 1] + ' ' + y
+            + ' · <strong>' + byMonth[k] + '</strong></span>';
+    });
+    html += '</div>';
+  }
+
+  rows.forEach(r => {
+    const d = formatBookDate(r.date);
+    html += '<div class="refl-track-row">';
+    html += '<div class="refl-track-rdate">' + d.weekday.slice(0, 3) + ' · ' + d.full + '</div>';
+    html += '<div class="refl-track-rnote' + (r.note ? '' : ' muted') + '">'
+          + (r.note ? esc(r.note) : 'Checked — no note written') + '</div>';
+    html += '<button type="button" class="refl-track-open" onclick="openReflectionPageFor(\'' + r.date + '\')" '
+          + 'title="Open this day in the Reflections book">Open page ›</button>';
+    html += '</div>';
+  });
+
+  html += '</div>';
+  return html;
+}
+
+// Jump the book above to a given day and scroll it into view
+function openReflectionPageFor(dateStr) {
+  if (reportState.reflStarredOnly) {
+    reportState.reflStarredOnly = false;
+    const so = document.getElementById('reflStarredOnly');
+    if (so) so.checked = false;
+  }
+  jumpReflectionDay(dateStr);
+  const stage = document.querySelector('#reportContent .book-stage');
+  if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // ← / → turn pages while the Reflections report is open
