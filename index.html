@@ -97,6 +97,27 @@
     background: linear-gradient(150deg, #5a8a5a 0%, #487048 100%);
     box-shadow: 0 5px 16px rgba(72, 112, 72, 0.4);
   }
+  /* "Death is Inevitable" countdown badge */
+  .mission-badge.death-badge {
+    background: linear-gradient(150deg, #4a4a52 0%, #343438 55%, #1f1f23 100%);
+    box-shadow: 0 5px 16px rgba(20, 20, 24, 0.42);
+    min-width: 132px;
+    padding: 10px 14px 9px;
+  }
+  .mission-badge.death-badge .m-title {
+    font-size: 0.54em;
+    letter-spacing: 1.1px;
+    white-space: nowrap;
+  }
+  .mission-badge.death-badge .m-day {
+    font-size: 1.6em;
+    letter-spacing: 0.8px;
+  }
+  .mission-badge.death-badge .m-sub {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.56em;
+  }
   @media (max-width: 680px) {
     .mission-badge {
       position: static;
@@ -3162,6 +3183,11 @@
     font-size: 1.2em;
     border-bottom-color: rgba(0,0,0,0.04);
   }
+  /* Keep the collapsed One-off Medicines header as quiet as the h2 it replaced */
+  #oneOffMedsToggle span:first-child {
+    color: var(--soft);
+    font-size: 1.2em;
+  }
 
   /* Two-column pairing on wide screens */
   .card-pair {
@@ -3784,7 +3810,7 @@
 <div class="container">
 
 <header class="app-header">
-  <div id="mission30" class="mission-badge" style="display:none;"></div>
+  <div id="deathCounter" class="mission-badge" style="display:none;" title="Days remaining until 22 October 2056"></div>
   <div class="header-title">
     <h1>Dear Diary</h1>
     <p class="subtitle">A daily reflection on the path to a Good Day, Good Week, Good Month</p>
@@ -3877,15 +3903,20 @@
 
   <!-- One-off Medicines (self-administered, not part of any course) -->
   <div class="card card-log" id="oneOffMedsCard">
-    <h2>🩹 One-off Medicines</h2>
-    <p style="color:var(--soft); margin-top:0; font-size:0.92em;">For medicines taken outside any tracked course — e.g. paracetamol for a fever, cough syrup for a cough.</p>
-    <div class="adhoc-med-input-row">
-      <input type="text" id="adHocMedName" placeholder="Medicine name (e.g. Paracetamol 500mg)"
-        onkeydown="if(event.key==='Enter'){event.preventDefault();addAdHocMed();}">
-      <input type="text" id="adHocMedReason" placeholder="Why? (e.g. Fever — optional)"
-        onkeydown="if(event.key==='Enter'){event.preventDefault();addAdHocMed();}">
-      <select id="adHocMedTime"></select>
-      <button class="secondary" onclick="addAdHocMed()" style="white-space:nowrap;">+ Add</button>
+    <button class="collapsible-toggle" id="oneOffMedsToggle" onclick="toggleOneOffMeds()" aria-expanded="false">
+      <span>🩹 One-off Medicines<span id="adHocMedCount" style="font-size:0.62em; color:var(--soft);"></span></span>
+      <span class="collapsible-icon">▸</span>
+    </button>
+    <div id="oneOffMedsBody" class="collapsible-body" style="display:none;">
+      <p style="color:var(--soft); margin-top:0; font-size:0.92em;">For medicines taken outside any tracked course — e.g. paracetamol for a fever, cough syrup for a cough.</p>
+      <div class="adhoc-med-input-row">
+        <input type="text" id="adHocMedName" placeholder="Medicine name (e.g. Paracetamol 500mg)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();addAdHocMed();}">
+        <input type="text" id="adHocMedReason" placeholder="Why? (e.g. Fever — optional)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();addAdHocMed();}">
+        <select id="adHocMedTime"></select>
+        <button class="secondary" onclick="addAdHocMed()" style="white-space:nowrap;">+ Add</button>
+      </div>
     </div>
     <div id="adHocMedsList" style="margin-top:12px;"></div>
   </div>
@@ -4841,41 +4872,32 @@ const MONTH_NAMES_FULL  = ['January','February','March','April','May','June','Ju
 const MONTH_NAMES_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAY_NAMES_SHORT   = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
-/* ---------- MISSION 30 ---------- */
-const MISSION_START = '2026-08-10';   // Day 1
-const MISSION_DAYS  = 10;
-const MISSION_TITLE = '🛡 Mission 10/30';
+/* ---------- DEATH IS INEVITABLE COUNTDOWN ---------- */
+const DEATH_DATE  = '2056-10-22';
+const DEATH_TITLE = '☠ Death is Inevitable';
 
-function renderMission30() {
-  const el = document.getElementById('mission30');
+function renderDeathCounter() {
+  const el = document.getElementById('deathCounter');
   if (!el) return;
-  const start = new Date(MISSION_START + 'T00:00:00');
+  const end   = new Date(DEATH_DATE + 'T00:00:00');
   const today = new Date(todayISO() + 'T00:00:00');
-  const diff  = Math.round((today - start) / 86400000);
+  const days  = Math.round((end - today) / 86400000);
 
-  let html, cls = 'mission-badge';
-  if (diff < 0) {
-    const n = -diff;
-    html = '<div class="m-title">' + MISSION_TITLE + '</div>'
-         + '<div class="m-day">Soon</div>'
-         + '<div class="m-sub">in ' + n + ' day' + (n === 1 ? '' : 's') + '</div>';
+  let html;
+  if (days > 0) {
+    html = '<div class="m-title">' + DEATH_TITLE + '</div>'
+         + '<div class="m-day">' + days.toLocaleString() + '</div>'
+         + '<div class="m-sub">day' + (days === 1 ? '' : 's') + ' left</div>';
+  } else if (days === 0) {
+    html = '<div class="m-title">' + DEATH_TITLE + '</div>'
+         + '<div class="m-day">0</div>'
+         + '<div class="m-sub">today</div>';
   } else {
-    const day = diff + 1;
-    if (day <= MISSION_DAYS) {
-      const pct = Math.round(day / MISSION_DAYS * 100);
-      html = '<div class="m-title">' + MISSION_TITLE + '</div>'
-           + '<div class="m-day">Day ' + day + '</div>'
-           + '<div class="m-sub">' + day + ' / ' + MISSION_DAYS + '</div>'
-           + '<div class="m-progress"><div class="m-progress-fill" style="width:' + pct + '%;"></div></div>';
-    } else {
-      cls += ' m-complete';
-      html = '<div class="m-title">' + MISSION_TITLE + '</div>'
-           + '<div class="m-day">✓</div>'
-           + '<div class="m-sub">Complete!</div>'
-           + '<div class="m-progress"><div class="m-progress-fill" style="width:100%;"></div></div>';
-    }
+    html = '<div class="m-title">' + DEATH_TITLE + '</div>'
+         + '<div class="m-day">0</div>'
+         + '<div class="m-sub">time is up</div>';
   }
-  el.className = cls;
+  el.className = 'mission-badge death-badge';
   el.innerHTML = html;
   el.style.display = 'inline-flex';
 }
@@ -5006,7 +5028,7 @@ function init() {
   renderTodayMedicines(todayISO());
   renderBirthdayReminders(todayISO());
   renderUpcomingEvents(todayISO());
-  renderMission30();
+  renderDeathCounter();
   renderDietPlan();
   refreshSocialCircleDatalist();
   // UI refresh: floating chip + section rail + "don't miss twice" banner
@@ -6908,13 +6930,36 @@ let currentGoals = [];
 let currentAdHocMeds = [];
 
 /* ── One-off (self-administered) medicines for today's entry ── */
+function isOneOffMedsOpen() {
+  const body = document.getElementById('oneOffMedsBody');
+  return !!body && body.style.display !== 'none';
+}
+
+/* Expand/collapse the "add a one-off medicine" form */
+function toggleOneOffMeds() {
+  toggleSection('oneOffMedsBody', 'oneOffMedsToggle');
+  renderAdHocMeds();
+  if (isOneOffMedsOpen()) {
+    const nameEl = document.getElementById('adHocMedName');
+    if (nameEl) nameEl.focus();
+  }
+}
+
 function renderAdHocMeds() {
-  const list = document.getElementById('adHocMedsList');
+  const list    = document.getElementById('adHocMedsList');
+  const countEl = document.getElementById('adHocMedCount');
+  if (countEl) countEl.textContent = currentAdHocMeds.length ? '  ·  ' + currentAdHocMeds.length + ' logged' : '';
   if (!list) return;
   if (!currentAdHocMeds.length) {
-    list.innerHTML = '<p class="adhoc-med-empty">No one-off medicines logged for this day.</p>';
+    // Nothing logged: only show the hint while the section is expanded,
+    // so a collapsed card stays a single tidy line.
+    list.innerHTML = isOneOffMedsOpen()
+      ? '<p class="adhoc-med-empty">No one-off medicines logged for this day.</p>'
+      : '';
+    list.style.marginTop = isOneOffMedsOpen() ? '12px' : '0';
     return;
   }
+  list.style.marginTop = '12px';
   let html = '';
   currentAdHocMeds.forEach((m, idx) => {
     html += '<div class="adhoc-med-item">';
