@@ -1343,34 +1343,18 @@
     font-style: italic;
     margin-top: 2px;
   }
-  .mind-stars {
-    display: inline-flex;
-    gap: 2px;
-    white-space: nowrap;
-  }
-  .mind-star {
-    font-size: 1.5em;
-    line-height: 1;
-    color: var(--line);
-    cursor: pointer;
-    user-select: none;
-    transition: color 0.12s, transform 0.12s;
-    display: inline-block;
-  }
-  .mind-star.on { color: #e6b800; }
-  .mind-star.hover { color: #e6c200; transform: scale(1.12); }
-  .mind-col-rating { min-width: 160px; }
-  .mind-col-total { width: 48px; }
-  .mind-total-badge {
-    font-size: 0.82em;
-    font-weight: bold;
-    color: var(--accent);
-    white-space: nowrap;
-  }
+  /* Yes / No for the day (replaced the 0–5 star rating on 2026-12-18) */
+  .mind-col-state { width: 96px; min-width: 86px; }
+  .mind-tog { justify-content: center; margin-right: 0; margin-top: 0; }
   .mind-table tbody tr:hover td { background: rgba(139,111,71,0.035); }
+  .mind-table tbody tr.checked   td,
+  .mind-table tbody tr.checked:hover   td { background: #f0f5ed; }
+  .mind-table tbody tr.marked-no td,
+  .mind-table tbody tr.marked-no:hover td { background: #fdf0ec; }
   @media (max-width: 600px) {
-    .mind-star { font-size: 1.35em; }
     .mind-table th, .mind-table td { padding: 7px 4px; }
+    .mind-col-state { width: 84px; min-width: 76px; }
+    .mind-tog { gap: 5px; }
   }
 
   /* ── Daily Goals ── */
@@ -3863,7 +3847,7 @@
 
   <div class="card card-core" id="sec-mind">
     <h2>Mind &amp; Self-Discipline</h2>
-    <p style="color:var(--soft); margin-top:0;">Rate how well you upheld each practice across the whole day — out of 5 stars.</p>
+    <p style="color:var(--soft); margin-top:0;">Did you uphold each practice today? Mark Yes or No.</p>
     <div id="mindSlotTable"></div>
   </div>
 
@@ -4506,25 +4490,27 @@ const DAILY_ITEMS = [
   { id: 'brushNight',    label: 'Brushed teeth at night', hint: 'A small discipline that protects the day from carrying over', retired: true, retiredOn: '2026-12-18' },
   { id: 'lightsOff11',   label: 'Lights off at 11 PM', hint: 'Only baby-related tasks allowed after 11 PM — protect your sleep', retired: true, retiredOn: '2026-12-18' },
 
-  // ── Mind & Self-Discipline (slot-rated — see separate table card) ──
-  { id: 'noAnger',    section: 'Mind & Self-Discipline', label: 'Anger Management', rateOnly: true, mindSlot: true },
-  { id: 'stayHappy',  label: 'Stay Happy, Bindaas & Nischint', hint: 'Khush reh kar apna karam bhogo. Accha hai toh Malik ka shukrana karo, bura hai toh maafi mango', rateOnly: true, mindSlot: true },
-  { id: 'nsfwFree',   label: 'Treat all ladies as mothers, sisters & daughters', rateOnly: true, mindSlot: true },
-  { id: 'noIllSpeak', label: 'Observe qualities in others & speak positive about others', hint: 'Do not ill-speak about anyone', rateOnly: true, mindSlot: true },
-  { id: 'chillSmile', label: 'Enjoy a Big Smile while interacting with others', rateOnly: true, mindSlot: true },
-  { id: 'spokeLess',  label: 'Speak Less, Listen More', hint: 'Encourage others to talk about themselves', rateOnly: true, mindSlot: true },
-  { id: 'forgave',    label: 'Forgive & Forget', rateOnly: true, mindSlot: true },
-  { id: 'crackJoke',  label: 'Did you laugh & made others laugh? 😂', rateOnly: true, mindSlot: true },
-  { id: 'sayNoCommit', label: 'I learnt to say no, and commit', hint: 'Depth in a few commitments beats shallow involvement in many', rateOnly: true, mindSlot: true },
-  { id: 'dontTalkMoney', label: 'Don\'t talk money', hint: 'Kept conversations off finances — wealth, prices, debts, salaries', rateOnly: true, mindSlot: true },
-  { id: 'matchEnergy', label: 'Speak less and show less excitement to people who don\'t reciprocate your energy', rateOnly: true, mindSlot: true },
-  { id: 'grateful',      label: 'Practiced gratitude', rateOnly: true, mindSlot: true },
-  { id: 'apologized',  label: 'I admitted my mistakes fast & openly', hint: 'It disarms people and builds trust', rateOnly: true, mindSlot: true },
-  { id: 'treatWithDignity', label: 'I treat every person with dignity and I give people a good reputation to live up to', rateOnly: true, mindSlot: true },
-  { id: 'noFlatWrong',      label: 'Be Diplomatic & Don\'t Argue with Anyone', hint: 'Call attention to your point indirectly, do not flatly contradict', rateOnly: true, mindSlot: true },
+  // ── Mind & Self-Discipline (Yes/No for the whole day — see separate table card) ──
+  { id: 'noAnger',    section: 'Mind & Self-Discipline', label: 'Anger Management', mindSlot: true },
+  { id: 'stayHappy',  label: 'Stay Happy, Bindaas & Nischint', hint: 'Khush reh kar apna karam bhogo. Accha hai toh Malik ka shukrana karo, bura hai toh maafi mango', mindSlot: true },
+  { id: 'nsfwFree',   label: 'Treat all ladies as mothers, sisters & daughters', mindSlot: true },
+  { id: 'noIllSpeak', label: 'Observe qualities in others & speak positive about others', hint: 'Do not ill-speak about anyone', mindSlot: true },
+  { id: 'chillSmile', label: 'Enjoy a Big Smile while interacting with others', mindSlot: true },
+  { id: 'spokeLess',  label: 'Speak Less, Listen More', hint: 'Encourage others to talk about themselves', mindSlot: true },
+  { id: 'forgave',    label: 'Forgive & Forget', mindSlot: true },
+  { id: 'crackJoke',  label: 'Did you laugh & made others laugh? 😂', mindSlot: true },
+  { id: 'sayNoCommit', label: 'I learnt to say no, and commit', hint: 'Depth in a few commitments beats shallow involvement in many', mindSlot: true },
+  { id: 'dontTalkMoney', label: 'Don\'t talk money', hint: 'Kept conversations off finances — wealth, prices, debts, salaries', mindSlot: true },
+  { id: 'matchEnergy', label: 'Speak less and show less excitement to people who don\'t reciprocate your energy', mindSlot: true },
+  { id: 'grateful',      label: 'Practiced gratitude', mindSlot: true },
+  { id: 'apologized',  label: 'I admitted my mistakes fast & openly', hint: 'It disarms people and builds trust', mindSlot: true },
+  { id: 'treatWithDignity', label: 'I treat every person with dignity and I give people a good reputation to live up to', mindSlot: true },
+  { id: 'noFlatWrong',      label: 'Be Diplomatic & Don\'t Argue with Anyone', hint: 'Call attention to your point indirectly, do not flatly contradict', mindSlot: true },
 ];
 
-// Time slots for the Mind & Self-Discipline star table (5 slots → max 5 stars)
+// Legacy time slots — the Mind table used per-slot ticks, then a 0–5 star
+// rating, and since 2026-12-18 a plain Yes/No for the whole day. Kept only so
+// old entries (entry.mindSlots) can still be read back. See mindStateOf().
 const MIND_SLOTS = [
   { id: 0, label: '7–10 AM' },
   { id: 1, label: '10 AM–1 PM' },
@@ -4532,7 +4518,7 @@ const MIND_SLOTS = [
   { id: 3, label: '4–7 PM' },
   { id: 4, label: '7–10 PM' }
 ];
-// Convenience accessor for the slot-rated Mind & Self-Discipline practices
+// Convenience accessor for the Mind & Self-Discipline practices
 function getMindItems() { return DAILY_ITEMS.filter(i => i.mindSlot); }
 // Fast id → item lookup
 const DAILY_ITEM_MAP = {};
@@ -4609,7 +4595,7 @@ function applyMindPractices() {
   }
   if (insertAt > DAILY_ITEMS.length) insertAt = DAILY_ITEMS.length;
   const newItems = list.map((p, idx) => {
-    const item = { id: p.id, label: p.label, rateOnly: true, mindSlot: true };
+    const item = { id: p.id, label: p.label, mindSlot: true };
     if (p.hint) item.hint = p.hint;
     if (idx === 0) item.section = 'Mind & Self-Discipline';
     return item;
@@ -4872,11 +4858,11 @@ function updateDaySummaryChip() {
   try {
     const entry = readForm();
     if (!entry || !entry.date) { chip.classList.remove('show'); return; }
-    // "Practices done" only counts yes/no-style practices (excludes rate-only items
-    // like Anger Management and NSFW Free, since those are self-ratings not binary acts).
+    // "Practices done" counts the Body & Rhythm practices only — the Mind &
+    // Self-Discipline table is its own card and is counted separately.
     let done = 0, total = 0;
     DAILY_ITEMS.forEach(i => {
-      if (i.rateOnly || i.retired) return;   // retired practices aren't tracked anymore
+      if (i.mindSlot || i.retired) return;   // retired practices aren't tracked anymore
       total++;
       if (entry.daily && entry.daily[i.id] === true) done++;
     });
@@ -4891,25 +4877,20 @@ function updateDaySummaryChip() {
    Surfaces yesterday's missed daily practices with streak counters, and
    updates live as the user marks them as done today. */
 
-// A "miss" for a yes/no practice = explicit "No" was clicked yesterday.
-// A "miss" for a rate-only practice (e.g. Anger Mgmt, NSFW Free) = rating 1.
+// A "miss" = explicit "No" was clicked yesterday. Mind & Self-Discipline
+// practices are Yes/No too now, so they go through mindStateOf, which also
+// reads back the days they were still rated out of 5.
 // Unfilled days don't count — could just mean "didn't journal".
 function _practiceMissedOn(item, entry) {
   if (!entry || !entry.daily) return false;
-  if (item.rateOnly) {
-    const r = (entry.daily[item.id + 'Rating']) || 0;
-    return r > 0 && r <= 1;
-  }
+  if (item.mindSlot) return mindStateOf(entry, item.id) === 'no';
   return !!(entry.dailyNo && entry.dailyNo[item.id]);
 }
 
-// Same but for "recovered today" — practice marked Yes (or rateOnly rated ≥ 3)
+// Same but for "recovered today" — practice marked Yes
 function _practiceRecoveredOn(item, entry) {
   if (!entry || !entry.daily) return false;
-  if (item.rateOnly) {
-    const r = (entry.daily[item.id + 'Rating']) || 0;
-    return r >= 3;
-  }
+  if (item.mindSlot) return mindStateOf(entry, item.id) === 'yes';
   return entry.daily[item.id] === true;
 }
 
@@ -5744,7 +5725,7 @@ function renderMindManager() {
 
   let html = '<div class="card">';
   html += '<h2>🧠 Manage Mind &amp; Self-Discipline Practices</h2>';
-  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">Add, edit, remove and reorder the practices in the Mind &amp; Self-Discipline slot table on the Today tab. The order here is the order they appear there.</p>';
+  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">Add, edit, remove and reorder the practices in the Mind &amp; Self-Discipline table on the Today tab. The order here is the order they appear there.</p>';
 
   // Add form
   html += '<div class="mind-add-row">';
@@ -5789,7 +5770,7 @@ function mindGenId() { return 'mind_' + Date.now() + '_' + Math.floor(Math.rando
 function refreshAfterMindChange() {
   applyMindPractices();
   buildMindSlotTable();
-  loadEntry();          // re-fill the Today form's mind stars from the saved entry
+  loadEntry();          // re-fill the Today form's mind Yes/No marks from the saved entry
   renderMindManager();
 }
 
@@ -5851,26 +5832,22 @@ function buildMindSlotTable() {
 
   let html = '<div class="mind-table-wrap"><table class="mind-table"><thead><tr>';
   html += '<th class="mind-col-practice">Practice</th>';
-  html += '<th class="mind-col-rating">Rating (out of 5)</th>';
-  html += '<th class="mind-col-total">★</th>';
+  html += '<th class="mind-col-state">Did you?</th>';
   html += '</tr></thead><tbody>';
 
   items.forEach(item => {
-    html += '<tr id="mindrow_' + item.id + '">';
+    // id="pitem_…" so setPracticeState, scrollToPractice and the "don't miss
+    // twice" chips treat these exactly like the Body & Rhythm practices.
+    html += '<tr id="pitem_' + item.id + '" class="mind-row">';
     html += '<td class="mind-col-practice"><div class="mind-practice-label">' + esc(item.label);
     if (item.hint) html += '<span class="mind-hint">' + esc(item.hint) + '</span>';
     html += '</div></td>';
-    html += '<td class="mind-col-rating">';
-    html += '<span class="mind-stars" id="mindstars_' + item.id + '" data-rating="0" '
-          + 'onmouseleave="hoverMindStars(\'' + item.id + '\',0)">';
-    for (let v = 1; v <= 5; v++) {
-      html += '<span class="mind-star" data-val="' + v + '" '
-            + 'onclick="clickMindStar(\'' + item.id + '\',' + v + ')" '
-            + 'onmouseover="hoverMindStars(\'' + item.id + '\',' + v + ')" '
-            + 'title="' + esc(item.label) + ' — ' + v + ' / 5">★</span>';
-    }
-    html += '</span></td>';
-    html += '<td><span class="mind-total-badge" id="mindtotal_' + item.id + '">0/5</span></td>';
+    html += '<td class="mind-col-state"><div class="ptog-wrap mind-tog">'
+          + '<button type="button" class="ptog-btn ptog-yes" id="ptog_yes_' + item.id + '" '
+          +   'title="Yes — upheld today" onclick="clickMindToggle(\'' + item.id + '\',\'yes\')">✓</button>'
+          + '<button type="button" class="ptog-btn ptog-no" id="ptog_no_' + item.id + '" '
+          +   'title="No — slipped today" onclick="clickMindToggle(\'' + item.id + '\',\'no\')">✗</button>'
+          + '</div></td>';
     html += '</tr>';
   });
 
@@ -5878,47 +5855,30 @@ function buildMindSlotTable() {
   el.innerHTML = html;
 }
 
-// Click star N: set rating to N, or clear down to N-1 if it was already N
-function clickMindStar(itemId, val) {
-  const cur = getMindRating(itemId);
-  setMindRating(itemId, val === cur ? val - 1 : val);
+// Tap Yes / No in the Mind table — tapping the active one clears it back to unfilled
+function clickMindToggle(itemId, want) {
+  const btn = document.getElementById('ptog_' + want + '_' + itemId);
+  if (!btn) return;
+  setPracticeState(itemId, btn.classList.contains('active') ? null : want);
   debounce(autosave, 600)();
 }
 
-// Preview the rating on hover (upTo = 0 restores the committed rating)
-function hoverMindStars(itemId, upTo) {
-  const wrap = document.getElementById('mindstars_' + itemId);
-  if (!wrap) return;
-  const eff = upTo || (parseInt(wrap.dataset.rating) || 0);
-  wrap.querySelectorAll('.mind-star').forEach(s => {
-    s.classList.toggle('hover', parseInt(s.dataset.val) <= eff);
-  });
-}
-
-function paintMindStars(itemId, rating) {
-  const wrap = document.getElementById('mindstars_' + itemId);
-  if (!wrap) return;
-  wrap.querySelectorAll('.mind-star').forEach(s => {
-    s.classList.toggle('on', parseInt(s.dataset.val) <= rating);
-  });
-}
-
-// Read a Mind item's whole-day rating (0–5) from the table DOM
-function getMindRating(itemId) {
-  const wrap = document.getElementById('mindstars_' + itemId);
-  return wrap ? (parseInt(wrap.dataset.rating) || 0) : 0;
-}
-
-// Set a Mind item's rating and repaint stars + badge (no autosave)
-function setMindRating(itemId, rating) {
-  const wrap = document.getElementById('mindstars_' + itemId);
-  if (!wrap) return;
-  rating = Math.max(0, Math.min(5, parseInt(rating) || 0));
-  wrap.dataset.rating = rating;
-  paintMindStars(itemId, rating);
-  hoverMindStars(itemId, 0);
-  const badge = document.getElementById('mindtotal_' + itemId);
-  if (badge) badge.textContent = rating + '/5';
+// A Mind practice's state for a saved entry: 'yes' | 'no' | null (not filled).
+// Mind practices were a 0–5 star rating (and before that per-slot ticks) until
+// 2026-12-18. Older entries are read back here: 3+ stars counts as a Yes,
+// 1–2 as a No, 0 or missing as not filled.
+function mindStateOf(entry, itemId) {
+  if (!entry) return null;
+  if (entry.daily && entry.daily[itemId] === true) return 'yes';
+  if (entry.dailyNo && entry.dailyNo[itemId]) return 'no';
+  let r = entry.daily && entry.daily[itemId + 'Rating'];
+  if ((r === undefined || r === null) && entry.mindSlots && entry.mindSlots[itemId]) {
+    r = entry.mindSlots[itemId].filter(Boolean).length;
+  }
+  r = parseInt(r) || 0;
+  if (r >= 3) return 'yes';
+  if (r >= 1) return 'no';
+  return null;
 }
 
 function setPracticeState(id, state) {
@@ -6191,8 +6151,12 @@ function readForm() {
       return;
     }
     if (i.mindSlot) {
-      // Mind item: single whole-day rating out of 5
-      entry.daily[i.id + 'Rating'] = getMindRating(i.id);
+      // Mind item: a plain Yes / No for the whole day, stored like every other
+      // yes/no practice (was a 0–5 rating until 2026-12-18)
+      const my = document.getElementById('ptog_yes_' + i.id);
+      const mn = document.getElementById('ptog_no_' + i.id);
+      entry.daily[i.id] = !!(my && my.classList.contains('active'));
+      if (mn && mn.classList.contains('active')) entry.dailyNo[i.id] = true;
       return;
     }
     if (i.rateOnly) {
@@ -6388,15 +6352,9 @@ function writeForm(entry) {
   }
   DAILY_ITEMS.forEach(i => {
     if (i.mindSlot) {
-      // Restore the whole-day rating. Prefer the saved Rating (old entries already
-      // stored it as the count of starred slots); else derive from legacy slots/boolean.
-      let r = entry.daily && entry.daily[i.id + 'Rating'];
-      if (r === undefined || r === null) {
-        const slots = entry.mindSlots && entry.mindSlots[i.id];
-        if (slots) r = slots.filter(Boolean).length;
-        else r = (entry.daily && entry.daily[i.id] === true) ? 5 : 0;
-      }
-      setMindRating(i.id, r);
+      // Yes / No for the day — mindStateOf also maps the old star ratings
+      // (and the even older per-slot ticks) onto Yes / No.
+      setPracticeState(i.id, mindStateOf(entry, i.id));
       return;
     }
     if (i.rateOnly) {
@@ -7345,7 +7303,7 @@ function updateStreakBadges(refDateStr) {
   refDateStr = refDateStr || (dateEl && dateEl.value) || todayISO();
   const all = getAllEntries();
   DAILY_ITEMS.forEach(i => {
-    if (i.mindSlot || i.rateOnly) return;    // Body & Rhythm yes/no practices only
+    if (i.mindSlot) return;    // Body & Rhythm practices only — the Mind table has no badges
     const badge = document.getElementById('streak_' + i.id);
     if (!badge) return;
     const s = practiceStreak(i.id, refDateStr, all);
@@ -7646,7 +7604,7 @@ function renderDayReport(c) {
   html += '<h3 style="margin-top:18px;">Practices</h3>';
   DAILY_ITEMS.forEach(item => {
     if (item.retired) return;
-    if (item.rateOnly) return;                       // listed separately below
+    if (item.mindSlot) return;                       // listed separately below
     if (!isPracticeApplicable(item, entry, dateStr)) return;
     const isYes = entry.daily && entry.daily[item.id] === true;
     const isNo  = entry.dailyNo && entry.dailyNo[item.id];
@@ -7665,15 +7623,18 @@ function renderDayReport(c) {
           + '</div>';
   });
 
-  const mindItems = DAILY_ITEMS.filter(i => i.rateOnly && !i.retired);
+  const mindItems = DAILY_ITEMS.filter(i => i.mindSlot && !i.retired);
   if (mindItems.length) {
     html += '<h3 style="margin-top:18px;">Mind &amp; Self-Discipline</h3>';
     mindItems.forEach(item => {
-      let rating = entry.daily && entry.daily[item.id + 'Rating'];
-      if (rating === undefined || rating === null) rating = (entry.daily && entry.daily[item.id] === true) ? 5 : 0;
-      html += '<div style="display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
-            + '<span>' + esc(item.label) + '</span>'
-            + '<span style="color:#e6b84a; white-space:nowrap;">' + '★'.repeat(rating) + '<span style="color:var(--line);">' + '★'.repeat(5 - rating) + '</span></span>'
+      const state = mindStateOf(entry, item.id);
+      const stateIcon = state === 'yes'
+        ? '<span title="Upheld" style="color:var(--good);font-size:1em;margin-right:6px;">✓</span>'
+        : state === 'no'
+          ? '<span title="Slipped" style="color:#c0552a;font-size:1em;margin-right:6px;">✗</span>'
+          : '<span title="Not filled" style="color:var(--soft);font-size:1em;margin-right:6px;">?</span>';
+      html += '<div style="padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
+            + stateIcon + esc(item.label)
             + '</div>';
     });
   }
@@ -7759,21 +7720,15 @@ function renderPracticeTrackerHtml(dayResults, allEntries) {
         html += '<td><span class="pt-no-entry">—</span></td>';
         return;
       }
-      if (item.rateOnly) {
-        const rating = (entry.daily && entry.daily[item.id + 'Rating']) || 0;
-        const filled = '★'.repeat(rating);
-        const empty  = '★'.repeat(5 - rating);
-        if (rating === 0) {
-          html += '<td><span class="pt-no-entry">☆</span></td>';
-        } else {
-          html += '<td><span class="pt-stars" title="' + rating + '/5">'
-                + '<span style="color:#e6b84a;">' + filled + '</span>'
-                + '<span style="color:var(--line);">' + empty + '</span>'
-                + '</span></td>';
-        }
-      } else {
-        const isYes = entry.daily && entry.daily[item.id] === true;
-        const isNo  = entry.dailyNo && entry.dailyNo[item.id];
+      {
+        // Mind practices read through mindStateOf so days logged under the old
+        // star rating still show a ✓ / ✗ here.
+        const isYes = item.mindSlot
+          ? mindStateOf(entry, item.id) === 'yes'
+          : !!(entry.daily && entry.daily[item.id] === true);
+        const isNo  = item.mindSlot
+          ? mindStateOf(entry, item.id) === 'no'
+          : !!(entry.dailyNo && entry.dailyNo[item.id]);
         if (isYes) {
           html += '<td><span class="pt-yes" title="Done">✓</span></td>';
         } else if (isNo) {
@@ -9054,7 +9009,7 @@ function renderLast30DaysReport(c) {
 
   // Practice completion rate over 30 days
   const practiceStats = {};
-  DAILY_ITEMS.filter(i => !i.mindSlot && !i.rateOnly && !i.retired).forEach(item => {
+  DAILY_ITEMS.filter(i => !i.mindSlot && !i.retired).forEach(item => {
     let done = 0, applicable = 0;
     dayResults.forEach(d => {
       if (!d.hasEntry) return;
