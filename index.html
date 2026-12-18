@@ -4084,6 +4084,40 @@
              style="display:none; margin-top:8px;">
     </div>
 
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="wakeSunriseChk" style="width:16px; height:16px; cursor:pointer;" onchange="autosave()">
+        <span>🌄 Did you wake up before sunrise?</span>
+      </label>
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="sleepAmountChk" style="width:16px; height:16px; cursor:pointer;" onchange="onSleepAmountToggle()">
+        <span>😴 How much did you sleep?</span>
+      </label>
+      <input type="text" id="sleepAmountText" placeholder="e.g. 7h 30m — slept deep, woke up once, needed a nap…"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="leisureChk" style="width:16px; height:16px; cursor:pointer;" onchange="onLeisureToggle()">
+        <span>🎬 What did you do for leisure?</span>
+      </label>
+      <input type="text" id="leisureText" placeholder="e.g. Read a book, watched a film, went for a walk, played a game…"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="familyTimeChk" style="width:16px; height:16px; cursor:pointer;" onchange="onFamilyTimeToggle()">
+        <span>👨‍👩‍👧 Did you spend time with family?</span>
+      </label>
+      <input type="text" id="familyTimeText" placeholder="Who did you spend time with, and what did you do together?"
+             style="display:none; margin-top:8px;">
+    </div>
+
     <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--line);">
       <button class="collapsible-toggle reflection-optional-toggle" id="reflectionOptToggle"
               onclick="toggleSection('reflectionOptBody','reflectionOptToggle')" aria-expanded="false">
@@ -4572,8 +4606,9 @@
 /* ---------- DATA MODEL ---------- */
 const DAILY_ITEMS = [
   // ── Body & Rhythm ──
-  { id: 'wakeSunrise',        section: 'Body & Rhythm', label: 'Woke up before sunrise', noReason: true },
-  { id: 'sumiranPapaji', label: 'Sumiran (2 mins) for Papaji\'s Health' },
+  // 'wakeSunrise' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
+  // past records stay in entry.daily.wakeSunrise and still count in the Reflection Tracker.
+  { id: 'sumiranPapaji',      section: 'Body & Rhythm', label: 'Sumiran (2 mins) for Papaji\'s Health' },
   { id: 'greetSeniors', label: 'Greet & Kiss Senior Members in the Family' },
   { id: 'morningWalk',        label: 'Morning walk or jogging', subratings: [
     { id: 'suryanamaskar', title: 'Suryanamaskar', starLabels: ['', '1', '2', '3', '4', '5'] },
@@ -4690,7 +4725,7 @@ const TIME_SLOTS = (() => {
 /* ---------- SCORING ---------- */
 // Default daily practice weights — sum to 100
 const DEFAULT_DAILY_SCORING = {
-  wakeSunrise:        { weight: 6 },
+  // wakeSunrise moved to the Daily Reflection 2026-12-18 — no longer scored.
   sumiranPapaji:      { weight: 3 },
   greetSeniors:       { weight: 3 },
   morningWalk:        { weight: 6, subratings: { suryanamaskar: 3, pranayam: 3 } },
@@ -5823,8 +5858,8 @@ function buildWaterRowCard() {
 // DAILY_ITEMS, so the day still reads roughly top-to-bottom in time order.
 const PRACTICE_GROUPS = [
   { key: 'morning', title: 'Morning Rise', icon: '🌄',
-    sub: 'How the day began — before sunrise, remembrance, respect',
-    ids: ['wakeSunrise', 'sumiranPapaji', 'greetSeniors'] },
+    sub: 'How the day began — remembrance & respect',
+    ids: ['sumiranPapaji', 'greetSeniors'] },
   { key: 'sunday', title: 'Sunday Grooming & Care', icon: '🧼',
     sub: 'Weekly upkeep — kept for the Sunday it belongs to',
     ids: ['trimNailsCut', 'takeSupplements'] },
@@ -5848,7 +5883,6 @@ const PRACTICE_GROUPS = [
     ids: ['noMilkBeforeSleep', 'brushNight', 'lightsOff11'] }
 ];
 const PRACTICE_CELL_META = {
-  wakeSunrise:       { name: 'Before Sunrise',  icon: '🌄' },
   sumiranPapaji:     { name: 'Sumiran · Papaji', icon: '🙏' },
   greetSeniors:      { name: 'Greet Elders',    icon: '🙇' },
   trimNailsCut:      { name: 'Trim & Nails',    icon: '✂️' },
@@ -6476,6 +6510,13 @@ function readForm() {
     nsfwSlipText: (() => { const el = document.getElementById('nsfwSlipText'); return el ? el.value.trim() : ''; })(),
     sixPack: (() => { const el = document.getElementById('sixPackChk'); return !!(el && el.checked); })(),
     sixPackText: (() => { const el = document.getElementById('sixPackText'); return el ? el.value.trim() : ''; })(),
+    wakeSunrise: (() => { const el = document.getElementById('wakeSunriseChk'); return !!(el && el.checked); })(),
+    sleepAmount: (() => { const el = document.getElementById('sleepAmountChk'); return !!(el && el.checked); })(),
+    sleepAmountText: (() => { const el = document.getElementById('sleepAmountText'); return el ? el.value.trim() : ''; })(),
+    leisure: (() => { const el = document.getElementById('leisureChk'); return !!(el && el.checked); })(),
+    leisureText: (() => { const el = document.getElementById('leisureText'); return el ? el.value.trim() : ''; })(),
+    familyTime: (() => { const el = document.getElementById('familyTimeChk'); return !!(el && el.checked); })(),
+    familyTimeText: (() => { const el = document.getElementById('familyTimeText'); return el ? el.value.trim() : ''; })(),
     yesNotes: (() => {
       const notes = {};
       DAILY_ITEMS.filter(i => i.yesNote).forEach(i => {
@@ -6662,6 +6703,45 @@ function writeForm(entry) {
       spChk.checked = isMarked;
       spTxt.value = entry.sixPackText || '';
       spTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Woke up before sunrise — reflection checkbox (was a scored daily practice
+  // until 2026-12-18, so fall back to the old entry.daily record for past days)
+  {
+    const wsChk = document.getElementById('wakeSunriseChk');
+    if (wsChk) wsChk.checked = isWakeSunriseOn(entry);
+  }
+  // Sleep amount
+  {
+    const slChk = document.getElementById('sleepAmountChk');
+    const slTxt = document.getElementById('sleepAmountText');
+    if (slChk && slTxt) {
+      const isMarked = entry.sleepAmount === true;
+      slChk.checked = isMarked;
+      slTxt.value = entry.sleepAmountText || '';
+      slTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Leisure
+  {
+    const leChk = document.getElementById('leisureChk');
+    const leTxt = document.getElementById('leisureText');
+    if (leChk && leTxt) {
+      const isMarked = entry.leisure === true;
+      leChk.checked = isMarked;
+      leTxt.value = entry.leisureText || '';
+      leTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Family time
+  {
+    const fmChk = document.getElementById('familyTimeChk');
+    const fmTxt = document.getElementById('familyTimeText');
+    if (fmChk && fmTxt) {
+      const isMarked = entry.familyTime === true;
+      fmChk.checked = isMarked;
+      fmTxt.value = entry.familyTimeText || '';
+      fmTxt.style.display = isMarked ? '' : 'none';
     }
   }
   DAILY_ITEMS.forEach(i => {
@@ -8113,13 +8193,17 @@ function renderDayReport(c) {
 
   // Reflection
   const madeHappyNote = (entry.yesNotes && entry.yesNotes.madeHappy) || entry.kindness || '';
-  if (entry.actual || entry.grateful || entry.helped || entry.lesson || madeHappyNote || entry.apology || entry.specialEvent || entry.outsideFood || entry.unwell || entry.nsfwSlip || entry.sixPack) {
+  if (entry.actual || entry.grateful || entry.helped || entry.lesson || madeHappyNote || entry.apology || entry.specialEvent || entry.outsideFood || entry.unwell || entry.nsfwSlip || entry.sixPack || isWakeSunriseOn(entry) || entry.sleepAmount || entry.leisure || entry.familyTime) {
     html += '<div class="card"><h2>Reflection</h2>';
+    if (isWakeSunriseOn(entry)) html += '<p><strong>🌄 Woke up before sunrise:</strong> Yes</p>';
     if (entry.specialEvent) html += '<p><strong>⭐ Special event:</strong> ' + esc(entry.specialEventText || 'Yes') + '</p>';
     if (entry.outsideFood) html += '<p><strong>🍔 Outside food:</strong> ' + esc(entry.outsideFoodText || 'Yes') + '</p>';
     if (entry.unwell) html += '<p><strong>🤒 Unwell / tired:</strong> ' + esc(entry.unwellText || 'Yes') + '</p>';
     if (entry.nsfwSlip) html += '<p><strong>🚫 NSFW slip:</strong> ' + esc(entry.nsfwSlipText || 'Yes') + '</p>';
     if (entry.sixPack) html += '<p><strong>💪 Six pack abs goal:</strong> ' + esc(entry.sixPackText || 'Yes') + '</p>';
+    if (entry.sleepAmount) html += '<p><strong>😴 Sleep:</strong> ' + esc(entry.sleepAmountText || 'Yes') + '</p>';
+    if (entry.leisure) html += '<p><strong>🎬 Leisure:</strong> ' + esc(entry.leisureText || 'Yes') + '</p>';
+    if (entry.familyTime) html += '<p><strong>👨‍👩‍👧 Family time:</strong> ' + esc(entry.familyTimeText || 'Yes') + '</p>';
     if (entry.actual)      html += '<p><strong>Day:</strong> ' + esc(entry.actual) + '</p>';
     if (entry.grateful)    html += '<p><strong>Grateful:</strong> ' + esc(entry.grateful).replace(/\n/g, '<br>') + '</p>';
     if (madeHappyNote)     html += '<p><strong>Made someone happy:</strong> ' + esc(madeHappyNote) + '</p>';
@@ -9708,12 +9792,30 @@ function renderLast30ReflectionsHtml(dayResults, allEntries) {
 
 // Checkbox-style reflections from the daily entry — shown as chips on the page
 const REFLECTION_FLAGS = [
+  { key: 'wakeSunrise',  emoji: '🌄', title: 'Woke up before sunrise', legacyDailyKey: 'wakeSunrise' },
   { key: 'specialEvent', textKey: 'specialEventText', emoji: '⭐', title: 'Special day' },
   { key: 'outsideFood',  textKey: 'outsideFoodText',  emoji: '🍔', title: 'Outside food' },
   { key: 'unwell',       textKey: 'unwellText',       emoji: '🤒', title: 'Unwell / tired' },
   { key: 'nsfwSlip',     textKey: 'nsfwSlipText',     emoji: '🚫', title: 'NSFW slip' },
   { key: 'sixPack',      textKey: 'sixPackText',      emoji: '💪', title: 'Six pack abs goal' },
+  { key: 'sleepAmount',  textKey: 'sleepAmountText',  emoji: '😴', title: 'Sleep' },
+  { key: 'leisure',      textKey: 'leisureText',      emoji: '🎬', title: 'Leisure' },
+  { key: 'familyTime',   textKey: 'familyTimeText',   emoji: '👨‍👩‍👧', title: 'Family time' },
 ];
+
+// Is a reflection flag ticked on this entry? A flag with legacyDailyKey also
+// honours its old home in entry.daily, so records from before it moved into the
+// Daily Reflection keep counting.
+function reflFlagOn(entry, flag) {
+  if (!entry || !flag) return false;
+  if (entry[flag.key] === true) return true;
+  return !!(flag.legacyDailyKey && entry.daily && entry.daily[flag.legacyDailyKey] === true);
+}
+
+// 'Woke up before sunrise' was a scored daily practice until 2026-12-18
+function isWakeSunriseOn(entry) {
+  return reflFlagOn(entry, { key: 'wakeSunrise', legacyDailyKey: 'wakeSunrise' });
+}
 
 const DAY_NAMES_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
@@ -9724,7 +9826,7 @@ let _reflTurnDir = 1;
 function hasReflectionContent(e) {
   if (!e) return false;
   if (REFLECTION_SECTIONS.some(s => getReflectionText(e, s).trim())) return true;
-  return REFLECTION_FLAGS.some(f => e[f.key]);
+  return REFLECTION_FLAGS.some(f => reflFlagOn(e, f));
 }
 
 // Every date with reflection content, oldest → newest. The book's pages.
@@ -9839,7 +9941,7 @@ function renderReflectionsBookReport(c) {
   html += '<div class="book-head">';
   html += '<div class="book-weekday">' + weekday + '</div>';
   html += '<div class="book-fulldate">' + full + '</div>';
-  const flags = REFLECTION_FLAGS.filter(f => entry[f.key]);
+  const flags = REFLECTION_FLAGS.filter(f => reflFlagOn(entry, f));
   if (flags.length) {
     html += '<div class="book-flags">';
     flags.forEach(f => {
@@ -9976,7 +10078,7 @@ function formatReflRangeLabel(from, to) {
 function getReflFlagHits(flag, from, to) {
   const all = getAllEntries();
   return Object.keys(all)
-    .filter(d => d >= from && d <= to && all[d] && all[d][flag.key])
+    .filter(d => d >= from && d <= to && reflFlagOn(all[d], flag))
     .sort()
     .map(d => ({ date: d, note: ((all[d][flag.textKey] || '').trim()) }));
 }
@@ -10611,7 +10713,7 @@ function autosave() {
 
 function setupAutosave() {
   const debouncedSave = debounce(autosave, 1500);
-  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText'];
+  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText','sleepAmountText','leisureText','familyTimeText'];
   ids.forEach(id => document.getElementById(id).addEventListener('input', debouncedSave));
   ['dailyChecklist','weeklyChecklist','monthlyChecklist','minutesGrid'].forEach(cId => {
     document.getElementById(cId).addEventListener('change', debouncedSave);
@@ -12461,6 +12563,33 @@ function onNsfwSlipToggle() {
 function onSixPackToggle() {
   const chk = document.getElementById('sixPackChk');
   const txt = document.getElementById('sixPackText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onSleepAmountToggle() {
+  const chk = document.getElementById('sleepAmountChk');
+  const txt = document.getElementById('sleepAmountText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onLeisureToggle() {
+  const chk = document.getElementById('leisureChk');
+  const txt = document.getElementById('leisureText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onFamilyTimeToggle() {
+  const chk = document.getElementById('familyTimeChk');
+  const txt = document.getElementById('familyTimeText');
   if (!chk || !txt) return;
   txt.style.display = chk.checked ? '' : 'none';
   if (chk.checked) setTimeout(() => txt.focus(), 50);
