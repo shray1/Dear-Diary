@@ -1492,9 +1492,7 @@
 
   /* ── Daily Goals ── */
   .goals-section {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+    margin-top: 4px;
   }
   .goals-section h3 {
     margin: 0 0 3px;
@@ -3922,14 +3920,10 @@
   </div>
 
   <div class="card card-core" id="sec-plan">
-    <h2>Morning Plan</h2>
-    <p style="color:var(--soft); margin-top:0;">Set your intention for the day. Write this in the morning.</p>
-    <label for="planText">How do I wish to spend today?</label>
-    <textarea id="planText" placeholder="Today I intend to wake before sunrise, take a morning walk, eat home-made meals, do my prayers, spend time with family..."></textarea>
+    <h2>⏱ Small Goals for Today</h2>
 
     <!-- Small Goals -->
     <div class="goals-section">
-      <h3>⏱ Small Goals for Today</h3>
       <p class="goals-hint">Add goals with an optional start time &amp; estimated duration. Reorder with the arrows; the Day report lays them out by start time so you can map out your day. Tick them off this evening.</p>
       <p style="margin:0 0 10px;"><a href="javascript:void(0)" onclick="showUncheckedGoals30()" style="color:var(--accent); font-size:0.88em;">View unchecked goals in last 30 days</a></p>
       <div class="goals-input-row">
@@ -4490,7 +4484,7 @@
   <div class="card">
     <h2>How to use this diary</h2>
     <ol>
-      <li><strong>Morning:</strong> Open the diary, fill in <em>Morning Plan</em> with your intention for the day.</li>
+      <li><strong>Morning:</strong> Open the diary and add your <em>Small Goals for Today</em> with start times.</li>
       <li><strong>Throughout the day:</strong> No need to revisit — just live the day.</li>
       <li><strong>Evening:</strong> Tick the practices you did, fill in reflection, save the entry.</li>
       <li><strong>Weekly &amp; monthly:</strong> Visit Reports to see how you're tracking.</li>
@@ -5308,7 +5302,7 @@ function scrollToPractice(itemId) {
 
 /* ── Section quick-jump rail ── */
 const TODAY_SECTIONS = [
-  { id: 'sec-plan',       label: 'Morning Plan' },
+  { id: 'sec-plan',       label: 'Small Goals' },
   { id: 'sec-practices',  label: 'Daily Practices' },
   { id: 'sec-time',       label: 'Time Allocation' },
   { id: 'sec-week',       label: 'This Week' },
@@ -6434,7 +6428,6 @@ function readForm() {
     wakeTime: document.getElementById('wakeTime').value,
     bedTime: document.getElementById('bedTime').value,
     screenTime: document.getElementById('screenTime').value,
-    plan: document.getElementById('planText').value,
     goals: currentGoals.map(g => ({ id: g.id, text: g.text, duration: g.duration || 1, startTime: g.startTime || '', done: !!g.done, isOfficeWork: !!g.isOfficeWork })),
     adHocMeds: currentAdHocMeds.map(m => ({
       id: m.id,
@@ -6584,7 +6577,6 @@ function writeForm(entry) {
   document.getElementById('wakeTime').value = entry.wakeTime || '';
   document.getElementById('bedTime').value = entry.bedTime || '';
   document.getElementById('screenTime').value = entry.screenTime || '';
-  document.getElementById('planText').value = entry.plan || '';
   currentGoals = (entry.goals || []).map(g => ({ id: g.id || Date.now() + Math.random(), text: g.text || '', duration: g.duration || 1, startTime: g.startTime || '', done: !!g.done, isOfficeWork: !!g.isOfficeWork, _editing: false }));
   renderGoalsList();
   currentAdHocMeds = (entry.adHocMeds || []).map(m => ({
@@ -10656,7 +10648,7 @@ function autosave() {
 
 function setupAutosave() {
   const debouncedSave = debounce(autosave, 1500);
-  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','planText','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText','conscienceScore'];
+  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText','conscienceScore'];
   ids.forEach(id => document.getElementById(id).addEventListener('input', debouncedSave));
   ['dailyChecklist','weeklyChecklist','monthlyChecklist','minutesGrid'].forEach(cId => {
     document.getElementById(cId).addEventListener('change', debouncedSave);

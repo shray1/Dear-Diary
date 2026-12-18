@@ -11,7 +11,7 @@ A daily reflection system to track Shray's progress toward his ideal Good Day, G
 ## Two ways to log a day
 
 **Option 1 — The HTML form (do it yourself)**
-Open `diary.html`, fill in the morning plan in the morning, tick the practices and reflection in the evening, click "Save Today's Entry". Visit the Reports tab any time to see how the week or month is going.
+Open `diary.html`, add your small goals in the morning, tick the practices and reflection in the evening, click "Save Today's Entry". Visit the Reports tab any time to see how the week or month is going.
 
 **Option 2 — Tell Claude**
 Open Claude, share your morning plan or evening reflection in chat, and ask Claude to "log today in my diary". Claude will append a structured entry to `diary-log.md`.
