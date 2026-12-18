@@ -390,27 +390,6 @@
     font-style: italic;
     margin-left: 8px;
   }
-  .minutes-grid {
-    display: grid;
-    grid-template-columns: 1fr 100px;
-    gap: 10px;
-    align-items: center;
-  }
-  .minutes-grid label {
-    margin: 0;
-    color: var(--ink);
-  }
-  .minutes-grid input { text-align: right; }
-  .total-line {
-    grid-column: 1 / -1;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    font-weight: bold;
-    color: var(--accent);
-  }
-  .total-warn { color: var(--warn); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
   @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
   button.primary, button.secondary, button.danger {
@@ -519,42 +498,6 @@
     .progress-row .pct { text-align: left; }
   }
   .pct { color: var(--soft); text-align: right; }
-  .score-display {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 6px;
-    padding: 14px 0 4px;
-  }
-  .score-num-big {
-    font-size: 3.4em;
-    color: var(--accent);
-    font-weight: bold;
-    line-height: 1;
-  }
-  .score-max-label {
-    font-size: 1.4em;
-    color: var(--soft);
-  }
-  .score-bar {
-    height: 14px;
-    background: var(--line);
-    border-radius: 7px;
-    overflow: hidden;
-    margin: 8px 0 4px;
-  }
-  .score-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--good), var(--accent));
-    transition: width 0.4s;
-  }
-  .score-grade {
-    text-align: center;
-    color: var(--soft);
-    font-style: italic;
-    font-size: 0.95em;
-    margin-top: 4px;
-  }
   .quote {
     font-style: italic;
     color: var(--soft);
@@ -576,55 +519,6 @@
     font-weight: bold;
   }
   details[open] summary { margin-bottom: 8px; }
-  .weight-row {
-    display: grid;
-    grid-template-columns: 1fr 90px;
-    gap: 12px;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .weight-row:last-child { border-bottom: none; }
-  .weight-row.weight-sub {
-    padding-left: 24px;
-    background: rgba(139, 111, 71, 0.04);
-  }
-  .weight-label { color: var(--ink); font-size: 0.97em; }
-  .weight-row.weight-sub .weight-label {
-    color: var(--soft);
-    font-size: 0.9em;
-    font-style: italic;
-  }
-  .weight-input {
-    text-align: right;
-    padding: 6px 10px !important;
-    font-size: 0.95em !important;
-  }
-  .weight-total {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-weight: bold;
-    text-align: right;
-  }
-  .weight-total.ok {
-    background: #ecf5ec;
-    color: var(--good);
-  }
-  .weight-total.bad {
-    background: #fdf3ec;
-    color: var(--warn);
-  }
-  .scoring-formula {
-    background: var(--bg);
-    border-left: 3px solid var(--accent-soft);
-    padding: 12px 16px;
-    margin: 12px 0;
-    border-radius: 4px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.92em;
-    color: var(--ink);
-  }
   .footer-note {
     text-align: center;
     color: var(--soft);
@@ -1406,17 +1300,6 @@
   .mind-manage-text { flex: 1; min-width: 0; }
   .mind-manage-label { display: block; color: var(--ink); font-size: 0.95em; line-height: 1.35; }
   .mind-manage-hint { display: block; color: var(--soft); font-size: 0.8em; font-style: italic; margin-top: 1px; }
-  .mind-manage-weight {
-    flex-shrink: 0;
-    font-size: 0.78em;
-    font-weight: bold;
-    color: var(--accent);
-    background: var(--line);
-    border-radius: 10px;
-    padding: 2px 8px;
-    min-width: 24px;
-    text-align: center;
-  }
 
   /* ── Mind & Self-Discipline slot table ── */
   .mind-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -2141,12 +2024,8 @@
   .graph-cell.has-entry { cursor: pointer; }
   .graph-cell.has-entry:hover { transform: scale(1.35); z-index: 10; }
   .graph-cell.future { background: transparent; border: 1px dashed var(--line); opacity: 0.4; }
-  .graph-cell[data-score="0"]  { background: #e8e0d4; }
-  .graph-cell[data-score="1"]  { background: #f5c9a0; }
-  .graph-cell[data-score="2"]  { background: #e8a96a; }
-  .graph-cell[data-score="3"]  { background: #c97a4f; }
-  .graph-cell[data-score="4"]  { background: #8aba8a; }
-  .graph-cell[data-score="5"]  { background: #5a8a5a; }
+  .graph-cell[data-score="0"]  { background: #e8e0d4; }   /* no entry */
+  .graph-cell[data-score="5"]  { background: #5a8a5a; }   /* entry logged */
   .graph-legend {
     display: flex;
     align-items: center;
@@ -3210,15 +3089,10 @@
     transform: translateY(-8px);
   }
   .day-summary-chip.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .day-summary-chip .chip-score {
+  .day-summary-chip .chip-practices {
     font-weight: bold;
     color: var(--accent);
-    font-size: 1.05em;
-  }
-  .day-summary-chip .chip-divider { color: var(--line); }
-  .day-summary-chip .chip-practices {
-    font-size: 0.92em;
-    color: var(--ink);
+    font-size: 1.02em;
   }
   .day-summary-chip .chip-label {
     font-size: 0.7em;
@@ -3783,9 +3657,6 @@
 <div class="day-summary-chip" id="daySummaryChip">
   <span class="chip-practices" id="chipPractices">0 / 16</span>
   <span class="chip-label">practices</span>
-  <span class="chip-divider">·</span>
-  <span class="chip-score" id="chipScore">0 / 100</span>
-  <span class="chip-label">score</span>
 </div>
 
 <!-- Section quick-jump rail (right side, wide desktop only) -->
@@ -3804,7 +3675,7 @@
 <div class="tabs">
   <button class="tab active" onclick="showTab('today')">Today's Entry</button>
   <button class="tab" onclick="showTab('reports')">Reports</button>
-  <button class="tab" onclick="showTab('goals-scoring')">Goals &amp; Scoring</button>
+  <button class="tab" onclick="showTab('goals-scoring')">Goals</button>
   <button class="tab" onclick="showTab('data-history')">Data &amp; History</button>
   <button class="tab" onclick="showTab('medicines')">Medicines</button>
   <button class="tab" onclick="showTab('social')">Social Circle</button>
@@ -3981,17 +3852,6 @@
     <div id="mindSlotTable"></div>
   </div>
 
-  <div class="card card-log" id="sec-time">
-    <button class="collapsible-toggle" id="timeAllocToggle" onclick="toggleSection('timeAllocBody','timeAllocToggle')" aria-expanded="false">
-      <span>Time Allocation (minutes)</span>
-      <span class="collapsible-icon">▸</span>
-    </button>
-    <div id="timeAllocBody" class="collapsible-body" style="display:none;">
-      <p style="color:var(--soft); margin-top:0;">Roughly how did your 1440 minutes flow today? Optional but useful over time.</p>
-      <div class="minutes-grid" id="minutesGrid"></div>
-    </div>
-  </div>
-
   <div class="card-pair">
     <div class="card" id="sec-week">
       <button class="collapsible-toggle" id="weeklyToggle" onclick="toggleSection('weeklyBody','weeklyToggle')" aria-expanded="true">
@@ -4123,17 +3983,6 @@
     </div>
   </div>
 
-  <div class="card card-core" id="sec-dayscore">
-    <h2>📊 Today's Score</h2>
-    <p style="color:var(--soft); margin-top:0; font-size:0.92em;">A live preview of today's two component scores and their average.</p>
-    <!-- Live day-score preview -->
-    <div class="stat-grid" style="margin-top:16px;">
-      <div class="stat-box"><div class="stat-num" id="scorePreviewBody" style="font-size:1.5em;">—</div><div class="stat-label">Body &amp; Rhythm</div></div>
-      <div class="stat-box"><div class="stat-num" id="scorePreviewMind" style="font-size:1.5em;">—</div><div class="stat-label">Mind &amp; Self-Discipline</div></div>
-      <div class="stat-box" style="background:#f3ede1;"><div class="stat-num" id="scorePreviewTotal" style="font-size:1.5em; color:var(--accent);">—</div><div class="stat-label">Day Score (avg)</div></div>
-    </div>
-  </div>
-
   <div class="button-row">
     <button class="primary" onclick="saveEntry()">Save Today's Entry</button>
     <button class="secondary" onclick="loadEntry()">Reload from Saved</button>
@@ -4150,7 +3999,7 @@
 <!-- REPORTS TAB -->
 <div id="reports" class="panel">
   <div class="card">
-    <h2>Reports &amp; Scoring</h2>
+    <h2>Reports</h2>
 
     <!-- Period -->
     <div class="report-seg" id="periodBtns" style="margin-bottom:4px;">
@@ -4233,7 +4082,7 @@
   <div id="reportContent"></div>
 </div>
 
-<!-- GOALS & SCORING TAB -->
+<!-- GOALS TAB -->
 <div id="goals-scoring" class="panel">
   <div class="card">
     <h2>A Good Day</h2>
@@ -4480,7 +4329,6 @@
     </div>
   </div>
 
-  <div id="scoringContent"></div>
 </div>
 
 <!-- DATA & HISTORY TAB -->
@@ -4521,14 +4369,10 @@
       <div class="graph-wrap" id="graphWrap"></div>
     </div>
     <div class="graph-legend">
-      <span>Less</span>
       <span class="graph-legend-cell" style="background:#e8e0d4;" title="No entry"></span>
-      <span class="graph-legend-cell" style="background:#f5c9a0;" title="Score 1–19"></span>
-      <span class="graph-legend-cell" style="background:#e8a96a;" title="Score 20–39"></span>
-      <span class="graph-legend-cell" style="background:#c97a4f;" title="Score 40–59"></span>
-      <span class="graph-legend-cell" style="background:#8aba8a;" title="Score 60–74"></span>
-      <span class="graph-legend-cell" style="background:#5a8a5a;" title="Score 75+"></span>
-      <span>More</span>
+      <span>No entry</span>
+      <span class="graph-legend-cell" style="background:#5a8a5a; margin-left:10px;" title="Entry logged"></span>
+      <span>Entry logged</span>
       <span style="margin-left:8px; color:var(--soft);">· Click any cell to open that entry</span>
     </div>
   </div>
@@ -4665,7 +4509,7 @@ const MIND_SLOTS = [
 ];
 // Convenience accessor for the slot-rated Mind & Self-Discipline practices
 function getMindItems() { return DAILY_ITEMS.filter(i => i.mindSlot); }
-// Fast id → item lookup (used by the scoring engine)
+// Fast id → item lookup
 const DAILY_ITEM_MAP = {};
 DAILY_ITEMS.forEach(i => { DAILY_ITEM_MAP[i.id] = i; });
 
@@ -4679,26 +4523,13 @@ const MONTHLY_ITEMS = [
   { id: 'ashram2', label: 'Visit to Ashram / Satsang / Satguru #2 (this month)' }
 ];
 
-// Cups of water — entered as one count in Today's Entry, but stored (and scored)
-// as the 6 waterSumiran booleans: a count of N means waterSumiran1..N are true.
+// Cups of water — entered as one count in Today's Entry, but stored as the
+// 6 waterSumiran booleans: a count of N means waterSumiran1..N are true.
 const WATER_SUMIRAN_IDS = ['waterSumiran1','waterSumiran2','waterSumiran3','waterSumiran4','waterSumiran5','waterSumiran6'];
 const WATER_CUPS_MAX = WATER_SUMIRAN_IDS.length;
 const WATER_CUPS_DEFAULT = 6;
 
-const TIME_AREAS = [
-  { id: 'rest', label: 'Adequate Rest (sleep + naps)', default: 480 },
-  { id: 'meals', label: 'Healthy Meals', default: 120 },
-  { id: 'physical', label: 'Physical Activity', default: 60 },
-  { id: 'leisure', label: 'Leisure Time', default: 90 },
-  { id: 'social', label: 'Social Interaction (meetings/news/youtube/chatting/talking)', default: 120 },
-  { id: 'work', label: 'Productive Work', default: 180 },
-  { id: 'learning', label: 'New Learnings' },
-  { id: 'financial', label: 'Financial Growth' },
-  { id: 'family', label: 'Family Bonding', default: 90 },
-  { id: 'spiritual', label: 'Spiritual Growth', default: 30 },
-  { id: 'selfCare', label: 'Self Care', default: 60 },
-  { id: 'travel', label: 'Travel Time', default: 120 }
-];
+/* Time Allocation (minutes per area) was removed on 2026-12-18. */
 
 const STORAGE_KEY = 'dearDiary_entries_v1';
 
@@ -4716,79 +4547,16 @@ const TIME_SLOTS = (() => {
   return slots;
 })();
 
-/* ---------- SCORING ---------- */
-// Default daily practice weights — sum to 100
-const DEFAULT_DAILY_SCORING = {
-  // wakeSunrise moved to the Daily Reflection 2026-12-18 — no longer scored.
-  sumiranPapaji:      { weight: 3 },
-  greetSeniors:       { weight: 3 },
-  morningWalk:        { weight: 6, subratings: { suryanamaskar: 3, pranayam: 3 } },
-  homemadeBreakfast:    { weight: 3 },
-  officeWork1:          { weight: 4 },
-  homemadeMorningSnack: { weight: 3 },
-  officeWork2:          { weight: 4 },
-  callWifey:            { weight: 3 },
-  homemadeLunch:        { weight: 3 },
-  chairPose:            { weight: 2 },
-  officeWork3:          { weight: 4 },
-  homemadeEveningSnack: { weight: 3 },
-  homemadeDinner:          { weight: 3 },
-  reciteShabad:  { weight: 2 },
-  waterSumiran1: { weight: 1 },
-  waterSumiran2: { weight: 1 },
-  // readHN & checkedEmails (Inbox & Curiosity) retired 2026-12-18 — no longer scored;
-  // past records kept & shown in the Retired Practices card.
-  waterSumiran3: { weight: 1 },
-  waterSumiran4: { weight: 1 },
-  waterSumiran5: { weight: 1 },
-  eveningGym:    { weight: 2 },
-  // walkBreak1–4 (Movement Breaks) retired 2026-12-18 — no longer scored;
-  // past records kept & shown in the Retired Practices card.
-  waterSumiran6: { weight: 1 },
-  // cyberMindMap retired 2026-07-26 — no longer scored; past records kept & shown in the Retired Practices card.
-  noMilkBeforeSleep: { weight: 2 },
-  brushNight:        { weight: 2 },
-  lightsOff11:       { weight: 2 },
-  morningPrayer:      { weight: 3, starsWeight: 5 },
-  eveningPrayer:      { weight: 3, starsWeight: 5 },
-  noAnger:            { rateOnly: true, ratingWeight: 8 },
-  stayHappy:          { rateOnly: true, ratingWeight: 5 },
-  nsfwFree:           { rateOnly: true, ratingWeight: 8 },
-  noIllSpeak:         { rateOnly: true, ratingWeight: 5 },
-  chillSmile:         { rateOnly: true, ratingWeight: 5 },
-  spokeLess:          { rateOnly: true, ratingWeight: 3 },
-  forgave:            { rateOnly: true, ratingWeight: 4 },
-  crackJoke:          { rateOnly: true, ratingWeight: 2 },
-  sayNoCommit:        { rateOnly: true, ratingWeight: 3 },
-  dontTalkMoney:      { rateOnly: true, ratingWeight: 3 },
-  matchEnergy:        { rateOnly: true, ratingWeight: 3 },
-  grateful:           { rateOnly: true, ratingWeight: 4 },
-  familyTime:         { weight: 5 },
-  calledFriend:       { weight: 3 },
-  apologized:         { rateOnly: true, ratingWeight: 3 },
-  treatWithDignity:   { rateOnly: true, ratingWeight: 3 },
-  noFlatWrong:        { rateOnly: true, ratingWeight: 3 }
-};
-// Default weekly tasks — sum to 20
-const DEFAULT_WEEKLY_SCORING = { visitedRelative: 10, foodFast: 10 };
-// Default monthly tasks — sum to 20
-const DEFAULT_MONTHLY_SCORING = { ashram1: 10, ashram2: 10 };
-
-// Active (mutable) weights — initialized from defaults, may be overridden by saved custom weights
-const WEIGHTS_STORAGE_KEY = 'dearDiary_weights_v1';
-function deepCloneWeights(o) { return JSON.parse(JSON.stringify(o)); }
-let DAILY_SCORING   = deepCloneWeights(DEFAULT_DAILY_SCORING);
-let WEEKLY_SCORING  = deepCloneWeights(DEFAULT_WEEKLY_SCORING);
-let MONTHLY_SCORING = deepCloneWeights(DEFAULT_MONTHLY_SCORING);
+/* Day/week/month/year scoring (0–100), its practice weights and the weights
+   editor were removed on 2026-12-18 — practices are tracked, not graded. */
 
 /* ---------- MIND & SELF-DISCIPLINE — user-managed practices ---------- */
 const MIND_PRACTICES_KEY = 'dearDiary_mindPractices_v1';
-// Capture the shipped defaults (label, hint, weight) BEFORE any custom override is applied
+// Capture the shipped defaults (label, hint) BEFORE any custom override is applied
 const DEFAULT_MIND_PRACTICES = DAILY_ITEMS.filter(i => i.mindSlot).map(i => ({
   id: i.id,
   label: i.label,
-  hint: i.hint || '',
-  weight: (DEFAULT_DAILY_SCORING[i.id] && DEFAULT_DAILY_SCORING[i.id].ratingWeight) || 3
+  hint: i.hint || ''
 }));
 
 function getMindPractices() {
@@ -4805,7 +4573,7 @@ function rebuildDailyItemMap() {
   DAILY_ITEMS.forEach(i => { DAILY_ITEM_MAP[i.id] = i; });
 }
 
-// Rebuild the Mind portion of DAILY_ITEMS + DAILY_SCORING from the stored practice list
+// Rebuild the Mind portion of DAILY_ITEMS from the stored practice list
 function applyMindPractices() {
   const list = getMindPractices();
   let insertAt = DAILY_ITEMS.findIndex(i => i.mindSlot);
@@ -4814,10 +4582,6 @@ function applyMindPractices() {
   for (let i = DAILY_ITEMS.length - 1; i >= 0; i--) {
     if (DAILY_ITEMS[i].mindSlot) DAILY_ITEMS.splice(i, 1);
   }
-  // Remove every rate-only (Mind) scoring entry, so stale/orphan ones can't linger
-  Object.keys(DAILY_SCORING).forEach(id => {
-    if (DAILY_SCORING[id] && DAILY_SCORING[id].rateOnly) delete DAILY_SCORING[id];
-  });
   if (insertAt > DAILY_ITEMS.length) insertAt = DAILY_ITEMS.length;
   const newItems = list.map((p, idx) => {
     const item = { id: p.id, label: p.label, rateOnly: true, mindSlot: true };
@@ -4826,63 +4590,9 @@ function applyMindPractices() {
     return item;
   });
   DAILY_ITEMS.splice(insertAt, 0, ...newItems);
-  list.forEach(p => {
-    DAILY_SCORING[p.id] = { rateOnly: true, ratingWeight: (typeof p.weight === 'number' ? p.weight : 3) };
-  });
   rebuildDailyItemMap();
 }
 
-function loadCustomWeights() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(WEIGHTS_STORAGE_KEY));
-    if (saved && typeof saved === 'object') {
-      if (saved.daily) {
-        // Migration: if a default entry switched structure (e.g., to rateOnly),
-        // any saved version that's missing the new shape falls back to default.
-        Object.keys(DEFAULT_DAILY_SCORING).forEach(id => {
-          const def = DEFAULT_DAILY_SCORING[id];
-          const sv = saved.daily[id];
-          if (!sv || (def.rateOnly && !sv.rateOnly)) {
-            saved.daily[id] = deepCloneWeights(def);
-          }
-        });
-        // Prune daily practices that have since been removed (e.g. doGood, goodListener)
-        Object.keys(saved.daily).forEach(id => {
-          if (DEFAULT_DAILY_SCORING[id] === undefined) delete saved.daily[id];
-        });
-        DAILY_SCORING = saved.daily;
-      }
-      if (saved.weekly) {
-        // Backfill any weekly tasks added since the saved version
-        Object.keys(DEFAULT_WEEKLY_SCORING).forEach(id => {
-          if (saved.weekly[id] === undefined) saved.weekly[id] = DEFAULT_WEEKLY_SCORING[id];
-        });
-        // Prune weekly tasks that have since been removed (e.g. highIntensity1/2, shabadVani)
-        Object.keys(saved.weekly).forEach(id => {
-          if (DEFAULT_WEEKLY_SCORING[id] === undefined) delete saved.weekly[id];
-        });
-        WEEKLY_SCORING = saved.weekly;
-      }
-      if (saved.monthly) {
-        Object.keys(DEFAULT_MONTHLY_SCORING).forEach(id => {
-          if (saved.monthly[id] === undefined) saved.monthly[id] = DEFAULT_MONTHLY_SCORING[id];
-        });
-        MONTHLY_SCORING = saved.monthly;
-      }
-    }
-  } catch (e) { /* ignore */ }
-}
-function persistCustomWeights() {
-  localStorage.setItem(WEIGHTS_STORAGE_KEY, JSON.stringify({
-    daily: DAILY_SCORING, weekly: WEEKLY_SCORING, monthly: MONTHLY_SCORING
-  }));
-}
-function resetWeightsToDefaults() {
-  DAILY_SCORING   = deepCloneWeights(DEFAULT_DAILY_SCORING);
-  WEEKLY_SCORING  = deepCloneWeights(DEFAULT_WEEKLY_SCORING);
-  MONTHLY_SCORING = deepCloneWeights(DEFAULT_MONTHLY_SCORING);
-  localStorage.removeItem(WEIGHTS_STORAGE_KEY);
-}
 
 const MONTH_NAMES_FULL  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_NAMES_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -5029,14 +4739,12 @@ function resetDietPlan() {
 
 /* ---------- INIT ---------- */
 function init() {
-  loadCustomWeights();
   applyMindPractices();   // rebuild the Mind section from the user's saved practice list
   document.getElementById('entryDate').value = todayISO();
   buildChecklist('dailyChecklist', DAILY_ITEMS, 'daily');
   buildChecklist('weeklyChecklist', WEEKLY_ITEMS, 'weekly');
   buildChecklist('monthlyChecklist', MONTHLY_ITEMS, 'monthly');
   buildMindSlotTable();
-  buildMinutesGrid();
   buildTimeSelects();
   loadEntry();
   refreshHistoryList();
@@ -5084,7 +4792,6 @@ function buildTimeSelects() {
       opt.textContent = slot.label;
       sel.appendChild(opt);
     });
-    sel.addEventListener('change', autofillRestFromSleepTimes);
   });
 
   // Ad-hoc medicine time-of-day select (optional)
@@ -5118,29 +4825,6 @@ function buildTimeSelects() {
   }
 }
 
-// Compute sleep duration in minutes between bedtime and wake time, handling
-// overnight wrap (bedtime > waketime → bed was the previous evening).
-function computeSleepMinutes(bedHHMM, wakeHHMM) {
-  if (!bedHHMM || !wakeHHMM) return 0;
-  const [bh, bm] = bedHHMM.split(':').map(Number);
-  const [wh, wm] = wakeHHMM.split(':').map(Number);
-  if ([bh,bm,wh,wm].some(isNaN)) return 0;
-  const bed = bh*60 + bm, wake = wh*60 + wm;
-  return bed > wake ? (1440 - bed) + wake : wake - bed;
-}
-
-function autofillRestFromSleepTimes() {
-  const wake = document.getElementById('wakeTime').value;
-  const bed  = document.getElementById('bedTime').value;
-  if (!wake || !bed) return;
-  const mins = computeSleepMinutes(bed, wake);
-  const restInp = document.getElementById('min_rest');
-  if (restInp) {
-    restInp.value = mins;
-    updateTotal();
-  }
-}
-
 function toggleSection(bodyId, toggleId) {
   const body   = document.getElementById(bodyId);
   const toggle = document.getElementById(toggleId);
@@ -5163,7 +4847,6 @@ function updateDaySummaryChip() {
   try {
     const entry = readForm();
     if (!entry || !entry.date) { chip.classList.remove('show'); return; }
-    const r = scoreDay(entry);
     // "Practices done" only counts yes/no-style practices (excludes rate-only items
     // like Anger Management and NSFW Free, since those are self-ratings not binary acts).
     let done = 0, total = 0;
@@ -5173,7 +4856,6 @@ function updateDaySummaryChip() {
       if (entry.daily && entry.daily[i.id] === true) done++;
     });
     document.getElementById('chipPractices').textContent = done + ' / ' + total;
-    document.getElementById('chipScore').textContent = Math.round(r.total) + ' / 100';
     chip.classList.add('show');
   } catch (e) {
     chip.classList.remove('show');
@@ -5234,7 +4916,7 @@ function renderNeverMissTwice(currentDate) {
   const yEntry = all[ydate];
   if (!yEntry || !yEntry.daily) { card.innerHTML = ''; return; }
 
-  // Find yesterday's missed practices (skip section markers and items with no scoring)
+  // Find yesterday's missed practices (skip section markers)
   const misses = [];
   DAILY_ITEMS.forEach(item => {
     if (item.retired) return;
@@ -5328,7 +5010,6 @@ function scrollToPractice(itemId) {
 const TODAY_SECTIONS = [
   { id: 'sec-plan',       label: 'Small Goals' },
   { id: 'sec-practices',  label: 'Daily Practices' },
-  { id: 'sec-time',       label: 'Time Allocation' },
   { id: 'sec-week',       label: 'This Week' },
   { id: 'sec-month',      label: 'This Month' },
   { id: 'sec-reflection', label: 'Reflection' }
@@ -5409,7 +5090,7 @@ function buildChecklist(containerId, items, kind) {
     // titled side-by-side rows (see PRACTICE_GROUPS). Each consolidated widget
     // is rendered once, in place of the first item it contains; later members
     // are skipped. Every element id (pitem_/ptog_/mealNote_/stars_/mpp_…)
-    // is preserved so save, load, scoring, streaks and reports keep working.
+    // is preserved so save, load, streaks and reports keep working.
     if (!isPeriodKind && item.mealKey) {
       if (!mealTableRendered) { el.appendChild(buildMealTableCard()); mealTableRendered = true; }
       return;
@@ -5779,8 +5460,8 @@ function buildMealTableCard() {
 
 // Cups of water as a single −/+ stepper (0–6, default 6).
 // The count is still stored as the 6 underlying waterSumiran1–6 booleans
-// (cup N drunk → waterSumiranN true), so scoring, streaks and the history
-// reports keep working exactly as before.
+// (cup N drunk → waterSumiranN true), so streaks and the history reports
+// keep working exactly as before.
 function buildWaterRowCard() {
   const card = document.createElement('div');
   card.className = 'water-block';
@@ -5827,7 +5508,7 @@ function getWaterCups() {
   return isNaN(n) ? WATER_CUPS_DEFAULT : n;
 }
 
-// Set the count (clamped 0–6) and fire a change so autosave + score preview update
+// Set the count (clamped 0–6) and fire a change so autosave + the day chip update
 function setWaterCups(n, silent) {
   const el = document.getElementById('waterCupsVal');
   if (!el) return;
@@ -5836,7 +5517,7 @@ function setWaterCups(n, silent) {
   paintWaterCups();
   if (!silent) {
     el.dispatchEvent(new Event('change', { bubbles: true }));   // triggers autosave
-    updateScorePreview();
+    updateDaySummaryChip();
   }
 }
 
@@ -6039,7 +5720,7 @@ function buildPracticeCell(item) {
 }
 
 /* ── Mind & Self-Discipline slot table ── */
-/* ── Mind & Self-Discipline practice manager (Goals & Scoring tab) ── */
+/* ── Mind & Self-Discipline practice manager (Goals tab) ── */
 let mindEditingIdx = -1;
 
 function renderMindManager() {
@@ -6049,13 +5730,12 @@ function renderMindManager() {
 
   let html = '<div class="card">';
   html += '<h2>🧠 Manage Mind &amp; Self-Discipline Practices</h2>';
-  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">Add, edit, remove and reorder the practices in the Mind &amp; Self-Discipline slot table on the Today tab. The order here is the order they appear there. Weight sets how much each matters (the section score is normalised to 100).</p>';
+  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">Add, edit, remove and reorder the practices in the Mind &amp; Self-Discipline slot table on the Today tab. The order here is the order they appear there.</p>';
 
   // Add form
   html += '<div class="mind-add-row">';
   html += '<input type="text" id="mindNewLabel" placeholder="New practice name…" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addMindPractice();}">';
   html += '<input type="text" id="mindNewHint" placeholder="Hint (optional)">';
-  html += '<input type="number" id="mindNewWeight" min="0" step="0.5" value="3" title="Weight" style="width:62px;">';
   html += '<button class="primary" onclick="addMindPractice()">+ Add</button>';
   html += '</div>';
 
@@ -6066,7 +5746,6 @@ function renderMindManager() {
       html += '<div class="mind-manage-item mind-editing">';
       html += '<input type="text" id="mindEditLabel_' + idx + '" value="' + esc(p.label) + '" placeholder="Practice name">';
       html += '<input type="text" id="mindEditHint_' + idx + '" value="' + esc(p.hint || '') + '" placeholder="Hint (optional)">';
-      html += '<input type="number" id="mindEditWeight_' + idx + '" value="' + (p.weight != null ? p.weight : 3) + '" min="0" step="0.5" style="width:62px;">';
       html += '<button class="goal-btn goal-save" onclick="saveMindEdit(' + idx + ')">Save</button>';
       html += '<button class="goal-btn" onclick="cancelMindEdit()">Cancel</button>';
       html += '</div>';
@@ -6079,7 +5758,6 @@ function renderMindManager() {
       html += '<div class="mind-manage-text"><span class="mind-manage-label">' + esc(p.label) + '</span>';
       if (p.hint) html += '<span class="mind-manage-hint">' + esc(p.hint) + '</span>';
       html += '</div>';
-      html += '<span class="mind-manage-weight" title="Weight">' + (p.weight != null ? p.weight : 3) + '</span>';
       html += '<button class="goal-btn" onclick="editMindPractice(' + idx + ')" title="Edit">✎</button>';
       html += '<button class="goal-btn goal-danger" onclick="deleteMindPractice(' + idx + ')" title="Delete">✕</button>';
       html += '</div>';
@@ -6106,9 +5784,8 @@ function addMindPractice() {
   const label = (labelEl.value || '').trim();
   if (!label) { labelEl.focus(); return; }
   const hint = (document.getElementById('mindNewHint').value || '').trim();
-  const weight = parseFloat(document.getElementById('mindNewWeight').value);
   const list = getMindPractices();
-  list.push({ id: mindGenId(), label, hint, weight: isNaN(weight) ? 3 : Math.max(0, weight) });
+  list.push({ id: mindGenId(), label, hint });
   setMindPractices(list);
   mindEditingIdx = -1;
   refreshAfterMindChange();
@@ -6123,12 +5800,10 @@ function saveMindEdit(idx) {
   const label = (labelEl.value || '').trim();
   if (!label) { labelEl.focus(); return; }
   const hint = (document.getElementById('mindEditHint_' + idx).value || '').trim();
-  const weight = parseFloat(document.getElementById('mindEditWeight_' + idx).value);
   const list = getMindPractices();
   if (!list[idx]) return;
   list[idx].label = label;
   list[idx].hint = hint;
-  list[idx].weight = isNaN(weight) ? 3 : Math.max(0, weight);
   setMindPractices(list);
   mindEditingIdx = -1;
   refreshAfterMindChange();
@@ -6349,40 +6024,6 @@ function getStarRating(widgetId) {
   return wrap ? parseInt(wrap.dataset.rating) || 0 : 0;
 }
 
-function buildMinutesGrid() {
-  const el = document.getElementById('minutesGrid');
-  el.innerHTML = '';
-  TIME_AREAS.forEach(area => {
-    const lab = document.createElement('label');
-    lab.textContent = area.label;
-    const inp = document.createElement('input');
-    inp.type = 'number';
-    inp.min = 0;
-    inp.max = 1440;
-    inp.id = 'min_' + area.id;
-    inp.dataset.areaId = area.id;
-    inp.placeholder = '0';
-    inp.addEventListener('input', updateTotal);
-    el.appendChild(lab);
-    el.appendChild(inp);
-  });
-  const total = document.createElement('div');
-  total.className = 'total-line';
-  total.innerHTML = '<span>Total minutes</span><span id="minTotal">0 / 1440</span>';
-  el.appendChild(total);
-}
-
-function updateTotal() {
-  let total = 0;
-  TIME_AREAS.forEach(area => {
-    const v = parseInt(document.getElementById('min_' + area.id).value) || 0;
-    total += v;
-  });
-  const el = document.getElementById('minTotal');
-  el.textContent = total + ' / 1440';
-  el.classList.toggle('total-warn', total > 1440);
-}
-
 /* ---------- ENTRY READ/WRITE ---------- */
 function getAllEntries() {
   try {
@@ -6514,8 +6155,7 @@ function readForm() {
     weekly: {},
     weeklyOn: {},
     monthly: {},
-    monthlyOn: {},
-    minutes: {}
+    monthlyOn: {}
   };
   entry.dailyNo = {};
   // Previously-stored entry for this date — used to preserve retired practices'
@@ -6576,7 +6216,6 @@ function readForm() {
     entry.monthly[i.id] = c.checked;
     entry.monthlyOn[i.id] = c.checked ? (c.dataset.performedOn || entry.date) : '';
   });
-  TIME_AREAS.forEach(a => entry.minutes[a.id] = parseInt(document.getElementById('min_' + a.id).value) || 0);
   return entry;
 }
 
@@ -6687,7 +6326,7 @@ function writeForm(entry) {
       spTxt.style.display = isMarked ? '' : 'none';
     }
   }
-  // Woke up before sunrise — reflection checkbox (was a scored daily practice
+  // Woke up before sunrise — reflection checkbox (was a daily practice
   // until 2026-12-18, so fall back to the old entry.daily record for past days)
   {
     const wsChk = document.getElementById('wakeSunriseChk');
@@ -6810,11 +6449,6 @@ function writeForm(entry) {
     c.dataset.performedOn = d;
     updatePerformedOnLabel(i.id, d);
   });
-  TIME_AREAS.forEach(a => {
-    const val = entry.minutes ? entry.minutes[a.id] : undefined;
-    document.getElementById('min_' + a.id).value = val !== undefined ? (val || '') : (a.default !== undefined ? a.default : '');
-  });
-  updateTotal();
   // Month plan (1st of month: edit card) + banner for all days
   const _dateVal = entry.date || todayISO();
   const mpc  = document.getElementById('monthPlanCard');
@@ -6898,19 +6532,7 @@ function writeForm(entry) {
   renderUpcomingEvents(_dateVal);
   renderNeverMissTwice(_dateVal);
 
-  updateScorePreview();
   updateStreakBadges(_dateVal);
-}
-
-// Live preview of the day's 2 component scores + average (shown in the Today's Score card)
-function updateScorePreview() {
-  try {
-    const r = scoreDay(readForm());
-    const set = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
-    set('scorePreviewBody',  Math.round(r.body));
-    set('scorePreviewMind',  Math.round(r.mind));
-    set('scorePreviewTotal', Math.round(r.total));
-  } catch (e) { /* form not ready */ }
 }
 
 function saveEntry() {
@@ -6942,7 +6564,7 @@ function loadEntry() {
 }
 
 function clearForm(keepDate) {
-  const blank = { date: keepDate ? document.getElementById('entryDate').value : todayISO(), daily:{}, weekly:{}, monthly:{}, minutes:{}, goals:[] };
+  const blank = { date: keepDate ? document.getElementById('entryDate').value : todayISO(), daily:{}, weekly:{}, monthly:{}, goals:[] };
   writeForm(blank);
   document.getElementById('saveMsg').className = 'status-msg';
 }
@@ -7319,22 +6941,6 @@ function graphShiftYear(delta) {
   renderActivityGraph();
 }
 
-function scoreForGraph(entry) {
-  // reuse existing scoreDay if available, else return 0
-  if (!entry) return -1; // -1 = no entry
-  try { return scoreDay(entry).total; } catch(e) { return 0; }
-}
-
-function graphScoreBucket(score) {
-  // returns data-score attribute 0–5
-  if (score < 0)  return '0'; // no entry → lightest grey
-  if (score < 20) return '1';
-  if (score < 40) return '2';
-  if (score < 60) return '3';
-  if (score < 75) return '4';
-  return '5';
-}
-
 function renderActivityGraph() {
   const all = getAllEntries();
   const todayStr = isoDate(new Date());
@@ -7367,19 +6973,10 @@ function renderActivityGraph() {
     prev = d;
   }
 
-  // average score this year
-  let scoreSum = 0, scoreCnt = 0;
-  for (const d of allDatesThisYear) {
-    const s = scoreForGraph(all[d]);
-    if (s >= 0) { scoreSum += s; scoreCnt++; }
-  }
-  const avgScore = scoreCnt > 0 ? Math.round(scoreSum / scoreCnt) : '—';
-
   document.getElementById('graphStats').innerHTML =
     statBox(totalEntries, 'Entries in ' + yr) +
     statBox(currentStreak, 'Day streak now') +
-    statBox(longestStreak, 'Longest streak') +
-    statBox(avgScore, 'Avg score ' + yr);
+    statBox(longestStreak, 'Longest streak');
 
   // ── Build the 52-week grid ──────────────────────────────
   // Start from the Monday of the first week that contains Jan 1
@@ -7444,19 +7041,18 @@ function renderActivityGraph() {
       const inYear = day.getFullYear() === yr;
       const isFuture = ds > todayStr;
       const entry = all[ds];
-      const score = scoreForGraph(entry || null);
-      const bucket = inYear ? graphScoreBucket(score) : '0';
       const hasEntry = !!entry && inYear;
       const checked = hasEntry ? countDaily(entry) : 0;
-      const scoreLabel = hasEntry ? score : '—';
+      // Shaded when the day was logged, plain otherwise
+      const bucket = hasEntry && !isFuture ? '5' : '0';
 
       let cls = 'graph-cell';
       if (isFuture && inYear) cls += ' future';
       else if (hasEntry) cls += ' has-entry';
 
-      const title = ds + (hasEntry ? ' · Score ' + scoreLabel + ' · ' + checked + '/' + DAILY_ITEMS.length + ' practices' : ' · No entry');
+      const title = ds + (hasEntry ? ' · ' + checked + ' practices done' : ' · No entry');
 
-      colHtml += '<div class="' + cls + '" data-score="' + (inYear && !isFuture ? bucket : '0') + '"'
+      colHtml += '<div class="' + cls + '" data-score="' + bucket + '"'
         + ' data-date="' + ds + '"'
         + ' data-title="' + title + '"'
         + '></div>';
@@ -7584,7 +7180,7 @@ function entriesInSameWeek(dateStr, all) {
 }
 
 function entriesInSameMonth(dateStr, all) {
-  // Uses the same first-Monday-based "scoring month" as scoreMonth().
+  // Uses the same first-Monday-based month boundaries as collectMonth().
   const d = parseISODate(dateStr);
   let y = d.getFullYear(), m = d.getMonth();
   let monthStart = firstMondayOfMonth(y, m);
@@ -7743,81 +7339,29 @@ function updateStreakBadges(refDateStr) {
   });
 }
 
-// Each day has 2 component scores (both 0–100), averaged into the day total:
-//   • Body & Rhythm   — non-rate practices, normalised from their weights
-//   • Mind & Self-Discipline — slot-rated practices, normalised from their weights
-function scoreDay(entry) {
-  const breakdown = [];
-  if (!entry || !entry.daily) {
-    return { body: 0, mind: 0, total: 0, max: 100, hasEntry: false, breakdown };
-  }
-  const dateStr = entry.date || '';
-  let bodyEarned = 0, bodyMax = 0, mindEarned = 0, mindMax = 0;
+/* ---------- PERIOD AGGREGATES ----------
+   Scoring was removed on 2026-12-18. These helpers no longer grade anything —
+   they just gather which days were logged and which weekly/monthly tasks were
+   hit, which is what the reports are built from. */
 
-  Object.keys(DAILY_SCORING).forEach(id => {
-    const cfg = DAILY_SCORING[id];
-    const item = DAILY_ITEM_MAP[id] || {};
-    if (cfg.rateOnly) {
-      // Mind & Self-Discipline (slot-rated)
-      const max = cfg.ratingWeight || 0;
-      let r = entry.daily[id + 'Rating'];
-      if (r === undefined || r === null) r = entry.daily[id] === true ? 5 : 0; // legacy
-      const pts = (r / 5) * max;
-      mindEarned += pts; mindMax += max;
-      breakdown.push({ id, label: getDailyItemLabel(id), points: pts, max, group: 'mind' });
-      return;
-    }
-    // Body & Rhythm — skip practices hidden today (so they don't drag the score)
-    if (!isPracticeApplicable(item, entry, dateStr)) return;
-    const checked = !!entry.daily[id];
-    let max = cfg.weight || 0;
-    let pts = checked ? (cfg.weight || 0) : 0;
-    if (cfg.starsWeight) {
-      max += cfg.starsWeight;
-      if (checked) { const r = entry.daily[id + 'Rating'] || 0; pts += (r / 5) * cfg.starsWeight; }
-    }
-    if (cfg.subratings) {
-      Object.keys(cfg.subratings).forEach(subId => {
-        const subW = cfg.subratings[subId]; max += subW;
-        if (checked) { const r = entry.daily[id + '_' + subId] || 0; pts += (r / 5) * subW; }
-      });
-    }
-    bodyEarned += pts; bodyMax += max;
-    breakdown.push({ id, label: getDailyItemLabel(id), points: pts, max, group: 'body' });
-  });
-
-  // Normalise each component to 0–100 (so adding/removing practices doesn't shift the scale)
-  const body = bodyMax > 0 ? (bodyEarned / bodyMax) * 100 : 0;
-  const mind = mindMax > 0 ? (mindEarned / mindMax) * 100 : 0;
-
-  const total = (body + mind) / 2;
-
-  return { body, mind, total, max: 100, hasEntry: true, breakdown };
-}
-
-const _avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
-
-// Week score = average of the daily scores over logged days in that week
-function scoreWeek(weekStart) {
+// One week, Monday → Sunday
+function collectWeek(weekStart) {
   const all = getAllEntries();
   const dayResults = [];
   for (let i = 0; i < 7; i++) {
     const iso = isoDate(addDays(weekStart, i));
-    const entry = all[iso];
-    const r = entry ? scoreDay(entry) : { total: 0, body: 0, mind: 0, hasEntry: false, breakdown: [] };
-    dayResults.push({ date: iso, dayName: DAY_NAMES_SHORT[i], ...r });
+    dayResults.push({ date: iso, dayName: DAY_NAMES_SHORT[i], hasEntry: !!all[iso] });
   }
   const logged = dayResults.filter(d => d.hasEntry);
-  // Weekly task hits (kept for the report, not part of the score)
+  // A weekly task counts as done if any day of the week has it ticked
   const weeklyHits = {};
-  Object.keys(WEEKLY_SCORING).forEach(k => weeklyHits[k] = false);
-  dayResults.forEach(d => { const e = all[d.date]; if (e && e.weekly) Object.keys(weeklyHits).forEach(k => { if (e.weekly[k]) weeklyHits[k] = true; }); });
+  WEEKLY_ITEMS.forEach(i => weeklyHits[i.id] = false);
+  dayResults.forEach(d => {
+    const e = all[d.date];
+    if (e && e.weekly) Object.keys(weeklyHits).forEach(k => { if (e.weekly[k]) weeklyHits[k] = true; });
+  });
   return {
-    total:   _avg(logged.map(d => d.total)),
-    max: 100,
     loggedDays: logged.length,
-    avgBody: _avg(logged.map(d => d.body)),
-    avgMind: _avg(logged.map(d => d.mind)),
     weeklyHits,
     weekStart: isoDate(weekStart),
     weekEnd: isoDate(addDays(weekStart, 6)),
@@ -7825,78 +7369,50 @@ function scoreWeek(weekStart) {
   };
 }
 
-// Month score = average of the daily scores over logged days in the calendar month
-function scoreMonth(year, month) {
+// One month — its weeks, plus which monthly tasks were hit anywhere in it
+function collectMonth(year, month) {
   const all = getAllEntries();
   const pad = n => String(n).padStart(2, '0');
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const dayScores = [], bodyScores = [], mindScores = [];
+  let loggedDays = 0;
   for (let d = 1; d <= daysInMonth; d++) {
-    const iso = year + '-' + pad(month + 1) + '-' + pad(d);
-    const e = all[iso];
-    if (e && e.daily) {
-      const r = scoreDay(e);
-      dayScores.push(r.total); bodyScores.push(r.body); mindScores.push(r.mind);
-    }
+    const e = all[year + '-' + pad(month + 1) + '-' + pad(d)];
+    if (e && e.daily) loggedDays++;
   }
   const weeks = getMonthWeeks(year, month);
-  const weekResults = weeks.map(w => scoreWeek(w));
+  const weekResults = weeks.map(w => collectWeek(w));
   const monthStart = weeks.length ? weeks[0] : firstMondayOfMonth(year, month);
   const monthEnd   = weeks.length ? addDays(weeks[weeks.length - 1], 6) : monthStart;
   const monthlyHits = {};
-  Object.keys(MONTHLY_SCORING).forEach(k => monthlyHits[k] = false);
+  MONTHLY_ITEMS.forEach(i => monthlyHits[i.id] = false);
   Object.keys(all).forEach(dateStr => {
     const dd = parseISODate(dateStr);
-    if (dd >= monthStart && dd <= monthEnd) { const e = all[dateStr]; if (e && e.monthly) Object.keys(monthlyHits).forEach(k => { if (e.monthly[k]) monthlyHits[k] = true; }); }
+    if (dd >= monthStart && dd <= monthEnd) {
+      const e = all[dateStr];
+      if (e && e.monthly) Object.keys(monthlyHits).forEach(k => { if (e.monthly[k]) monthlyHits[k] = true; });
+    }
   });
   return {
-    total: _avg(dayScores), max: 100, loggedDays: dayScores.length,
-    avgBody: _avg(bodyScores), avgMind: _avg(mindScores),
-    weekResults, monthlyHits, year, month,
+    loggedDays, weekResults, monthlyHits, year, month,
     monthStart: isoDate(monthStart), monthEnd: isoDate(monthEnd)
   };
 }
 
-// Year score = average of the daily scores over logged days in the year
-function scoreYear(year) {
+// One year — its 12 months, plus how many days were logged in it
+function collectYear(year) {
   const monthResults = [];
-  for (let m = 0; m < 12; m++) monthResults.push(scoreMonth(year, m));
+  for (let m = 0; m < 12; m++) monthResults.push(collectMonth(year, m));
   const all = getAllEntries();
-  const dayScores = [];
+  let loggedDays = 0;
   Object.keys(all).forEach(dateStr => {
     if (dateStr.slice(0, 4) !== String(year)) return;
     const e = all[dateStr];
-    if (e && e.daily) dayScores.push(scoreDay(e).total);
+    if (e && e.daily) loggedDays++;
   });
-  return { total: _avg(dayScores), max: 100, loggedDays: dayScores.length, monthResults, year };
+  return { loggedDays, monthResults, year };
 }
 
 /* ---------- REPORTS — UI HELPERS ---------- */
-function gradeFor(score) {
-  if (score >= 90) return 'Excellent — a beautiful day';
-  if (score >= 75) return 'Strong — keep going';
-  if (score >= 60) return 'Steady — good base';
-  if (score >= 40) return 'Mixed — room to grow';
-  if (score >= 20) return 'Low — gentle reset tomorrow';
-  return 'Very low — be kind to yourself';
-}
-function threeScoreBox(label, value, has) {
-  const v   = has ? Math.round(value) : '—';
-  const pct = has ? Math.max(0, Math.min(100, value)) : 0;
-  return '<div class="stat-box"><div class="stat-num" style="font-size:1.6em;">' + v + '</div>'
-       + '<div class="stat-label">' + label + '</div>'
-       + '<div class="score-bar" style="margin:7px 0 0; height:8px;"><div class="score-bar-fill" style="width:' + pct + '%"></div></div>'
-       + '</div>';
-}
-function scoreDisplayHtml(value, max) {
-  const v = Math.round(value);
-  const pct = Math.max(0, Math.min(100, (value / max) * 100));
-  return '<div class="score-display">' +
-         '<span class="score-num-big">' + v + '</span>' +
-         '<span class="score-max-label">/ ' + max + '</span></div>' +
-         '<div class="score-bar"><div class="score-bar-fill" style="width:' + pct + '%"></div></div>' +
-         '<div class="score-grade">' + gradeFor(v) + '</div>';
-}
 function statBoxHtml(num, label) {
   return '<div class="stat-box"><div class="stat-num">' + num + '</div><div class="stat-label">' + label + '</div></div>';
 }
@@ -8036,21 +7552,13 @@ function renderDayReport(c) {
   if (!dateStr) { c.innerHTML = '<div class="card"><p>Pick a date.</p></div>'; return; }
   const all = getAllEntries();
   const entry = all[dateStr];
-  let html = '<div class="card"><h2>Day Score — ' + dateStr + '</h2>';
+  let html = '<div class="card"><h2>Day — ' + dateStr + '</h2>';
   if (!entry) {
     html += '<p style="color:var(--soft); text-align:center; padding:20px 0;">No entry for this day yet.</p>';
     html += '</div>';
     c.innerHTML = html;
     return;
   }
-  const r = scoreDay(entry);
-  html += scoreDisplayHtml(r.total, 100);
-  html += '<p style="text-align:center; color:var(--soft); font-size:0.85em; margin:2px 0 0;">average of the 2 scores below</p>';
-  html += '<div class="stat-grid" style="margin-top:14px;">';
-  html += threeScoreBox('Body & Rhythm', r.body, true);
-  html += threeScoreBox('Mind &amp; Self-Discipline', r.mind, true);
-  html += '</div>';
-
   // Sleep schedule
   if (entry.wakeTime || entry.bedTime) {
     const wakeLbl = entry.wakeTime ? formatTime12hFromHHMM(entry.wakeTime) : '—';
@@ -8113,47 +7621,42 @@ function renderDayReport(c) {
     html += '</div>';
   }
 
-  html += '<h3 style="margin-top:18px;">Practice breakdown</h3>';
-  const dailyIds = new Set(DAILY_ITEMS.filter(i => !i.rateOnly).map(i => i.id));
-  r.breakdown.forEach(b => {
-    const pct = b.max > 0 ? Math.round((b.points / b.max) * 100) : 0;
-    let stateIcon = '';
-    if (dailyIds.has(b.id)) {
-      const isYes = entry.daily && entry.daily[b.id] === true;
-      const isNo  = entry.dailyNo && entry.dailyNo[b.id];
-      if (isYes)      stateIcon = '<span title="Done" style="color:var(--good);font-size:1em;margin-right:6px;">✓</span>';
-      else if (isNo)  stateIcon = '<span title="Not done" style="color:#c0552a;font-size:1em;margin-right:6px;">✗</span>';
-      else            stateIcon = '<span title="Not filled" style="color:var(--soft);font-size:1em;margin-right:6px;">?</span>';
-    }
+  // Practices — what was done, and the Mind ratings given
+  html += '<h3 style="margin-top:18px;">Practices</h3>';
+  DAILY_ITEMS.forEach(item => {
+    if (item.retired) return;
+    if (item.rateOnly) return;                       // listed separately below
+    if (!isPracticeApplicable(item, entry, dateStr)) return;
+    const isYes = entry.daily && entry.daily[item.id] === true;
+    const isNo  = entry.dailyNo && entry.dailyNo[item.id];
+    const stateIcon = isYes
+      ? '<span title="Done" style="color:var(--good);font-size:1em;margin-right:6px;">✓</span>'
+      : isNo
+        ? '<span title="Not done" style="color:#c0552a;font-size:1em;margin-right:6px;">✗</span>'
+        : '<span title="Not filled" style="color:var(--soft);font-size:1em;margin-right:6px;">?</span>';
     // Append meal note inline if this item has one
-    const mealItem = DAILY_ITEMS.find(i => i.id === b.id && i.mealKey);
-    const mealNote = mealItem && entry.mealNotes && entry.mealNotes[mealItem.mealKey];
-    html += '<div class="progress-row"><span>' + stateIcon + b.label
-          + (mealNote ? ' <span style="color:var(--soft); font-style:italic; font-size:0.85em;">— ' + esc(mealNote) + '</span>' : '')
-          + '</span>';
-    html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + b.points.toFixed(1) + ' / ' + b.max + '</span></div>';
+    const mealNote = item.mealKey && entry.mealNotes && entry.mealNotes[item.mealKey];
+    const yesNote  = isYes && entry.yesNotes && entry.yesNotes[item.id];
+    const extra = mealNote || yesNote;
+    html += '<div style="padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
+          + stateIcon + esc(item.label)
+          + (extra ? ' <span style="color:var(--soft); font-style:italic; font-size:0.85em;">— ' + esc(extra) + '</span>' : '')
+          + '</div>';
   });
-  html += '</div>';
 
-  // Time allocation for the day
-  if (entry.minutes) {
-    const totalMin = TIME_AREAS.reduce((s,a) => s + (entry.minutes[a.id] || 0), 0);
-    if (totalMin > 0) {
-      html += '<div class="card"><h2>Time Allocation</h2>';
-      TIME_AREAS.forEach(a => {
-        const m = entry.minutes[a.id] || 0;
-        if (m > 0) {
-          const pct = Math.round(m / totalMin * 100);
-          html += '<div class="progress-row"><span>' + a.label + '</span>';
-          html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-          html += '<span class="pct">' + m + ' min</span></div>';
-        }
-      });
-      html += '<p style="color:var(--soft); text-align:right; margin-top:8px;">Total: ' + totalMin + ' / 1440 min</p>';
-      html += '</div>';
-    }
+  const mindItems = DAILY_ITEMS.filter(i => i.rateOnly && !i.retired);
+  if (mindItems.length) {
+    html += '<h3 style="margin-top:18px;">Mind &amp; Self-Discipline</h3>';
+    mindItems.forEach(item => {
+      let rating = entry.daily && entry.daily[item.id + 'Rating'];
+      if (rating === undefined || rating === null) rating = (entry.daily && entry.daily[item.id] === true) ? 5 : 0;
+      html += '<div style="display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
+            + '<span>' + esc(item.label) + '</span>'
+            + '<span style="color:#e6b84a; white-space:nowrap;">' + '★'.repeat(rating) + '<span style="color:var(--line);">' + '★'.repeat(5 - rating) + '</span></span>'
+            + '</div>';
+    });
   }
+  html += '</div>';
 
   // Reflection
   const madeHappyNote = (entry.yesNotes && entry.yesNotes.madeHappy) || entry.kindness || '';
@@ -8805,7 +8308,7 @@ function renderWeekReport(c) {
     c.innerHTML = '<div class="card"><p>This month doesn\'t have a Week ' + (idx+1) + '.</p></div>'; return;
   }
   const monday = weeks[idx];
-  const r = scoreWeek(monday);
+  const r = collectWeek(monday);
 
   const _allEntries = getAllEntries();
   const mondayEntry  = _allEntries[r.weekStart] || {};
@@ -8814,12 +8317,9 @@ function renderWeekReport(c) {
   const weekReflection = (sundayEntry.weekReflection || '').trim();
 
   let html = '<div class="card">';
-  html += '<h2>Week Score — Week ' + (idx+1) + ' of ' + MONTH_NAMES_FULL[month] + ' ' + year + '</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">Monday → Sunday &middot; ' + r.weekStart + ' to ' + r.weekEnd + ' &middot; average of ' + r.loggedDays + ' logged day' + (r.loggedDays === 1 ? '' : 's') + '</p>';
-  html += scoreDisplayHtml(r.total, 100);
+  html += '<h2>Week ' + (idx+1) + ' of ' + MONTH_NAMES_FULL[month] + ' ' + year + '</h2>';
+  html += '<p style="color:var(--soft); margin-top:0;">Monday → Sunday &middot; ' + r.weekStart + ' to ' + r.weekEnd + '</p>';
   html += '<div class="stat-grid" style="margin-top:18px;">';
-  html += statBoxHtml(Math.round(r.avgBody), 'Avg Body & Rhythm');
-  html += statBoxHtml(Math.round(r.avgMind), 'Avg Mind & Discipline');
   html += statBoxHtml(r.loggedDays + '/7', 'Days logged');
   html += '</div>';
 
@@ -8830,14 +8330,6 @@ function renderWeekReport(c) {
     html += '<div style="white-space:pre-line; color:var(--ink);">' + esc(weekPlan) + '</div>';
     html += '</div>';
   }
-
-  html += '<h3 style="margin-top:18px;">Daily scores</h3>';
-  r.dayResults.forEach(d => {
-    const pct = Math.round(d.total);
-    html += '<div class="progress-row"><span>' + d.dayName + ' ' + d.date + '</span>';
-    html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + (d.hasEntry ? d.total.toFixed(0) + '/100' : '— no entry') + '</span></div>';
-  });
 
   // Shabads recited this week — one line per day that has a Shabad noted
   const _wkShabads = getShabadsInRange(r.dayResults.map(d => d.date));
@@ -8864,7 +8356,6 @@ function renderWeekReport(c) {
     }
   });
   WEEKLY_ITEMS.forEach(i => {
-    const w    = WEEKLY_SCORING[i.id] || 0;
     const done = r.weeklyHits[i.id];
     const dStr = done && _wDates[i.id] ? ' <span style="color:var(--good); font-style:italic;">— done ' + formatPerformedDate(_wDates[i.id]) + '</span>' : '';
     const note = done && _wNotes[i.id] ? ' <span style="color:var(--soft); font-style:italic; font-size:0.9em;">· ' + esc(_wNotes[i.id]) + '</span>' : '';
@@ -8880,7 +8371,7 @@ function renderWeekReport(c) {
     html += '</div>';
   }
 
-  html += '</div>'; // end week-score card
+  html += '</div>'; // end week summary card
 
   // ── Practice Tracker table ──
   html += '<div class="card">';
@@ -9280,7 +8771,7 @@ function renderMonthReport(c) {
   const month = reportState.month;
   const year  = reportState.year;
   if (isNaN(month) || isNaN(year)) { c.innerHTML = '<div class="card"><p>Pick a month and year.</p></div>'; return; }
-  const r = scoreMonth(year, month);
+  const r = collectMonth(year, month);
 
   // Month plan — stored on the 1st of the month (month is 0-indexed, ISO needs 1-indexed)
   const _firstOfMonth = year + '-' + String(month + 1).padStart(2,'0') + '-01';
@@ -9298,21 +8789,17 @@ function renderMonthReport(c) {
   }
 
   html += '<div class="card">';
-  html += '<h2>Month Score — ' + MONTH_NAMES_FULL[month] + ' ' + year + '</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">Average of ' + r.loggedDays + ' logged day' + (r.loggedDays === 1 ? '' : 's') + ' this month</p>';
-  html += scoreDisplayHtml(r.total, 100);
+  html += '<h2>' + MONTH_NAMES_FULL[month] + ' ' + year + '</h2>';
   html += '<div class="stat-grid" style="margin-top:18px;">';
-  html += statBoxHtml(Math.round(r.avgBody), 'Avg Body & Rhythm');
-  html += statBoxHtml(Math.round(r.avgMind), 'Avg Mind & Discipline');
   html += statBoxHtml(r.loggedDays, 'Days logged');
   html += '</div>';
 
-  html += '<h3 style="margin-top:18px;">Weekly scores</h3>';
+  html += '<h3 style="margin-top:18px;">Days logged per week</h3>';
   r.weekResults.forEach((w, i) => {
-    const pct = Math.round(w.total);
+    const pct = Math.round((w.loggedDays / 7) * 100);
     html += '<div class="progress-row"><span>Week ' + (i+1) + ' (' + w.weekStart + ' → ' + w.weekEnd + ')</span>';
     html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + w.total.toFixed(0) + '/100</span></div>';
+    html += '<span class="pct">' + w.loggedDays + '/7</span></div>';
   });
 
   // Shabads recited this month — grouped by week
@@ -9480,28 +8967,18 @@ function renderLast30DaysReport(c) {
 
   // Build day results for all 30 days
   const dayResults = [];
-  const bodyScores = [], mindScores = [], dayScores = [];
   for (let i = 0; i < 30; i++) {
     const d = addDays(startDate, i);
     const iso = isoDate(d);
     const dayIdx = d.getDay() === 0 ? 6 : d.getDay() - 1;
-    const entry = all[iso];
-    const r = entry ? scoreDay(entry) : { total: 0, body: 0, mind: 0, hasEntry: false, breakdown: [] };
-    dayResults.push({ date: iso, dayName: DAY_NAMES_SHORT[dayIdx], ...r });
-    if (r.hasEntry) {
-      dayScores.push(r.total); bodyScores.push(r.body); mindScores.push(r.mind);
-    }
+    dayResults.push({ date: iso, dayName: DAY_NAMES_SHORT[dayIdx], hasEntry: !!all[iso] });
   }
-  const loggedDays = dayScores.length;
-  const totalScore = _avg(dayScores);
+  const loggedDays = dayResults.filter(d => d.hasEntry).length;
 
   let html = '<div class="card">';
-  html += '<h2>Last 30 Days — Performance Overview</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">' + startStr + ' → ' + endStr + ' · Average of ' + loggedDays + ' logged day' + (loggedDays === 1 ? '' : 's') + '</p>';
-  html += scoreDisplayHtml(totalScore, 100);
+  html += '<h2>Last 30 Days</h2>';
+  html += '<p style="color:var(--soft); margin-top:0;">' + startStr + ' → ' + endStr + '</p>';
   html += '<div class="stat-grid" style="margin-top:18px;">';
-  html += statBoxHtml(Math.round(_avg(bodyScores)), 'Avg Body & Rhythm');
-  html += statBoxHtml(Math.round(_avg(mindScores)), 'Avg Mind & Discipline');
   html += statBoxHtml(loggedDays + '/30', 'Days Logged');
   html += '</div>';
 
@@ -9509,56 +8986,21 @@ function renderLast30DaysReport(c) {
   const weekChunks = [];
   for (let i = 0; i < 30; i += 7) {
     const chunk = dayResults.slice(i, Math.min(i + 7, 30));
-    const logged = chunk.filter(d => d.hasEntry);
-    const avg = _avg(logged.map(d => d.total));
-    const start = chunk[0].date;
-    const end = chunk[chunk.length - 1].date;
-    weekChunks.push({ start, end, avg, loggedDays: logged.length });
+    weekChunks.push({
+      start: chunk[0].date,
+      end: chunk[chunk.length - 1].date,
+      loggedDays: chunk.filter(d => d.hasEntry).length,
+      days: chunk.length
+    });
   }
-  html += '<h3 style="margin-top:18px;">Weekly breakdown</h3>';
+  html += '<h3 style="margin-top:18px;">Days logged per week</h3>';
   weekChunks.forEach((w, i) => {
-    const pct = Math.round(w.avg);
+    const pct = Math.round((w.loggedDays / w.days) * 100);
     html += '<div class="progress-row"><span>Week ' + (i + 1) + ' <span style="color:var(--soft); font-size:0.85em;">(' + w.start.slice(5) + ' → ' + w.end.slice(5) + ')</span></span>';
     html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + (w.loggedDays > 0 ? w.avg.toFixed(0) + '/100' : '—') + '</span></div>';
-  });
-
-  // Daily scores
-  html += '<h3 style="margin-top:18px;">Daily scores</h3>';
-  dayResults.forEach(d => {
-    const pct = Math.round(d.total);
-    html += '<div class="progress-row"><span>' + d.dayName + ' ' + d.date.slice(5) + '</span>';
-    html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + (d.hasEntry ? d.total.toFixed(0) + '/100' : '—') + '</span></div>';
+    html += '<span class="pct">' + w.loggedDays + '/' + w.days + '</span></div>';
   });
   html += '</div>';
-
-  // Trend — best and worst days
-  const logged = dayResults.filter(d => d.hasEntry);
-  if (logged.length >= 3) {
-    const sorted = logged.slice().sort((a, b) => b.total - a.total);
-    const best  = sorted.slice(0, 3);
-    const worst = sorted.slice(-3).reverse();
-    html += '<div class="card"><h2>🏆 Best & Worst Days</h2>';
-    html += '<div style="display:flex; gap:20px; flex-wrap:wrap;">';
-    html += '<div style="flex:1; min-width:200px;">';
-    html += '<h3 style="color:var(--good);">Top 3</h3>';
-    best.forEach(d => {
-      html += '<div class="progress-row"><span>' + d.dayName + ' ' + d.date + '</span>';
-      html += '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(d.total) + '%"></div></div>';
-      html += '<span class="pct">' + d.total.toFixed(0) + '</span></div>';
-    });
-    html += '</div>';
-    html += '<div style="flex:1; min-width:200px;">';
-    html += '<h3 style="color:#c0552a;">Bottom 3</h3>';
-    worst.forEach(d => {
-      html += '<div class="progress-row"><span>' + d.dayName + ' ' + d.date + '</span>';
-      html += '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(d.total) + '%"></div></div>';
-      html += '<span class="pct">' + d.total.toFixed(0) + '</span></div>';
-    });
-    html += '</div>';
-    html += '</div></div>';
-  }
 
   // Consistency streak — longest consecutive logged days in the range
   let maxStreak = 0, curStreak = 0;
@@ -9566,24 +9008,13 @@ function renderLast30DaysReport(c) {
     if (d.hasEntry) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
     else curStreak = 0;
   });
-  // Days missed
   const missed = 30 - loggedDays;
-  // Score trend — first half vs second half
-  const firstHalf  = dayResults.slice(0, 15).filter(d => d.hasEntry);
-  const secondHalf = dayResults.slice(15).filter(d => d.hasEntry);
-  const firstAvg   = _avg(firstHalf.map(d => d.total));
-  const secondAvg  = _avg(secondHalf.map(d => d.total));
-  const trendDiff  = secondAvg - firstAvg;
-  const trendLabel = trendDiff > 2 ? '📈 Improving' : trendDiff < -2 ? '📉 Declining' : '➡️ Steady';
 
-  html += '<div class="card"><h2>📊 Consistency & Trend</h2>';
+  html += '<div class="card"><h2>📊 Consistency</h2>';
   html += '<div class="stat-grid">';
   html += statBoxHtml(maxStreak + ' days', 'Best Streak');
   html += statBoxHtml(missed, 'Days Missed');
-  html += statBoxHtml(trendLabel, 'Trend');
-  html += statBoxHtml((trendDiff >= 0 ? '+' : '') + trendDiff.toFixed(1), 'Score Shift');
   html += '</div>';
-  html += '<p style="color:var(--soft); font-size:0.88em; margin-top:10px;">Trend compares average of the first 15 days vs the last 15 days.</p>';
   html += '</div>';
 
   // Practice tracker — show last 7 days only (otherwise table is too wide)
@@ -9773,7 +9204,7 @@ function reflFlagOn(entry, flag) {
   return !!(flag.legacyDailyKey && entry.daily && entry.daily[flag.legacyDailyKey] === true);
 }
 
-// 'Woke up before sunrise' was a scored daily practice until 2026-12-18
+// 'Woke up before sunrise' was a daily practice until 2026-12-18
 function isWakeSunriseOn(entry) {
   return reflFlagOn(entry, { key: 'wakeSunrise', legacyDailyKey: 'wakeSunrise' });
 }
@@ -10167,19 +9598,19 @@ document.addEventListener('keydown', function (e) {
 function renderYearReport(c) {
   const year = reportState.year;
   if (isNaN(year)) { c.innerHTML = '<div class="card"><p>Pick a year.</p></div>'; return; }
-  const r = scoreYear(year);
+  const r = collectYear(year);
 
   let html = '<div class="card">';
-  html += '<h2>Year Score — ' + year + '</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">Average of ' + r.loggedDays + ' logged day' + (r.loggedDays === 1 ? '' : 's') + ' this year</p>';
-  html += scoreDisplayHtml(r.total, 100);
+  html += '<h2>Year — ' + year + '</h2>';
+  html += '<p style="color:var(--soft); margin-top:0;">' + r.loggedDays + ' day' + (r.loggedDays === 1 ? '' : 's') + ' logged this year</p>';
 
-  html += '<h3 style="margin-top:18px;">Monthly scores</h3>';
+  html += '<h3 style="margin-top:18px;">Days logged per month</h3>';
   r.monthResults.forEach((m, i) => {
-    const pct = Math.round(m.total);
+    const inMonth = new Date(year, i + 1, 0).getDate();
+    const pct = Math.round((m.loggedDays / inMonth) * 100);
     html += '<div class="progress-row"><span>' + MONTH_NAMES_SHORT[i] + ' ' + year + '</span>';
     html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '<span class="pct">' + m.total.toFixed(0) + '/100</span></div>';
+    html += '<span class="pct">' + m.loggedDays + '/' + inMonth + '</span></div>';
   });
   html += '</div>';
 
@@ -10306,234 +9737,6 @@ function renderSleepChartHtml(rows) {
   return html;
 }
 
-/* ---------- SCORING TAB ---------- */
-function renderScoringTab() {
-  const c = document.getElementById('scoringContent');
-  let html = '';
-
-  // 1. Explanation card
-  html += '<div class="card"><h2>How Scoring Works</h2>';
-  html += '<p>Each <strong>day</strong> gets <strong>two scores</strong>, each out of 100, and the day score is their <strong>average</strong>:</p>';
-  html += '<ul style="line-height:1.7;">';
-  html += '<li><strong>Body &amp; Rhythm</strong> — your physical &amp; routine practices.</li>';
-  html += '<li><strong>Mind &amp; Self-Discipline</strong> — the slot-rated practices.</li>';
-  html += '</ul>';
-  html += '<p>Body &amp; Rhythm and Mind are each <strong>normalised to 100</strong> — you earn a share of the total available weight, scaled to 100. So adding or removing a practice never breaks the scale (e.g. earning 125 of 150 possible = 83).</p>';
-  html += '<div class="scoring-formula">day_score = average( body, mind )<br>body / mind = (earned ÷ total_applicable_weight) × 100</div>';
-  html += '<p>A <strong>week</strong> is the average of its logged daily scores; a <strong>month</strong> the average of its logged daily scores; the <strong>year</strong> the average of all logged days.</p>';
-  html += '<p style="color:var(--soft); font-style:italic; margin-top:12px;">Practices hidden on a given day (Sunday-only, Home-only) are left out of that day\'s total, so they never drag the score down.</p>';
-  html += '</div>';
-
-  // 2. Body & Rhythm weights
-  html += '<div class="card"><h2>Body &amp; Rhythm — Practice Weights</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">Relative importance of each practice. The total can be anything — the score is normalised to 100. Sub-rows (stars / Suryanamaskar / Pranayam) are partial-credit portions.</p>';
-  html += '<div id="bodyWeightsForm"></div>';
-  html += '<div class="weight-total ok" id="bodyWeightSum" style="text-align:right;"></div>';
-  html += '</div>';
-
-  // 3. Mind & Self-Discipline — managed elsewhere
-  html += '<div class="card"><h2>Mind &amp; Self-Discipline — Practice Weights</h2>';
-  html += '<p style="color:var(--soft); margin-top:0;">These practices and their weights are managed in <strong>“Manage Mind &amp; Self-Discipline Practices”</strong> above (in this tab) — where you can add, edit, remove and reorder them too.</p>';
-  html += '</div>';
-
-  // 4. Save / reset
-  html += '<div class="card">';
-  html += '<div class="button-row">';
-  html += '<button class="primary" onclick="saveWeights()">Save Weights</button>';
-  html += '<button class="secondary" onclick="confirmResetWeights()">Reset to Defaults</button>';
-  html += '</div>';
-  html += '<div id="weightsMsg" class="status-msg"></div>';
-  html += '</div>';
-
-  c.innerHTML = html;
-
-  buildSectionWeightsForm('bodyWeightsForm', false);
-  updateWeightSums();
-}
-
-function makeWeightInput(id, value, onChange) {
-  const inp = document.createElement('input');
-  inp.type = 'number';
-  inp.min = 0;
-  inp.step = 0.5;
-  inp.id = id;
-  inp.value = value;
-  inp.className = 'weight-input';
-  inp.addEventListener('input', () => {
-    const v = parseFloat(inp.value);
-    onChange(isNaN(v) ? 0 : v);
-  });
-  return inp;
-}
-
-// Build the weight editor for one section. isMind=true → slot-rated practices; false → Body & Rhythm.
-function buildSectionWeightsForm(containerId, isMind) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = '';
-  Object.keys(DAILY_SCORING).forEach(id => {
-    const cfg = DAILY_SCORING[id];
-    const mind = !!cfg.rateOnly;
-    if (mind !== isMind) return;
-    const item = DAILY_ITEMS.find(i => i.id === id);
-    const label = item ? item.label : id;
-
-    const row = document.createElement('div');
-    row.className = 'weight-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'weight-label';
-    lbl.textContent = label;
-    row.appendChild(lbl);
-    if (cfg.rateOnly) {
-      row.appendChild(makeWeightInput('w_d_' + id, cfg.ratingWeight, v => {
-        DAILY_SCORING[id].ratingWeight = v;
-        updateWeightSums();
-      }));
-      el.appendChild(row);
-      return;
-    }
-    row.appendChild(makeWeightInput('w_d_' + id, cfg.weight, v => {
-      DAILY_SCORING[id].weight = v;
-      updateWeightSums();
-    }));
-    el.appendChild(row);
-
-    if (cfg.starsWeight !== undefined) {
-      const sr = document.createElement('div');
-      sr.className = 'weight-row weight-sub';
-      const sl = document.createElement('span');
-      sl.className = 'weight-label';
-      sl.textContent = '↳ Stars (intensity rating)';
-      sr.appendChild(sl);
-      sr.appendChild(makeWeightInput('w_d_' + id + '_stars', cfg.starsWeight, v => {
-        DAILY_SCORING[id].starsWeight = v;
-        updateWeightSums();
-      }));
-      el.appendChild(sr);
-    }
-
-    if (cfg.subratings) {
-      Object.keys(cfg.subratings).forEach(subId => {
-        const sr = document.createElement('div');
-        sr.className = 'weight-row weight-sub';
-        let subLabel = subId;
-        if (item && item.subratings) {
-          const sub = item.subratings.find(s => s.id === subId);
-          if (sub) subLabel = sub.title;
-        }
-        const sl = document.createElement('span');
-        sl.className = 'weight-label';
-        sl.textContent = '↳ ' + subLabel;
-        sr.appendChild(sl);
-        sr.appendChild(makeWeightInput('w_d_' + id + '_' + subId, cfg.subratings[subId], v => {
-          DAILY_SCORING[id].subratings[subId] = v;
-          updateWeightSums();
-        }));
-        el.appendChild(sr);
-      });
-    }
-  });
-}
-
-function updateWeightSums() {
-  let bodySum = 0, mindSum = 0;
-  Object.values(DAILY_SCORING).forEach(cfg => {
-    if (cfg.rateOnly) { mindSum += cfg.ratingWeight || 0; return; }
-    bodySum += cfg.weight || 0;
-    if (cfg.starsWeight) bodySum += cfg.starsWeight;
-    if (cfg.subratings) Object.values(cfg.subratings).forEach(v => bodySum += v);
-  });
-  const round = n => Math.round(n * 100) / 100;
-  const b = document.getElementById('bodyWeightSum');
-  if (b) b.textContent = 'Total weight: ' + round(bodySum) + '  →  normalised to 100';
-  const m = document.getElementById('mindWeightSum');
-  if (m) m.textContent = 'Total weight: ' + round(mindSum) + '  →  normalised to 100';
-}
-
-function buildWeeklyWeightsForm() {
-  const el = document.getElementById('weeklyWeightsForm');
-  el.innerHTML = '';
-  Object.keys(WEEKLY_SCORING).forEach(id => {
-    const item = WEEKLY_ITEMS.find(i => i.id === id);
-    const label = item ? item.label : id;
-    const row = document.createElement('div');
-    row.className = 'weight-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'weight-label';
-    lbl.textContent = label;
-    row.appendChild(lbl);
-    row.appendChild(makeWeightInput('w_w_' + id, WEEKLY_SCORING[id], v => {
-      WEEKLY_SCORING[id] = v;
-      updateAllWeightTotals();
-    }));
-    el.appendChild(row);
-  });
-}
-
-function buildMonthlyWeightsForm() {
-  const el = document.getElementById('monthlyWeightsForm');
-  el.innerHTML = '';
-  Object.keys(MONTHLY_SCORING).forEach(id => {
-    const item = MONTHLY_ITEMS.find(i => i.id === id);
-    const label = item ? item.label : id;
-    const row = document.createElement('div');
-    row.className = 'weight-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'weight-label';
-    lbl.textContent = label;
-    row.appendChild(lbl);
-    row.appendChild(makeWeightInput('w_m_' + id, MONTHLY_SCORING[id], v => {
-      MONTHLY_SCORING[id] = v;
-      updateAllWeightTotals();
-    }));
-    el.appendChild(row);
-  });
-}
-
-function computeDailyWeightTotal() {
-  let t = 0;
-  Object.values(DAILY_SCORING).forEach(cfg => {
-    if (cfg.rateOnly) { t += cfg.ratingWeight || 0; return; }
-    t += cfg.weight || 0;
-    if (cfg.starsWeight) t += cfg.starsWeight;
-    if (cfg.subratings) Object.values(cfg.subratings).forEach(v => t += v);
-  });
-  return Math.round(t * 100) / 100;
-}
-function computeWeeklyWeightTotal() {
-  return Math.round(Object.values(WEEKLY_SCORING).reduce((s, v) => s + (v || 0), 0) * 100) / 100;
-}
-function computeMonthlyWeightTotal() {
-  return Math.round(Object.values(MONTHLY_SCORING).reduce((s, v) => s + (v || 0), 0) * 100) / 100;
-}
-
-function updateAllWeightTotals() {
-  setWeightTotal('dailyWeightTotal',   computeDailyWeightTotal(),   100);
-  setWeightTotal('weeklyWeightTotal',  computeWeeklyWeightTotal(),  20);
-  setWeightTotal('monthlyWeightTotal', computeMonthlyWeightTotal(), 20);
-}
-function setWeightTotal(elId, total, target) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  const ok = Math.abs(total - target) < 0.001;
-  el.textContent = (ok ? '✓ ' : '⚠ ') + 'Total: ' + total + ' / ' + target;
-  el.className = 'weight-total ' + (ok ? 'ok' : 'bad');
-}
-
-function saveWeights() {
-  // No sum requirement — Body & Mind are each normalised to 100 at score time.
-  persistCustomWeights();
-  showMsg('weightsMsg', 'Weights saved. Reports will use these values from now on.', 'success');
-}
-
-function confirmResetWeights() {
-  if (confirm('Reset Body & Rhythm weights to default values? (Mind practices are managed separately.)')) {
-    resetWeightsToDefaults();
-    applyMindPractices();   // re-sync Mind scoring from the practice list after the reset
-    renderScoringTab();
-    showMsg('weightsMsg', 'Body & Rhythm weights reset to defaults.', 'success');
-  }
-}
 
 /* ---------- DATA TAB ---------- */
 function exportJSON() {
@@ -10628,7 +9831,7 @@ function showTab(name) {
   document.getElementById(name).classList.add('active');
   if (name === 'reports')   renderReport();
   if (name === 'data-history')   { graphYear = new Date().getFullYear(); refreshHistoryList(); renderCalendarSection(); renderFoodLogSection(); renderBodyMeasurementsSection(); }
-  if (name === 'goals-scoring')  { renderScoringTab(); renderMindManager(); }
+  if (name === 'goals-scoring')  { renderMindManager(); }
   if (name === 'medicines') renderMedicinesTab();
   if (name === 'social')    renderSocialTab();
   if (name === 'financial') renderFinancialTab();
@@ -10665,7 +9868,6 @@ function autosave() {
   setTimeout(() => { ind.style.opacity = '0'; }, 3000);
   updateDaySummaryChip();
   renderNeverMissTwice();
-  updateScorePreview();
   updateStreakBadges();
   if (entry.daily && entry.daily.calledFriend === true && entry.calledFriends && entry.calledFriends.length > 0) {
     updateLastCalledOn(entry.calledFriends, entry.date);
@@ -10676,7 +9878,7 @@ function setupAutosave() {
   const debouncedSave = debounce(autosave, 1500);
   const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText','sleepAmountText','leisureText','familyTimeText'];
   ids.forEach(id => document.getElementById(id).addEventListener('input', debouncedSave));
-  ['dailyChecklist','weeklyChecklist','monthlyChecklist','minutesGrid'].forEach(cId => {
+  ['dailyChecklist','weeklyChecklist','monthlyChecklist'].forEach(cId => {
     document.getElementById(cId).addEventListener('change', debouncedSave);
   });
 }
