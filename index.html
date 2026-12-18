@@ -1781,20 +1781,6 @@
     70%  { transform: scale(1.1) rotate(6deg); }
     100% { transform: scale(1) rotate(0); }
   }
-  /* Weekly-shared field in read-only mode (e.g. Recite Shabad's text on Tue–Sun).
-     Looks like a chip rather than an editable field so it's clear it's display-only. */
-  .meal-note-input.week-shared-readonly {
-    background: rgba(139, 111, 71, 0.06);
-    border-color: transparent;
-    color: var(--accent);
-    font-style: italic;
-    cursor: default;
-  }
-  .meal-note-input.week-shared-readonly:focus {
-    outline: none;
-    border-color: transparent;
-    box-shadow: none;
-  }
   /* Inside the inline meal row, label should shrink-wrap its text */
   .meal-inline-row { flex: 1; display: flex; align-items: center; gap: 8px 10px; min-width: 0; flex-wrap: wrap; }
   .meal-inline-row label { flex: 0 1 auto; white-space: nowrap; }
@@ -1858,57 +1844,57 @@
   }
   .meal-col .meal-rate-wrap { justify-content: center; gap: 8px; }
 
-  /* Drinking Water & Sumiran — one cell per occasion */
-  .water-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .water-cell {
+  /* Cups of water — a simple −/+ stepper (0–6) */
+  .water-counter {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 7px;
-    padding: 11px 6px 10px;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 10px 11px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 8px;
-    text-align: center;
-    transition: background 0.15s, border-color 0.15s;
-    min-width: 0;
+    flex-wrap: wrap;
   }
-  .water-cell.checked   { background: #eef4fa; border-color: #7aa9d6; }
-  .water-cell.marked-no { background: #fdf0ec; border-color: #d98060; }
-  .water-cell-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
+  .water-step-btn {
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: #7aa9d6;
-    color: #fff;
-    font-size: 0.72em;
+    border: 1px solid #7aa9d6;
+    background: #eef4fa;
+    color: #35618c;
+    font-size: 1.3em;
     font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
     flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
   }
-  .water-cell.checked .water-cell-num { background: var(--good); }
-  .water-cell-label {
-    font-size: 0.8em;
-    color: var(--ink);
-    line-height: 1.25;
-    font-weight: bold;
-    min-height: 2.1em;
+  .water-step-btn:hover:not(:disabled) { background: #dceaf7; }
+  .water-step-btn:active:not(:disabled) { transform: scale(0.92); }
+  .water-step-btn:disabled { opacity: 0.35; cursor: default; }
+  .water-count-wrap {
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 76px;
+    justify-content: center;
   }
-  .water-cell-streak { margin-left: 0; }
-  .water-cell .ptog-wrap { margin-right: 0; margin-top: 0; justify-content: center; }
+  .water-count-val {
+    font-size: 1.7em;
+    font-weight: bold;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .water-count-max { font-size: 0.9em; color: var(--soft); }
+  .water-cups-vis { display: flex; gap: 4px; font-size: 1.15em; line-height: 1; }
+  .water-cups-vis span { opacity: 0.22; transition: opacity 0.15s; }
+  .water-cups-vis span.filled { opacity: 1; }
 
   @media (max-width: 600px) {
     .meal-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .water-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .food-block, .water-block { padding: 12px 10px; }
+    .water-counter { gap: 10px; }
   }
 
   /* ── Grouped single practices in one row (Prayers & Devotion; People & Connection) ── */
@@ -4608,42 +4594,44 @@ const DAILY_ITEMS = [
   // ── Body & Rhythm ──
   // 'wakeSunrise' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
   // past records stay in entry.daily.wakeSunrise and still count in the Reflection Tracker.
-  { id: 'sumiranPapaji',      section: 'Body & Rhythm', label: 'Sumiran (2 mins) for Papaji\'s Health' },
-  { id: 'greetSeniors', label: 'Greet & Kiss Senior Members in the Family' },
+  { id: 'greetSeniors',       section: 'Body & Rhythm', label: 'Greet & Kiss Senior Members in the Family' },
   { id: 'morningWalk',        label: 'Morning walk or jogging', subratings: [
     { id: 'suryanamaskar', title: 'Suryanamaskar', starLabels: ['', '1', '2', '3', '4', '5'] },
     { id: 'pranayam',      title: 'Pranayam',      starLabels: ['', '100+', '200+', '300+', '400+', '500+'] }
   ]},
   { id: 'trimNailsCut',  label: 'Trimming & nails cut', hint: 'Sunday grooming — keep it a weekly habit', sundayOnly: true },
   { id: 'takeSupplements', label: 'Take supplements (Vitamin-D, Iron, Calcium, etc) if needed', hint: 'Weekly top-up — only what you actually need', sundayOnly: true },
-  { id: 'waterSumiran1', label: 'Water Intake & Sumiran for Guru\'s Grace' },
+  { id: 'waterSumiran1', label: 'Cup of water 1' },
+  // Sits with the Prayers & Devotion group — kept next to morningPrayer so that
+  // card still renders in its usual place in the day.
+  { id: 'sumiranPapaji', label: 'Sumiran (2 mins) - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity' },
   { id: 'morningPrayer', label: 'Morning prayer', hint: 'On busy days, can be done during home → office commute', stars: true },
   { id: 'homemadeBreakfast',    label: 'Breakfast at proper time',         hint: '🕗 7:45–8:15 AM',   mealKey: 'breakfast'    },
-  { id: 'waterSumiran2', label: 'Water Intake & Sumiran for Health' },
-  { id: 'walkBreak1', label: 'Walk 5 mins & Toilet Break 1', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true },
-  { id: 'readHN',        label: 'Read HackerNews', hint: 'Stay curious — skim the front page for 5–10 minutes', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you learn today?' },
-  { id: 'checkedEmails', label: 'Checked Emails', hint: 'Skim your inbox — clear anything urgent before deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'Anything that needs follow-up?' },
+  { id: 'waterSumiran2', label: 'Cup of water 2' },
+  { id: 'walkBreak1', label: 'Walk 5 mins & Toilet Break 1', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
+  { id: 'readHN',        label: 'Read HackerNews', hint: 'Stay curious — skim the front page for 5–10 minutes', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you learn today?', retired: true, retiredOn: '2026-12-18' },
+  { id: 'checkedEmails', label: 'Checked Emails', hint: 'Skim your inbox — clear anything urgent before deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'Anything that needs follow-up?', retired: true, retiredOn: '2026-12-18' },
   { id: 'officeWork1', label: 'Productive Work Hour (1)', hint: '🕘 8:45–9:45 AM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
   { id: 'homemadeMorningSnack', label: 'Morning snacks at proper time',    hint: '🕙 10:40–11:10 AM', mealKey: 'morningSnack' },
-  { id: 'walkBreak2', label: 'Walk 5 mins & Toilet Break 2', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true },
-  { id: 'waterSumiran3', label: 'Water Intake & Sumiran for Love' },
+  { id: 'walkBreak2', label: 'Walk 5 mins & Toilet Break 2', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
+  { id: 'waterSumiran3', label: 'Cup of water 3' },
   { id: 'officeWork2', label: 'Productive Work Hour (2)', hint: '🕛 11:45–12:45 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
   { id: 'callWifey', label: 'Call Wifey', hint: 'A quick call before lunch — stay connected', officeOnly: true },
   { id: 'homemadeLunch',        label: 'Lunch at proper time',             hint: '🕜 1:30–2:00 PM',   mealKey: 'lunch'        },
   { id: 'chairPose', label: 'Sit in Chair Position for 1 minute', hint: 'Utkatasana — a short post-lunch hold to build strength & focus' },
-  { id: 'walkBreak3', label: 'Walk 5 mins & Toilet Break 3', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true },
-  { id: 'waterSumiran4', label: 'Water Intake & Sumiran for Wisdom' },
+  { id: 'walkBreak3', label: 'Walk 5 mins & Toilet Break 3', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
+  { id: 'waterSumiran4', label: 'Cup of water 4' },
   { id: 'officeWork3', label: 'Productive Work Hour (3)', hint: '🕒 3:00–4:00 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
   { id: 'homemadeEveningSnack', label: 'Evening snacks at proper time',    hint: '🕟 4:45–5:15 PM',   mealKey: 'eveningSnack' },
-  { id: 'walkBreak4', label: 'Walk 5 mins & Toilet Break 4', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true },
+  { id: 'walkBreak4', label: 'Walk 5 mins & Toilet Break 4', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'calledFriend', label: 'Called a friend', hint: 'Touch base — strengthens close & good friend tiers', multiPeoplePick: true },
-  { id: 'waterSumiran5', label: 'Water Intake & Sumiran for Wealth' },
+  { id: 'waterSumiran5', label: 'Cup of water 5' },
   { id: 'eveningGym',   label: 'Evening Gym for 5 mins', hint: 'Home day — a short movement session before dinner', homeOnly: true, noReason: true },
   { id: 'eveningPrayer', label: 'Evening prayer', hint: 'On busy days, can be done during office → home commute', stars: true },
   { id: 'familyTime',  label: 'Spent time with family', hint: 'Grandma, parents, brother, wife' },
   { id: 'homemadeDinner',       label: 'Dinner at proper time',            hint: '🕗 8:00–8:30 PM',   mealKey: 'dinner'       },
-  { id: 'reciteShabad', label: 'Recite Shabad for the Week', hint: 'A short evening recitation — anchors the week\'s ShabadVani', weekSharedField: { storeAs: 'weekShabad', placeholder: 'Which Shabad are you learning this week?' } },
-  { id: 'waterSumiran6', label: 'Water Intake & Sumiran for Family' },
+  { id: 'reciteShabad', label: 'Recite Shabad', hint: 'A short evening recitation', yesNote: true, yesNotePlaceholder: 'Which Shabad did you recite?' },
+  { id: 'waterSumiran6', label: 'Cup of water 6' },
   { id: 'cyberMindMap',  label: 'Went through Cybersecurity MindMaps', hint: 'Review mind maps to keep the knowledge fresh', retired: true, retiredOn: '2026-07-26' },
   { id: 'noMilkBeforeSleep', label: 'Did not drink milk before sleeping', hint: 'Drinking milk at night causes acid reflux to you, so don\'t drink milk within 2 hours of sleep' },
   { id: 'brushNight',    label: 'Brushed teeth at night', hint: 'A small discipline that protects the day from carrying over' },
@@ -4690,6 +4678,12 @@ const MONTHLY_ITEMS = [
   { id: 'ashram1', label: 'Visit to Ashram / Satsang / Satguru #1 (this month)' },
   { id: 'ashram2', label: 'Visit to Ashram / Satsang / Satguru #2 (this month)' }
 ];
+
+// Cups of water — entered as one count in Today's Entry, but stored (and scored)
+// as the 6 waterSumiran booleans: a count of N means waterSumiran1..N are true.
+const WATER_SUMIRAN_IDS = ['waterSumiran1','waterSumiran2','waterSumiran3','waterSumiran4','waterSumiran5','waterSumiran6'];
+const WATER_CUPS_MAX = WATER_SUMIRAN_IDS.length;
+const WATER_CUPS_DEFAULT = 6;
 
 const TIME_AREAS = [
   { id: 'rest', label: 'Adequate Rest (sleep + naps)', default: 480 },
@@ -4742,16 +4736,14 @@ const DEFAULT_DAILY_SCORING = {
   reciteShabad:  { weight: 2 },
   waterSumiran1: { weight: 1 },
   waterSumiran2: { weight: 1 },
-  readHN:        { weight: 1 },
-  checkedEmails: { weight: 1 },
+  // readHN & checkedEmails (Inbox & Curiosity) retired 2026-12-18 — no longer scored;
+  // past records kept & shown in the Retired Practices card.
   waterSumiran3: { weight: 1 },
   waterSumiran4: { weight: 1 },
   waterSumiran5: { weight: 1 },
   eveningGym:    { weight: 2 },
-  walkBreak1:    { weight: 2 },
-  walkBreak2:    { weight: 2 },
-  walkBreak3:    { weight: 2 },
-  walkBreak4:    { weight: 2 },
+  // walkBreak1–4 (Movement Breaks) retired 2026-12-18 — no longer scored;
+  // past records kept & shown in the Retired Practices card.
   waterSumiran6: { weight: 1 },
   // cyberMindMap retired 2026-07-26 — no longer scored; past records kept & shown in the Retired Practices card.
   noMilkBeforeSleep: { weight: 2 },
@@ -5176,7 +5168,7 @@ function updateDaySummaryChip() {
     // like Anger Management and NSFW Free, since those are self-ratings not binary acts).
     let done = 0, total = 0;
     DAILY_ITEMS.forEach(i => {
-      if (i.rateOnly) return;
+      if (i.rateOnly || i.retired) return;   // retired practices aren't tracked anymore
       total++;
       if (entry.daily && entry.daily[i.id] === true) done++;
     });
@@ -5321,7 +5313,9 @@ function renderNeverMissTwice(currentDate) {
 }
 
 function scrollToPractice(itemId) {
-  const target = document.getElementById('pitem_' + itemId);
+  let target = document.getElementById('pitem_' + itemId);
+  // The 6 water practices share one counter card
+  if (!target && WATER_SUMIRAN_IDS.includes(itemId)) target = document.getElementById('pitem_waterCups');
   if (!target) return;
   target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   // Briefly highlight the practice row
@@ -5394,7 +5388,7 @@ function buildChecklist(containerId, items, kind) {
   el.innerHTML = '';
   const isPeriodKind = (kind === 'weekly' || kind === 'monthly');
   let mealTableRendered = false;   // consolidated 5-column meal table (Body & Rhythm)
-  let waterRowRendered  = false;   // consolidated 6-column Drinking Water & Sumiran row
+  let waterRowRendered  = false;   // consolidated "cups of water" counter card
   const groupedRendered = {};      // one flag per PRACTICE_GROUPS entry (by key)
   items.forEach(item => {
     // Retired practices are no longer tracked — hidden from the entry form,
@@ -5410,11 +5404,11 @@ function buildChecklist(containerId, items, kind) {
       hdr.textContent = item.section;
       el.appendChild(hdr);
     }
-    // The 5 meals collapse into one table and the 6 Drinking Water & Sumiran
-    // practices into one 6-column row; related single practices collapse into
+    // The 5 meals collapse into one table and the 6 water practices into one
+    // cups-of-water counter; related single practices collapse into
     // titled side-by-side rows (see PRACTICE_GROUPS). Each consolidated widget
     // is rendered once, in place of the first item it contains; later members
-    // are skipped. Every element id (pitem_/ptog_/mealNote_/stars_/wsf_/mpp_…)
+    // are skipped. Every element id (pitem_/ptog_/mealNote_/stars_/mpp_…)
     // is preserved so save, load, scoring, streaks and reports keep working.
     if (!isPeriodKind && item.mealKey) {
       if (!mealTableRendered) { el.appendChild(buildMealTableCard()); mealTableRendered = true; }
@@ -5579,23 +5573,6 @@ function buildChecklist(containerId, items, kind) {
           reasonInp.addEventListener('input', debounce(autosave, 1500));
           rowWrap.appendChild(reasonInp);
         }
-        div.appendChild(rowWrap);
-      } else if (item.weekSharedField) {
-        // Inline layout: [label] ......... [text input, editable only on Monday]
-        // Stores on Monday's entry under item.weekSharedField.storeAs; other days
-        // show the same value as read-only.
-        const f = item.weekSharedField;
-        const rowWrap = document.createElement('div');
-        rowWrap.className = 'meal-inline-row';
-        rowWrap.appendChild(lab);
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.className = 'meal-note-input';
-        inp.id = 'wsf_' + f.storeAs;
-        inp.dataset.storeAs = f.storeAs;
-        inp.placeholder = f.placeholder || '';
-        inp.addEventListener('input', debounce(autosave, 1500));
-        rowWrap.appendChild(inp);
         div.appendChild(rowWrap);
       } else {
         div.appendChild(lab);
@@ -5800,55 +5777,78 @@ function buildMealTableCard() {
   return card;
 }
 
-// The 6 Drinking Water & Sumiran practices as a single labelled row — one cell
-// per occasion (Guru's Grace → Family), each a Yes/No toggle.
+// Cups of water as a single −/+ stepper (0–6, default 6).
+// The count is still stored as the 6 underlying waterSumiran1–6 booleans
+// (cup N drunk → waterSumiranN true), so scoring, streaks and the history
+// reports keep working exactly as before.
 function buildWaterRowCard() {
-  const waters = DAILY_ITEMS.filter(i => /^waterSumiran\d+$/.test(i.id) && !i.retired);
   const card = document.createElement('div');
   card.className = 'water-block';
+  card.id = 'pitem_waterCups';   // scrollToPractice target
 
   const head = document.createElement('div');
   head.className = 'water-block-head';
   head.innerHTML = '<span class="water-block-icon">💧</span>'
-                 + '<span class="water-block-title">Drinking Water &amp; Sumiran</span>'
-                 + '<span class="water-block-sub">Six mindful sips through the day</span>';
+                 + '<span class="water-block-title">How many cups of water did you drink?</span>'
+                 + '<span class="water-block-sub">Aim for six through the day</span>';
   card.appendChild(head);
 
-  const grid = document.createElement('div');
-  grid.className = 'water-grid';
+  const counter = document.createElement('div');
+  counter.className = 'water-counter';
+  counter.innerHTML =
+      '<button type="button" class="water-step-btn" id="waterMinus" aria-label="One cup fewer">−</button>'
+    + '<div class="water-count-wrap">'
+    +   '<span class="water-count-val" id="waterCupsVal">' + WATER_CUPS_DEFAULT + '</span>'
+    +   '<span class="water-count-max">/ ' + WATER_CUPS_MAX + '</span>'
+    + '</div>'
+    + '<button type="button" class="water-step-btn" id="waterPlus" aria-label="One cup more">+</button>'
+    + '<div class="water-cups-vis" id="waterCupsVis"></div>';
+  card.appendChild(counter);
 
-  waters.forEach((item, idx) => {
-    // Intention word — the part after "for " in the label (falls back to full label)
-    const m = item.label.match(/for\s+(.+)$/i);
-    const intention = m ? m[1].trim() : item.label;
+  const vis = counter.querySelector('#waterCupsVis');
+  for (let i = 0; i < WATER_CUPS_MAX; i++) {
+    const c = document.createElement('span');
+    c.textContent = '🥛';
+    vis.appendChild(c);
+  }
 
-    const cell = document.createElement('div');
-    cell.className = 'water-cell';
-    cell.id = 'pitem_' + item.id;   // setPracticeState + scrollToPractice target
-    cell.title = item.label;
+  counter.querySelector('#waterMinus').addEventListener('click', () => setWaterCups(getWaterCups() - 1));
+  counter.querySelector('#waterPlus').addEventListener('click',  () => setWaterCups(getWaterCups() + 1));
 
-    const num = document.createElement('span');
-    num.className = 'water-cell-num';
-    num.textContent = idx + 1;
-
-    const lab = document.createElement('span');
-    lab.className = 'water-cell-label';
-    lab.textContent = intention;
-
-    const streakBadge = document.createElement('span');
-    streakBadge.className = 'streak-badge water-cell-streak';
-    streakBadge.id = 'streak_' + item.id;
-    streakBadge.style.display = 'none';
-
-    cell.appendChild(num);
-    cell.appendChild(lab);
-    cell.appendChild(streakBadge);
-    cell.appendChild(buildTristateToggle(item.id));
-    grid.appendChild(cell);
-  });
-
-  card.appendChild(grid);
+  setTimeout(() => paintWaterCups(), 0);
   return card;
+}
+
+// Current count shown in the stepper
+function getWaterCups() {
+  const el = document.getElementById('waterCupsVal');
+  if (!el) return WATER_CUPS_DEFAULT;
+  const n = parseInt(el.textContent, 10);
+  return isNaN(n) ? WATER_CUPS_DEFAULT : n;
+}
+
+// Set the count (clamped 0–6) and fire a change so autosave + score preview update
+function setWaterCups(n, silent) {
+  const el = document.getElementById('waterCupsVal');
+  if (!el) return;
+  n = Math.max(0, Math.min(WATER_CUPS_MAX, parseInt(n, 10) || 0));
+  el.textContent = n;
+  paintWaterCups();
+  if (!silent) {
+    el.dispatchEvent(new Event('change', { bubbles: true }));   // triggers autosave
+    updateScorePreview();
+  }
+}
+
+// Repaint the cup row and grey out a stepper button at either end
+function paintWaterCups() {
+  const n = getWaterCups();
+  const vis = document.getElementById('waterCupsVis');
+  if (vis) Array.from(vis.children).forEach((c, i) => c.classList.toggle('filled', i < n));
+  const minus = document.getElementById('waterMinus');
+  const plus  = document.getElementById('waterPlus');
+  if (minus) minus.disabled = n <= 0;
+  if (plus)  plus.disabled  = n >= WATER_CUPS_MAX;
 }
 
 /* ── Grouped single practices (side-by-side rows in Today's Entry) ── */
@@ -5858,20 +5858,16 @@ function buildWaterRowCard() {
 // DAILY_ITEMS, so the day still reads roughly top-to-bottom in time order.
 const PRACTICE_GROUPS = [
   { key: 'morning', title: 'Morning Rise', icon: '🌄',
-    sub: 'How the day began — remembrance & respect',
-    ids: ['sumiranPapaji', 'greetSeniors'] },
+    sub: 'How the day began — respect for the elders at home',
+    ids: ['greetSeniors'] },
   { key: 'sunday', title: 'Sunday Grooming & Care', icon: '🧼',
     sub: 'Weekly upkeep — kept for the Sunday it belongs to',
     ids: ['trimNailsCut', 'takeSupplements'] },
   { key: 'prayers', title: 'Prayers & Devotion', icon: '📿',
-    sub: 'Rate each prayer’s intensity; set the week’s Shabad on Monday',
-    ids: ['morningPrayer', 'eveningPrayer', 'reciteShabad'] },
-  { key: 'breaks', title: 'Movement Breaks', icon: '🚶',
-    sub: 'Get up, move & reset — don’t sit through the whole day',
-    ids: ['walkBreak1', 'walkBreak2', 'walkBreak3', 'walkBreak4'] },
-  { key: 'desk', title: 'Inbox & Curiosity', icon: '📰',
-    sub: 'Skim the news, clear the inbox before deep work',
-    ids: ['readHN', 'checkedEmails'] },
+    sub: 'Rate each prayer’s intensity; note the Shabad you recited',
+    ids: ['sumiranPapaji', 'morningPrayer', 'eveningPrayer', 'reciteShabad'] },
+  // 'breaks' (Movement Breaks) and 'desk' (Inbox & Curiosity) removed 2026-12-18 —
+  // their practices are retired, so the cards no longer have anything to show.
   { key: 'work', title: 'Productive Work Hours', icon: '🎯',
     sub: 'Three focused deep-work blocks through the day',
     ids: ['officeWork1', 'officeWork2', 'officeWork3'] },
@@ -5883,19 +5879,13 @@ const PRACTICE_GROUPS = [
     ids: ['noMilkBeforeSleep', 'brushNight', 'lightsOff11'] }
 ];
 const PRACTICE_CELL_META = {
-  sumiranPapaji:     { name: 'Sumiran · Papaji', icon: '🙏' },
+  sumiranPapaji:     { name: 'Sumiran - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity', icon: '🙏' },
   greetSeniors:      { name: 'Greet Elders',    icon: '🙇' },
   trimNailsCut:      { name: 'Trim & Nails',    icon: '✂️' },
   takeSupplements:   { name: 'Supplements',     icon: '💊' },
   morningPrayer:     { name: 'Morning Prayer',  icon: '🌅' },
   eveningPrayer:     { name: 'Evening Prayer',  icon: '🌆' },
   reciteShabad:      { name: 'Recite Shabad',   icon: '📿' },
-  walkBreak1:        { name: 'Break 1',         icon: '🚶' },
-  walkBreak2:        { name: 'Break 2',         icon: '🚶' },
-  walkBreak3:        { name: 'Break 3',         icon: '🚶' },
-  walkBreak4:        { name: 'Break 4',         icon: '🚶' },
-  readHN:            { name: 'HackerNews',      icon: '📰' },
-  checkedEmails:     { name: 'Emails',          icon: '📧' },
   officeWork1:       { name: 'Work Hour 1',     icon: '🎯', time: '8:45–9:45 AM' },
   officeWork2:       { name: 'Work Hour 2',     icon: '🎯', time: '11:45–12:45 PM' },
   officeWork3:       { name: 'Work Hour 3',     icon: '🎯', time: '3:00–4:00 PM' },
@@ -5944,8 +5934,8 @@ function buildPracticeGroupCard(grp) {
 }
 
 // One practice cell: header + Yes/No toggle + the item's own sub-widget
-// (star rating / week-shared field / people-picker / yes-note / no-reason).
-// Every id (pitem_/ptog_/stars_/wsf_/mpp_/yesNote_/noReason_) matches what
+// (star rating / people-picker / yes-note / no-reason).
+// Every id (pitem_/ptog_/stars_/mpp_/yesNote_/noReason_) matches what
 // readForm() and the populate step expect, so save & load work unchanged.
 function buildPracticeCell(item) {
   const meta = PRACTICE_CELL_META[item.id] || { name: item.label, icon: '•' };
@@ -6017,19 +6007,6 @@ function buildPracticeCell(item) {
       + '</div>';
     cell.appendChild(pickWrap);
     setTimeout(() => initMultiPeoplePick(item.id), 0);
-  }
-
-  // Week-shared field (Recite Shabad) — editable Monday, read-only other days
-  if (item.weekSharedField) {
-    const f = item.weekSharedField;
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.className = 'meal-note-input practice-cell-input';
-    inp.id = 'wsf_' + f.storeAs;
-    inp.dataset.storeAs = f.storeAs;
-    inp.placeholder = f.placeholder || '';
-    inp.addEventListener('input', debounce(autosave, 1500));
-    cell.appendChild(inp);
   }
 
   // Yes-note (shown only when Yes) and/or No-reason (shown only when No)
@@ -6442,10 +6419,17 @@ function getWeekPlan(dateStr) {
   const entry  = getAllEntries()[monday];
   return (entry && entry.weekPlan) ? entry.weekPlan.trim() : '';
 }
-function getWeekShabad(dateStr) {
-  const monday = getMondayOf(dateStr);
-  const entry  = getAllEntries()[monday];
-  return (entry && entry.weekShabad) ? entry.weekShabad.trim() : '';
+// The Shabad recited on a given day (noted alongside the "Recite Shabad" practice).
+// Falls back to the old week-shared field for entries saved before that change.
+function getDayShabad(dateStr) {
+  const entry = getAllEntries()[dateStr];
+  if (!entry) return '';
+  const v = (entry.yesNotes && entry.yesNotes.reciteShabad) || entry.weekShabad || '';
+  return String(v).trim();
+}
+// [{ date, shabad }] for the given dates, keeping only days with a Shabad noted
+function getShabadsInRange(dates) {
+  return dates.map(d => ({ date: d, shabad: getDayShabad(d) })).filter(s => s.shabad);
 }
 function isSunday(dateStr)  { return new Date(dateStr + 'T00:00:00').getDay() === 0; }
 
@@ -6560,6 +6544,12 @@ function readForm() {
       entry.daily[i.id + 'Rating'] = getStarRating(i.id);
       return;
     }
+    // Water cups: no per-occasion toggle — derive from the single count
+    const waterIdx = WATER_SUMIRAN_IDS.indexOf(i.id);
+    if (waterIdx !== -1) {
+      entry.daily[i.id] = waterIdx < getWaterCups();
+      return;
+    }
     const yBtn = document.getElementById('ptog_yes_' + i.id);
     const nBtn = document.getElementById('ptog_no_' + i.id);
     const isYes = yBtn && yBtn.classList.contains('active');
@@ -6587,15 +6577,6 @@ function readForm() {
     entry.monthlyOn[i.id] = c.checked ? (c.dataset.performedOn || entry.date) : '';
   });
   TIME_AREAS.forEach(a => entry.minutes[a.id] = parseInt(document.getElementById('min_' + a.id).value) || 0);
-  // Weekly-shared fields (e.g. weekShabad) — only persist on the Monday entry.
-  // Other days read the value from Monday for display but must not write it back.
-  if (entry.date && isMonday(entry.date)) {
-    DAILY_ITEMS.filter(i => i.weekSharedField).forEach(i => {
-      const f = i.weekSharedField;
-      const inp = document.getElementById('wsf_' + f.storeAs);
-      if (inp) entry[f.storeAs] = inp.value;
-    });
-  }
   return entry;
 }
 
@@ -6622,7 +6603,8 @@ function writeForm(entry) {
   document.getElementById('apologyText').value = entry.apology || '';
   // Yes-note fields (restore value and visibility)
   // Backward-compat: old entries stored "Made someone happy" detail in entry.kindness
-  const YESNOTE_FALLBACKS = { madeHappy: entry.kindness };
+  // reciteShabad used to be a once-a-week field stored on Monday as entry.weekShabad
+  const YESNOTE_FALLBACKS = { madeHappy: entry.kindness, reciteShabad: entry.weekShabad };
   DAILY_ITEMS.filter(i => i.yesNote).forEach(i => {
     const el = document.getElementById('yesNote_' + i.id);
     if (el) {
@@ -6766,6 +6748,8 @@ function writeForm(entry) {
       setStarRating(i.id, rating);
       return;
     }
+    // Water cups are restored once, from the count, after this loop
+    if (WATER_SUMIRAN_IDS.includes(i.id)) return;
     const val    = entry.daily && entry.daily[i.id];
     const isNo   = !!(entry.dailyNo && entry.dailyNo[i.id]);
     // Backward-compat: old entries store false without dailyNo → treat as unfilled
@@ -6901,39 +6885,19 @@ function writeForm(entry) {
       el.style.display = isNo ? '' : 'none';
     }
   });
+  // Cups of water — count the stored waterSumiran booleans. A brand-new entry
+  // has none of them set, so it starts at the default of 6.
+  setWaterCups(
+    (entry.daily && entry.daily[WATER_SUMIRAN_IDS[0]] !== undefined)
+      ? WATER_SUMIRAN_IDS.filter(id => entry.daily[id] === true).length
+      : WATER_CUPS_DEFAULT,
+    true
+  );
   renderTodayMedicines(_dateVal);
   renderBirthdayReminders(_dateVal);
   renderUpcomingEvents(_dateVal);
   renderNeverMissTwice(_dateVal);
 
-  // Weekly-shared fields (e.g. weekShabad): editable on Monday, read-only & filled
-  // from Monday's entry on Tue–Sun.
-  DAILY_ITEMS.filter(i => i.weekSharedField).forEach(i => {
-    const f = i.weekSharedField;
-    const inp = document.getElementById('wsf_' + f.storeAs);
-    if (!inp) return;
-    const isMon = isMonday(_dateVal);
-    if (isMon) {
-      inp.value = entry[f.storeAs] || '';
-      inp.readOnly = false;
-      inp.classList.remove('week-shared-readonly');
-      inp.placeholder = f.placeholder || '';
-    } else {
-      // Use a getter for the corresponding storeAs field (currently only weekShabad)
-      let mondayValue = '';
-      if (f.storeAs === 'weekShabad') mondayValue = getWeekShabad(_dateVal);
-      else {
-        // Generic fallback: read Monday's entry directly
-        const monday = getMondayOf(_dateVal);
-        const mEntry = getAllEntries()[monday];
-        if (mEntry && mEntry[f.storeAs]) mondayValue = String(mEntry[f.storeAs]).trim();
-      }
-      inp.value = mondayValue;
-      inp.readOnly = true;
-      inp.classList.add('week-shared-readonly');
-      inp.placeholder = mondayValue ? '' : 'Not set this week — visit Monday\'s entry to add';
-    }
-  });
   updateScorePreview();
   updateStreakBadges(_dateVal);
 }
@@ -8241,7 +8205,7 @@ function renderPracticeTrackerHtml(dayResults, allEntries) {
   html += '</tr></thead><tbody>';
 
   // Water items are consolidated into one row
-  const WATER_IDS = ['waterSumiran1','waterSumiran2','waterSumiran3','waterSumiran4','waterSumiran5','waterSumiran6'];
+  const WATER_IDS = WATER_SUMIRAN_IDS;
   let waterRowInserted = false;
 
   // Data rows — one per practice
@@ -8251,7 +8215,7 @@ function renderPracticeTrackerHtml(dayResults, allEntries) {
     if (WATER_IDS.includes(item.id)) {
       if (waterRowInserted) return; // skip the remaining 5
       waterRowInserted = true;
-      html += '<tr><td class="pt-practice-name" title="Water intake &amp; Sumiran">Water intake &amp; Sumiran</td>';
+      html += '<tr><td class="pt-practice-name" title="Cups of water">Cups of water</td>';
       dayResults.forEach(d => {
         const entry = allEntries[d.date];
         if (!entry) { html += '<td><span class="pt-no-entry">—</span></td>'; return; }
@@ -8875,12 +8839,14 @@ function renderWeekReport(c) {
     html += '<span class="pct">' + (d.hasEntry ? d.total.toFixed(0) + '/100' : '— no entry') + '</span></div>';
   });
 
-  // Shabad of the week — pulled from this week's Monday entry
-  const _wkShabad = getWeekShabad(r.weekStart);
-  if (_wkShabad) {
+  // Shabads recited this week — one line per day that has a Shabad noted
+  const _wkShabads = getShabadsInRange(r.dayResults.map(d => d.date));
+  if (_wkShabads.length) {
     html += '<div style="margin-top:18px; padding:12px 14px; background:rgba(139,111,71,0.06); border-left:3px solid var(--accent-soft); border-radius:6px;">';
-    html += '<div style="font-size:0.78em; color:var(--soft); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;">📿 Shabad for the Week</div>';
-    html += '<div style="color:var(--ink); font-size:0.95em;">' + esc(_wkShabad) + '</div>';
+    html += '<div style="font-size:0.78em; color:var(--soft); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;">📿 Shabads recited this week</div>';
+    _wkShabads.forEach(s => {
+      html += '<div style="color:var(--ink); font-size:0.95em;"><span style="color:var(--soft);">' + s.date + '</span> — ' + esc(s.shabad) + '</div>';
+    });
     html += '</div>';
   }
 
@@ -9349,30 +9315,25 @@ function renderMonthReport(c) {
     html += '<span class="pct">' + w.total.toFixed(0) + '/100</span></div>';
   });
 
-  // Shabad per week — pulled from each week's Monday entry
+  // Shabads recited this month — grouped by week
   const _allM = getAllEntries();
-  const _monthShabads = r.weekResults.map(w => ({ idx: w, shabad: getWeekShabad(w.weekStart) }));
-  if (_monthShabads.some(s => s.shabad)) {
+  if (r.weekResults.some(w => getShabadsInRange(w.dayResults.map(d => d.date)).length)) {
     html += '<h3 style="margin-top:18px;">📿 Shabads of the month</h3>';
     html += '<ul style="list-style:none; padding:0;">';
     r.weekResults.forEach((w, i) => {
-      const shabad = getWeekShabad(w.weekStart);
-      const practiced = w.dayResults.filter(d => {
-        const e = _allM[d.date];
-        return e && e.daily && e.daily.reciteShabad === true;
-      }).length;
-      if (shabad) {
-        html += '<li style="padding:6px 0; border-bottom:1px solid var(--line); font-size:0.95em;">';
-        html += '<span style="color:var(--accent); font-weight:bold;">Week ' + (i+1) + '</span> ';
-        html += '<span style="color:var(--soft); font-size:0.85em;">(' + w.weekStart + ')</span> ';
-        html += '<span style="color:var(--ink); margin-left:6px;">' + esc(shabad) + '</span>';
-        html += ' <span style="color:var(--good); font-size:0.85em;">· Recited ' + practiced + '/7 days</span>';
-        html += '</li>';
+      const shabads = getShabadsInRange(w.dayResults.map(d => d.date));
+      html += '<li style="padding:6px 0; border-bottom:1px solid var(--line); font-size:0.95em;">';
+      html += '<span style="color:var(--accent); font-weight:bold;">Week ' + (i+1) + '</span> ';
+      html += '<span style="color:var(--soft); font-size:0.85em;">(' + w.weekStart + ')</span>';
+      if (shabads.length) {
+        html += ' <span style="color:var(--good); font-size:0.85em;">· Recited ' + shabads.length + ' day' + (shabads.length === 1 ? '' : 's') + '</span>';
+        shabads.forEach(s => {
+          html += '<div style="color:var(--ink); margin-left:10px;"><span style="color:var(--soft); font-size:0.85em;">' + s.date + '</span> — ' + esc(s.shabad) + '</div>';
+        });
       } else {
-        html += '<li style="padding:6px 0; border-bottom:1px solid var(--line); font-size:0.95em; color:var(--soft); font-style:italic;">';
-        html += 'Week ' + (i+1) + ' — no Shabad set';
-        html += '</li>';
+        html += ' <span style="color:var(--soft); font-style:italic;">— no Shabad noted</span>';
       }
+      html += '</li>';
     });
     html += '</ul>';
   }
