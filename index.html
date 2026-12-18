@@ -1727,6 +1727,20 @@
   }
   .meal-col .meal-rate-wrap { justify-content: center; gap: 8px; }
 
+  /* Water count nested inside the Food Through the Day card — no card chrome
+     of its own, just a soft divider above it. */
+  .water-block.water-block-inline {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .water-block-inline .water-block-head { margin-bottom: 9px; }
+  .water-block-inline .water-block-title { font-size: 0.95em; }
+
   /* Cups of water — a simple −/+ stepper (0–6) */
   .water-counter {
     display: flex;
@@ -1777,6 +1791,7 @@
   @media (max-width: 600px) {
     .meal-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .food-block, .water-block { padding: 12px 10px; }
+    .water-block.water-block-inline { padding: 12px 0 0; }
     .water-counter { gap: 10px; }
   }
 
@@ -3939,6 +3954,13 @@
 
     <div class="special-event-block" style="margin-top:16px;">
       <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="brushNightChk" style="width:16px; height:16px; cursor:pointer;" onchange="autosave()">
+        <span>🪥 Did you brush your teeth at night?</span>
+      </label>
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
         <input type="checkbox" id="sleepAmountChk" style="width:16px; height:16px; cursor:pointer;" onchange="onSleepAmountToggle()">
         <span>😴 How much did you sleep?</span>
       </label>
@@ -4438,8 +4460,9 @@ const DAILY_ITEMS = [
   // ── Body & Rhythm ──
   // 'wakeSunrise' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
   // past records stay in entry.daily.wakeSunrise and still count in the Reflection Tracker.
-  { id: 'greetSeniors',       section: 'Body & Rhythm', label: 'Greet & Kiss Senior Members in the Family' },
-  { id: 'morningWalk',        label: 'Morning walk or jogging', subratings: [
+  { id: 'greetSeniors',       label: 'Greet & Kiss Senior Members in the Family', retired: true, retiredOn: '2026-12-18' },
+  // Carries the section header now that greetSeniors above it is retired
+  { id: 'morningWalk',        section: 'Body & Rhythm', label: 'Morning walk or jogging', subratings: [
     { id: 'suryanamaskar', title: 'Suryanamaskar', starLabels: ['', '1', '2', '3', '4', '5'] },
     { id: 'pranayam',      title: 'Pranayam',      starLabels: ['', '100+', '200+', '300+', '400+', '500+'] }
   ]},
@@ -4455,17 +4478,17 @@ const DAILY_ITEMS = [
   { id: 'walkBreak1', label: 'Walk 5 mins & Toilet Break 1', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'readHN',        label: 'Read HackerNews', hint: 'Stay curious — skim the front page for 5–10 minutes', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you learn today?', retired: true, retiredOn: '2026-12-18' },
   { id: 'checkedEmails', label: 'Checked Emails', hint: 'Skim your inbox — clear anything urgent before deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'Anything that needs follow-up?', retired: true, retiredOn: '2026-12-18' },
-  { id: 'officeWork1', label: 'Productive Work Hour (1)', hint: '🕘 8:45–9:45 AM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
+  { id: 'officeWork1', label: 'Productive Work Hour (1)', hint: '🕘 8:45–9:45 AM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'homemadeMorningSnack', label: 'Morning snacks at proper time',    hint: '🕙 10:40–11:10 AM', mealKey: 'morningSnack' },
   { id: 'walkBreak2', label: 'Walk 5 mins & Toilet Break 2', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'waterSumiran3', label: 'Cup of water 3' },
-  { id: 'officeWork2', label: 'Productive Work Hour (2)', hint: '🕛 11:45–12:45 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
+  { id: 'officeWork2', label: 'Productive Work Hour (2)', hint: '🕛 11:45–12:45 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'callWifey', label: 'Call Wifey', hint: 'A quick call before lunch — stay connected', officeOnly: true },
   { id: 'homemadeLunch',        label: 'Lunch at proper time',             hint: '🕜 1:30–2:00 PM',   mealKey: 'lunch'        },
-  { id: 'chairPose', label: 'Sit in Chair Position for 1 minute', hint: 'Utkatasana — a short post-lunch hold to build strength & focus' },
+  { id: 'chairPose', label: 'Sit in Chair Position for 1 minute', hint: 'Utkatasana — a short post-lunch hold to build strength & focus', retired: true, retiredOn: '2026-12-18' },
   { id: 'walkBreak3', label: 'Walk 5 mins & Toilet Break 3', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'waterSumiran4', label: 'Cup of water 4' },
-  { id: 'officeWork3', label: 'Productive Work Hour (3)', hint: '🕒 3:00–4:00 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true },
+  { id: 'officeWork3', label: 'Productive Work Hour (3)', hint: '🕒 3:00–4:00 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'homemadeEveningSnack', label: 'Evening snacks at proper time',    hint: '🕟 4:45–5:15 PM',   mealKey: 'eveningSnack' },
   { id: 'walkBreak4', label: 'Walk 5 mins & Toilet Break 4', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'calledFriend', label: 'Called a friend', hint: 'Touch base — strengthens close & good friend tiers', multiPeoplePick: true },
@@ -4477,9 +4500,11 @@ const DAILY_ITEMS = [
   { id: 'reciteShabad', label: 'Recite Shabad', hint: 'A short evening recitation', yesNote: true, yesNotePlaceholder: 'Which Shabad did you recite?' },
   { id: 'waterSumiran6', label: 'Cup of water 6' },
   { id: 'cyberMindMap',  label: 'Went through Cybersecurity MindMaps', hint: 'Review mind maps to keep the knowledge fresh', retired: true, retiredOn: '2026-07-26' },
-  { id: 'noMilkBeforeSleep', label: 'Did not drink milk before sleeping', hint: 'Drinking milk at night causes acid reflux to you, so don\'t drink milk within 2 hours of sleep' },
-  { id: 'brushNight',    label: 'Brushed teeth at night', hint: 'A small discipline that protects the day from carrying over' },
-  { id: 'lightsOff11',   label: 'Lights off at 11 PM', hint: 'Only baby-related tasks allowed after 11 PM — protect your sleep' },
+  { id: 'noMilkBeforeSleep', label: 'Did not drink milk before sleeping', hint: 'Drinking milk at night causes acid reflux to you, so don\'t drink milk within 2 hours of sleep', retired: true, retiredOn: '2026-12-18' },
+  // 'brushNight' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
+  // past records stay in entry.daily.brushNight and still count in the Reflection Tracker.
+  { id: 'brushNight',    label: 'Brushed teeth at night', hint: 'A small discipline that protects the day from carrying over', retired: true, retiredOn: '2026-12-18' },
+  { id: 'lightsOff11',   label: 'Lights off at 11 PM', hint: 'Only baby-related tasks allowed after 11 PM — protect your sleep', retired: true, retiredOn: '2026-12-18' },
 
   // ── Mind & Self-Discipline (slot-rated — see separate table card) ──
   { id: 'noAnger',    section: 'Mind & Self-Discipline', label: 'Anger Management', rateOnly: true, mindSlot: true },
@@ -5068,8 +5093,7 @@ function buildChecklist(containerId, items, kind) {
   const el = document.getElementById(containerId);
   el.innerHTML = '';
   const isPeriodKind = (kind === 'weekly' || kind === 'monthly');
-  let mealTableRendered = false;   // consolidated 5-column meal table (Body & Rhythm)
-  let waterRowRendered  = false;   // consolidated "cups of water" counter card
+  let mealTableRendered = false;   // consolidated 5-column meal table + water count (Body & Rhythm)
   const groupedRendered = {};      // one flag per PRACTICE_GROUPS entry (by key)
   items.forEach(item => {
     // Retired practices are no longer tracked — hidden from the entry form,
@@ -5085,20 +5109,19 @@ function buildChecklist(containerId, items, kind) {
       hdr.textContent = item.section;
       el.appendChild(hdr);
     }
-    // The 5 meals collapse into one table and the 6 water practices into one
-    // cups-of-water counter; related single practices collapse into
-    // titled side-by-side rows (see PRACTICE_GROUPS). Each consolidated widget
-    // is rendered once, in place of the first item it contains; later members
-    // are skipped. Every element id (pitem_/ptog_/mealNote_/stars_/mpp_…)
-    // is preserved so save, load, streaks and reports keep working.
+    // The 5 meals collapse into one "Food Through the Day" table, which also
+    // carries the Water count stepper (the 6 water practices); related single
+    // practices collapse into titled side-by-side rows (see PRACTICE_GROUPS).
+    // Each consolidated widget is rendered once, in place of the first item it
+    // contains; later members are skipped. Every element id
+    // (pitem_/ptog_/mealNote_/stars_/mpp_…) is preserved so save, load,
+    // streaks and reports keep working.
     if (!isPeriodKind && item.mealKey) {
       if (!mealTableRendered) { el.appendChild(buildMealTableCard()); mealTableRendered = true; }
       return;
     }
-    if (!isPeriodKind && /^waterSumiran\d+$/.test(item.id)) {
-      if (!waterRowRendered) { el.appendChild(buildWaterRowCard()); waterRowRendered = true; }
-      return;
-    }
+    // Water practices live inside the food card above — nothing to render here.
+    if (!isPeriodKind && /^waterSumiran\d+$/.test(item.id)) return;
     if (!isPeriodKind) {
       const grp = PRACTICE_GROUPS.find(g => g.ids.indexOf(item.id) !== -1);
       if (grp) {
@@ -5455,6 +5478,8 @@ function buildMealTableCard() {
   });
 
   card.appendChild(grid);
+  // Water count sits inside this card, under the meals
+  card.appendChild(buildWaterRowCard());
   return card;
 }
 
@@ -5464,13 +5489,13 @@ function buildMealTableCard() {
 // keep working exactly as before.
 function buildWaterRowCard() {
   const card = document.createElement('div');
-  card.className = 'water-block';
+  card.className = 'water-block water-block-inline';
   card.id = 'pitem_waterCups';   // scrollToPractice target
 
   const head = document.createElement('div');
   head.className = 'water-block-head';
   head.innerHTML = '<span class="water-block-icon">💧</span>'
-                 + '<span class="water-block-title">How many cups of water did you drink?</span>'
+                 + '<span class="water-block-title">Water count</span>'
                  + '<span class="water-block-sub">Aim for six through the day</span>';
   card.appendChild(head);
 
@@ -5538,9 +5563,7 @@ function paintWaterCups() {
 // Each group's card is anchored at the first of its members to appear in
 // DAILY_ITEMS, so the day still reads roughly top-to-bottom in time order.
 const PRACTICE_GROUPS = [
-  { key: 'morning', title: 'Morning Rise', icon: '🌄',
-    sub: 'How the day began — respect for the elders at home',
-    ids: ['greetSeniors'] },
+  // 'morning' (Morning Rise) removed 2026-12-18 — greetSeniors is retired.
   { key: 'sunday', title: 'Sunday Grooming & Care', icon: '🧼',
     sub: 'Weekly upkeep — kept for the Sunday it belongs to',
     ids: ['trimNailsCut', 'takeSupplements'] },
@@ -5549,33 +5572,24 @@ const PRACTICE_GROUPS = [
     ids: ['sumiranPapaji', 'morningPrayer', 'eveningPrayer', 'reciteShabad'] },
   // 'breaks' (Movement Breaks) and 'desk' (Inbox & Curiosity) removed 2026-12-18 —
   // their practices are retired, so the cards no longer have anything to show.
-  { key: 'work', title: 'Productive Work Hours', icon: '🎯',
-    sub: 'Three focused deep-work blocks through the day',
-    ids: ['officeWork1', 'officeWork2', 'officeWork3'] },
+  // 'work' (Productive Work Hours) removed 2026-12-18 — the deep-work blocks are
+  // retired; what you worked on is captured in Small Goals for Today instead.
   { key: 'connect', title: 'People & Connection', icon: '🫂',
     sub: 'Reach out and stay close to the people who matter',
     ids: ['callWifey', 'calledFriend', 'familyTime'] },
-  { key: 'night', title: 'Wind Down for the Night', icon: '🌙',
-    sub: 'Close the day well so tomorrow starts clean',
-    ids: ['noMilkBeforeSleep', 'brushNight', 'lightsOff11'] }
+  // 'night' (Wind Down for the Night) removed 2026-12-18 — its practices are
+  // retired, and Brushed teeth moved to the Daily Reflection.
 ];
 const PRACTICE_CELL_META = {
   sumiranPapaji:     { name: 'Sumiran - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity', icon: '🙏' },
-  greetSeniors:      { name: 'Greet Elders',    icon: '🙇' },
   trimNailsCut:      { name: 'Trim & Nails',    icon: '✂️' },
   takeSupplements:   { name: 'Supplements',     icon: '💊' },
   morningPrayer:     { name: 'Morning Prayer',  icon: '🌅' },
   eveningPrayer:     { name: 'Evening Prayer',  icon: '🌆' },
   reciteShabad:      { name: 'Recite Shabad',   icon: '📿' },
-  officeWork1:       { name: 'Work Hour 1',     icon: '🎯', time: '8:45–9:45 AM' },
-  officeWork2:       { name: 'Work Hour 2',     icon: '🎯', time: '11:45–12:45 PM' },
-  officeWork3:       { name: 'Work Hour 3',     icon: '🎯', time: '3:00–4:00 PM' },
   callWifey:         { name: 'Call Wifey',      icon: '💕' },
   calledFriend:      { name: 'Called a Friend', icon: '📞' },
   familyTime:        { name: 'Family Time',     icon: '👨‍👩‍👧' },
-  noMilkBeforeSleep: { name: 'No Milk Late',    icon: '🥛' },
-  brushNight:        { name: 'Brush Teeth',     icon: '🪥' },
-  lightsOff11:       { name: 'Lights Off 11PM', icon: '🛏️' }
 };
 
 // Hide a whole grouped-practice card when every cell inside it is hidden
@@ -6136,6 +6150,7 @@ function readForm() {
     sixPack: (() => { const el = document.getElementById('sixPackChk'); return !!(el && el.checked); })(),
     sixPackText: (() => { const el = document.getElementById('sixPackText'); return el ? el.value.trim() : ''; })(),
     wakeSunrise: (() => { const el = document.getElementById('wakeSunriseChk'); return !!(el && el.checked); })(),
+    brushNight: (() => { const el = document.getElementById('brushNightChk'); return !!(el && el.checked); })(),
     sleepAmount: (() => { const el = document.getElementById('sleepAmountChk'); return !!(el && el.checked); })(),
     sleepAmountText: (() => { const el = document.getElementById('sleepAmountText'); return el ? el.value.trim() : ''; })(),
     leisure: (() => { const el = document.getElementById('leisureChk'); return !!(el && el.checked); })(),
@@ -6331,6 +6346,12 @@ function writeForm(entry) {
   {
     const wsChk = document.getElementById('wakeSunriseChk');
     if (wsChk) wsChk.checked = isWakeSunriseOn(entry);
+  }
+  // Brushed teeth at night — reflection checkbox (was a daily practice until
+  // 2026-12-18, so fall back to the old entry.daily record for past days)
+  {
+    const bnChk = document.getElementById('brushNightChk');
+    if (bnChk) bnChk.checked = reflFlagOn(entry, { key: 'brushNight', legacyDailyKey: 'brushNight' });
   }
   // Sleep amount
   {
@@ -9185,6 +9206,7 @@ function renderLast30ReflectionsHtml(dayResults, allEntries) {
 // Checkbox-style reflections from the daily entry — shown as chips on the page
 const REFLECTION_FLAGS = [
   { key: 'wakeSunrise',  emoji: '🌄', title: 'Woke up before sunrise', legacyDailyKey: 'wakeSunrise' },
+  { key: 'brushNight',   emoji: '🪥', title: 'Brushed teeth at night', legacyDailyKey: 'brushNight' },
   { key: 'specialEvent', textKey: 'specialEventText', emoji: '⭐', title: 'Special day' },
   { key: 'outsideFood',  textKey: 'outsideFoodText',  emoji: '🍔', title: 'Outside food' },
   { key: 'unwell',       textKey: 'unwellText',       emoji: '🤒', title: 'Unwell / tired' },
