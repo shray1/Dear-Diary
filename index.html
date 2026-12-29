@@ -3188,6 +3188,18 @@
     white-space: pre-line;
   }
   .blog-edit-form { padding: 4px 0; }
+  .blog-save-status {
+    font-size: 0.82em; color: var(--soft); font-style: italic;
+    align-self: center; margin-left: 4px;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .blog-save-status.show { opacity: 1; }
+  .blog-draft-note {
+    font-size: 0.85em; color: var(--soft); font-style: italic;
+    background: var(--accent-soft); border-radius: 4px;
+    padding: 6px 10px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
   .blog-pin-btn.active {
     background: var(--accent-soft); border-color: var(--accent); color: var(--ink);
   }
@@ -9798,6 +9810,7 @@ function confirmReset() {
 
 /* ---------- TABS ---------- */
 function showTab(name) {
+  if (typeof flushBlogAutosave === 'function') flushBlogAutosave();
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   event && event.target && event.target.classList.add('active');
@@ -12183,13 +12196,150 @@ let _blogEditId = null;
 const _blogExpanded = new Set();
 let _blogArchiveSearch = '';
 
+/* ---------- Blog autosave ----------
+   Edits in the "Edit" form and text typed into "Write a New Blog" are written to
+   localStorage automatically, so nothing is lost if the Save / Publish button is
+   never pressed (navigating away, re-rendering the tab, closing the browser).
+   An open edit form writes straight onto the blog record; the new-blog form is
+   kept as a separate draft until it is published. */
+
+const BLOG_DRAFT_KEY = 'dearDiary_blogDraft_v1';
+const BLOG_AUTOSAVE_DELAY = 700;
+
+let _blogEditSnapshot = null;   // values as of when the edit form was opened (for Cancel)
+let _blogEditSaveTimer = null;
+let _blogDraftSaveTimer = null;
+
+function blogNowHHMM() {
+  const t = new Date();
+  return t.getHours().toString().padStart(2, '0') + ':' + t.getMinutes().toString().padStart(2, '0');
+}
+
+function setBlogStatus(elId, text) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('show', !!text);
+}
+
+/* --- Edit form --- */
+
+function readBlogEditFields(id) {
+  const t = document.getElementById('blogEditTitle_' + id);
+  const d = document.getElementById('blogEditDate_' + id);
+  const b = document.getElementById('blogEditBody_' + id);
+  if (!t || !d || !b) return null;   // form is not on screen
+  return { title: t.value || '', date: d.value || '', body: b.value || '' };
+}
+
+// Write the open edit form into storage. Deliberately does NOT re-render, so the
+// field keeps focus and the caret position while the user is still typing.
+function commitBlogEdit(id, showStatus) {
+  const vals = readBlogEditFields(id);
+  if (!vals) return false;
+  const blogs = getBlogs();
+  const b = blogs.find(x => x.id === id);
+  if (!b) return false;
+  const date = vals.date || b.date;
+  if (b.title === vals.title && b.date === date && (b.body || '') === vals.body) {
+    if (showStatus) setBlogStatus('blogEditStatus_' + id, '✓ Saved');
+    return true;                     // nothing changed, skip the write
+  }
+  b.title = vals.title;
+  b.date = date;
+  b.body = vals.body;
+  b.updatedAt = new Date().toISOString();
+  setBlogs(blogs);
+  if (showStatus) setBlogStatus('blogEditStatus_' + id, '✓ Autosaved at ' + blogNowHHMM());
+  return true;
+}
+
+function onBlogEditInput(id) {
+  if (_blogEditId !== id) return;
+  setBlogStatus('blogEditStatus_' + id, 'Saving…');
+  clearTimeout(_blogEditSaveTimer);
+  _blogEditSaveTimer = setTimeout(() => commitBlogEdit(id, true), BLOG_AUTOSAVE_DELAY);
+}
+
+// Save any pending keystrokes right now. Safe to call when nothing is being edited.
+function flushBlogEditAutosave() {
+  clearTimeout(_blogEditSaveTimer);
+  _blogEditSaveTimer = null;
+  if (_blogEditId) commitBlogEdit(_blogEditId, false);
+}
+
+/* --- New-blog draft --- */
+
+function getBlogDraft() {
+  try { return JSON.parse(localStorage.getItem(BLOG_DRAFT_KEY) || 'null'); } catch { return null; }
+}
+function setBlogDraftStored(d) { localStorage.setItem(BLOG_DRAFT_KEY, JSON.stringify(d)); }
+function clearBlogDraftStored() { localStorage.removeItem(BLOG_DRAFT_KEY); }
+
+function readBlogDraftFields() {
+  const t = document.getElementById('blogNewTitle');
+  const d = document.getElementById('blogNewDate');
+  const b = document.getElementById('blogNewBody');
+  if (!t || !d || !b) return null;
+  return { title: t.value || '', date: d.value || todayISO(), body: b.value || '' };
+}
+
+function commitBlogDraft(showStatus) {
+  const vals = readBlogDraftFields();
+  if (!vals) return;
+  if (!vals.title.trim() && !vals.body.trim()) {
+    clearBlogDraftStored();          // nothing worth keeping
+    if (showStatus) setBlogStatus('blogDraftStatus', '');
+    return;
+  }
+  vals.savedAt = new Date().toISOString();
+  setBlogDraftStored(vals);
+  if (showStatus) setBlogStatus('blogDraftStatus', '✓ Draft saved at ' + blogNowHHMM());
+}
+
+function onBlogDraftInput() {
+  setBlogStatus('blogDraftStatus', 'Saving…');
+  clearTimeout(_blogDraftSaveTimer);
+  _blogDraftSaveTimer = setTimeout(() => commitBlogDraft(true), BLOG_AUTOSAVE_DELAY);
+}
+
+function flushBlogDraftAutosave() {
+  clearTimeout(_blogDraftSaveTimer);
+  _blogDraftSaveTimer = null;
+  commitBlogDraft(false);
+}
+
+function clearBlogNewFields() {
+  ['blogNewTitle', 'blogNewBody'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function discardBlogDraft() {
+  if (!confirm('Discard this unpublished draft? This cannot be undone.')) return;
+  clearTimeout(_blogDraftSaveTimer);
+  _blogDraftSaveTimer = null;
+  clearBlogNewFields();
+  clearBlogDraftStored();
+  renderBlogsTab();
+}
+
+// Persist anything in flight before the page goes away or the tab is switched.
+function flushBlogAutosave() {
+  flushBlogEditAutosave();
+  flushBlogDraftAutosave();
+}
+
 function toggleBlogExpand(id) {
+  flushBlogEditAutosave();
   if (_blogExpanded.has(id)) _blogExpanded.delete(id);
   else _blogExpanded.add(id);
   renderBlogsTab();
 }
 
 function toggleBlogPin(id) {
+  flushBlogEditAutosave();
   const blogs = getBlogs();
   const b = blogs.find(x => x.id === id);
   if (b) { b.pinned = !b.pinned; setBlogs(blogs); }
@@ -12199,6 +12349,9 @@ function toggleBlogPin(id) {
 function renderBlogsTab() {
   const el = document.getElementById('blogsContent');
   if (!el) return;
+  // Safety net: the re-render below replaces the forms, so persist them first.
+  flushBlogAutosave();
+  const draft = getBlogDraft();
   const blogs = getBlogs().filter(b => !b.archived).sort((a, b) => {
     // Pinned blogs first, then by date (newest first)
     if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
@@ -12218,14 +12371,17 @@ function renderBlogsTab() {
       html += '<div class="blog-item' + (b.pinned ? ' pinned' : '') + '" id="blog_' + b.id + '">';
 
       if (isEditing) {
+        const auto = ' oninput="onBlogEditInput(\'' + b.id + '\')" onchange="onBlogEditInput(\'' + b.id + '\')" onblur="flushBlogEditAutosave()"';
         html += '<div class="blog-edit-form">';
-        html += '<input type="text" id="blogEditTitle_' + b.id + '" value="' + esc(b.title) + '" placeholder="Blog title" style="width:100%; font-size:1.05em; font-weight:bold; margin-bottom:8px;">';
-        html += '<input type="date" id="blogEditDate_' + b.id + '" value="' + b.date + '" style="margin-bottom:8px; max-width:200px;">';
-        html += '<textarea id="blogEditBody_' + b.id + '" placeholder="Write your blog..." style="width:100%; min-height:160px; margin-bottom:10px;">' + esc(b.body || '') + '</textarea>';
+        html += '<input type="text" id="blogEditTitle_' + b.id + '" value="' + escAttr(b.title) + '" placeholder="Blog title" style="width:100%; font-size:1.05em; font-weight:bold; margin-bottom:8px;"' + auto + '>';
+        html += '<input type="date" id="blogEditDate_' + b.id + '" value="' + b.date + '" style="margin-bottom:8px; max-width:200px;"' + auto + '>';
+        html += '<textarea id="blogEditBody_' + b.id + '" placeholder="Write your blog..." style="width:100%; min-height:160px; margin-bottom:10px;"' + auto + '>' + esc(b.body || '') + '</textarea>';
         html += '<div class="button-row">';
         html += '<button class="primary" onclick="saveBlogEdit(\'' + b.id + '\')">Save</button>';
-        html += '<button class="secondary" onclick="cancelBlogEdit()">Cancel</button>';
+        html += '<button class="secondary" onclick="cancelBlogEdit()" title="Undo every change made since this editor was opened">Cancel</button>';
+        html += '<span class="blog-save-status" id="blogEditStatus_' + b.id + '"></span>';
         html += '</div>';
+        html += '<p style="font-size:0.8em; color:var(--soft); font-style:italic; margin:6px 0 0;">Changes save by themselves as you type — Cancel undoes them all.</p>';
         html += '</div>';
       } else {
         const expanded = _blogExpanded.has(b.id);
@@ -12233,7 +12389,7 @@ function renderBlogsTab() {
         html += '<div class="blog-title-wrap" onclick="toggleBlogExpand(\'' + b.id + '\')">';
         html += '<span class="blog-caret">' + (expanded ? '▾' : '▸') + '</span>';
         html += '<div>';
-        html += '<div class="blog-title">' + (b.pinned ? '<span class="blog-pin-mark" title="Pinned">📌</span> ' : '') + esc(b.title) + '</div>';
+        html += '<div class="blog-title">' + (b.pinned ? '<span class="blog-pin-mark" title="Pinned">📌</span> ' : '') + esc(b.title || '(Untitled)') + '</div>';
         html += '<div class="blog-date">' + b.date + '</div>';
         html += '</div>';
         html += '</div>';
@@ -12258,10 +12414,16 @@ function renderBlogsTab() {
   // Add new blog
   html += '<div class="card">';
   html += '<h3 style="margin-top:0;">Write a New Blog</h3>';
-  html += '<input type="text" id="blogNewTitle" placeholder="Blog title" style="width:100%; font-size:1.05em; font-weight:bold; margin-bottom:8px;">';
-  html += '<input type="date" id="blogNewDate" value="' + todayISO() + '" style="margin-bottom:8px; max-width:200px;">';
-  html += '<textarea id="blogNewBody" placeholder="Write your thoughts..." style="width:100%; min-height:180px; margin-bottom:12px;"></textarea>';
-  html += '<div class="button-row"><button class="primary" onclick="addBlog()">Publish Blog</button></div>';
+  if (draft) {
+    html += '<div class="blog-draft-note"><span>📄 Unpublished draft restored' + (draft.savedAt ? ' (saved ' + esc(new Date(draft.savedAt).toLocaleString()) + ')' : '') + '.</span>';
+    html += '<button class="secondary" style="font-size:0.78em; padding:3px 9px;" onclick="discardBlogDraft()">Discard draft</button></div>';
+  }
+  const autoNew = ' oninput="onBlogDraftInput()" onchange="onBlogDraftInput()" onblur="flushBlogDraftAutosave()"';
+  html += '<input type="text" id="blogNewTitle" placeholder="Blog title" value="' + escAttr(draft ? draft.title : '') + '" style="width:100%; font-size:1.05em; font-weight:bold; margin-bottom:8px;"' + autoNew + '>';
+  html += '<input type="date" id="blogNewDate" value="' + ((draft && draft.date) ? draft.date : todayISO()) + '" style="margin-bottom:8px; max-width:200px;"' + autoNew + '>';
+  html += '<textarea id="blogNewBody" placeholder="Write your thoughts..." style="width:100%; min-height:180px; margin-bottom:12px;"' + autoNew + '>' + esc(draft ? (draft.body || '') : '') + '</textarea>';
+  html += '<div class="button-row"><button class="primary" onclick="addBlog()">Publish Blog</button>';
+  html += '<span class="blog-save-status" id="blogDraftStatus"></span></div>';
   html += '</div>';
 
   // Archive
@@ -12337,7 +12499,7 @@ function renderBlogArchiveList() {
       html += '<div class="blog-title-wrap" onclick="toggleBlogExpand(\'' + b.id + '\')">';
       html += '<span class="blog-caret">' + (expanded ? '▾' : '▸') + '</span>';
       html += '<div>';
-      html += '<div class="blog-title">' + blogHighlight(b.title, _blogArchiveSearch) + '<span class="blog-archive-mark">Archived</span></div>';
+      html += '<div class="blog-title">' + blogHighlight(b.title || '(Untitled)', _blogArchiveSearch) + '<span class="blog-archive-mark">Archived</span></div>';
       html += '<div class="blog-date">' + b.date + '</div>';
       html += '</div>';
       html += '</div>';
@@ -12358,6 +12520,7 @@ function renderBlogArchiveList() {
 }
 
 function archiveBlog(id) {
+  flushBlogEditAutosave();
   const blogs = getBlogs();
   const b = blogs.find(x => x.id === id);
   if (!b) return;
@@ -12370,6 +12533,7 @@ function archiveBlog(id) {
 }
 
 function unarchiveBlog(id) {
+  flushBlogEditAutosave();
   const blogs = getBlogs();
   const b = blogs.find(x => x.id === id);
   if (!b) return;
@@ -12381,6 +12545,7 @@ function unarchiveBlog(id) {
 }
 
 function addBlog() {
+  flushBlogEditAutosave();
   const title = (document.getElementById('blogNewTitle').value || '').trim();
   const date  = document.getElementById('blogNewDate').value || todayISO();
   const body  = (document.getElementById('blogNewBody').value || '').trim();
@@ -12389,6 +12554,12 @@ function addBlog() {
   const blogs = getBlogs();
   blogs.push({ id: blogGenId(), title, date, body, createdAt: new Date().toISOString() });
   setBlogs(blogs);
+  // The draft has become a published blog: drop it, and empty the fields so the
+  // flush inside renderBlogsTab() does not write it straight back.
+  clearTimeout(_blogDraftSaveTimer);
+  _blogDraftSaveTimer = null;
+  clearBlogNewFields();
+  clearBlogDraftStored();
   _blogEditId = null;
   renderBlogsTab();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -12396,12 +12567,22 @@ function addBlog() {
 
 function deleteBlog(id) {
   if (!confirm('Delete this blog? This cannot be undone.')) return;
+  if (_blogEditId === id) {           // drop pending autosaves for a blog that is going away
+    clearTimeout(_blogEditSaveTimer);
+    _blogEditSaveTimer = null;
+    _blogEditId = null;
+    _blogEditSnapshot = null;
+  }
   setBlogs(getBlogs().filter(b => b.id !== id));
-  if (_blogEditId === id) _blogEditId = null;
   renderBlogsTab();
 }
 
 function startBlogEdit(id) {
+  flushBlogEditAutosave();            // save the form that is open now, before swapping
+  const b = getBlogs().find(x => x.id === id);
+  if (!b) return;
+  // Remember the starting values so Cancel can undo everything autosave wrote.
+  _blogEditSnapshot = { title: b.title || '', date: b.date, body: b.body || '' };
   _blogEditId = id;
   renderBlogsTab();
   setTimeout(() => {
@@ -12410,12 +12591,34 @@ function startBlogEdit(id) {
   }, 50);
 }
 
+// Autosave has already written the edits, so Cancel means "put it back how it was".
 function cancelBlogEdit() {
+  const id = _blogEditId;
+  clearTimeout(_blogEditSaveTimer);
+  _blogEditSaveTimer = null;
+  const vals = id ? readBlogEditFields(id) : null;
+  const snap = _blogEditSnapshot;
+  if (id && vals && snap &&
+      (vals.title !== snap.title || (vals.date || snap.date) !== snap.date || vals.body !== snap.body)) {
+    if (!confirm('Discard the changes made since you opened this blog?\n\nThey have been saved automatically — Cancel will restore the earlier version.')) return;
+    const blogs = getBlogs();
+    const b = blogs.find(x => x.id === id);
+    if (b) {
+      b.title = snap.title;
+      b.date  = snap.date;
+      b.body  = snap.body;
+      b.updatedAt = new Date().toISOString();
+      setBlogs(blogs);
+    }
+  }
   _blogEditId = null;
+  _blogEditSnapshot = null;
   renderBlogsTab();
 }
 
 function saveBlogEdit(id) {
+  clearTimeout(_blogEditSaveTimer);
+  _blogEditSaveTimer = null;
   const title = (document.getElementById('blogEditTitle_' + id).value || '').trim();
   const date  = document.getElementById('blogEditDate_' + id).value || todayISO();
   const body  = (document.getElementById('blogEditBody_' + id).value || '').trim();
@@ -12425,6 +12628,7 @@ function saveBlogEdit(id) {
   if (b) { b.title = title; b.date = date; b.body = body; b.updatedAt = new Date().toISOString(); }
   setBlogs(blogs);
   _blogEditId = null;
+  _blogEditSnapshot = null;
   renderBlogsTab();
 }
 
@@ -12726,6 +12930,12 @@ document.addEventListener('DOMContentLoaded', () => {
   init();
   document.getElementById('entryDate').addEventListener('change', loadEntry);
   setupAutosave();
+  // Never let an in-progress blog edit or draft die with the page.
+  window.addEventListener('beforeunload', flushBlogAutosave);
+  window.addEventListener('pagehide', flushBlogAutosave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushBlogAutosave();
+  });
   // Live-toggle home-only practices when day type changes
   const dayTypeSel = document.getElementById('dayType');
   if (dayTypeSel) {
