@@ -985,7 +985,7 @@
     .book-weekday { font-size: 1.25em; }
   }
 
-  /* ── Weekly Food Log (Data & History) navigation header ── */
+  /* ── Weekly Food Log navigation header (Today's Entry and Data & History) ── */
   .food-log-header {
     display: flex;
     align-items: center;
@@ -1273,7 +1273,7 @@
     line-height: 1.5;
   }
 
-  /* ── Mind & Self-Discipline practice manager ── */
+  /* ── Mind & Self-Discipline list (Goals tab) ── */
   .mind-add-row {
     display: flex;
     gap: 8px;
@@ -1301,62 +1301,6 @@
   .mind-manage-label { display: block; color: var(--ink); font-size: 0.95em; line-height: 1.35; }
   .mind-manage-hint { display: block; color: var(--soft); font-size: 0.8em; font-style: italic; margin-top: 1px; }
 
-  /* ── Mind & Self-Discipline slot table ── */
-  .mind-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .mind-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 320px;
-  }
-  .mind-table th, .mind-table td {
-    padding: 8px 6px;
-    border-bottom: 1px solid var(--line);
-    text-align: center;
-    vertical-align: middle;
-  }
-  .mind-table thead th {
-    font-size: 0.72em;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--soft);
-    white-space: nowrap;
-    border-bottom: 2px solid var(--line);
-    position: sticky;
-    top: 0;
-    background: var(--card);
-  }
-  .mind-table th.mind-col-practice, .mind-table td.mind-col-practice {
-    text-align: left;
-    width: 38%;
-    min-width: 150px;
-  }
-  .mind-practice-label {
-    font-size: 0.92em;
-    color: var(--ink);
-    line-height: 1.35;
-  }
-  .mind-practice-label .mind-hint {
-    display: block;
-    font-size: 0.78em;
-    color: var(--soft);
-    font-style: italic;
-    margin-top: 2px;
-  }
-  /* Yes / No for the day (replaced the 0–5 star rating on 2026-12-18) */
-  .mind-col-state { width: 96px; min-width: 86px; }
-  .mind-tog { justify-content: center; margin-right: 0; margin-top: 0; }
-  .mind-table tbody tr:hover td { background: rgba(139,111,71,0.035); }
-  .mind-table tbody tr.checked   td,
-  .mind-table tbody tr.checked:hover   td { background: #f0f5ed; }
-  .mind-table tbody tr.marked-no td,
-  .mind-table tbody tr.marked-no:hover td { background: #fdf0ec; }
-  @media (max-width: 600px) {
-    .mind-table th, .mind-table td { padding: 7px 4px; }
-    .mind-col-state { width: 84px; min-width: 76px; }
-    .mind-tog { gap: 5px; }
-  }
-
   /* ── Daily Goals ── */
   .goals-section {
     margin-top: 4px;
@@ -1365,12 +1309,6 @@
     margin: 0 0 3px;
     font-size: 1.05em;
     color: var(--accent);
-  }
-  .goals-hint {
-    color: var(--soft);
-    font-size: 0.87em;
-    font-style: italic;
-    margin: 0 0 12px;
   }
   .goals-input-row {
     display: flex;
@@ -1578,7 +1516,7 @@
     padding: 1px 7px;
     white-space: nowrap;
   }
-  /* Meal note input (inside daily practice rows) */
+  /* Note input (inside daily practice rows) */
   .meal-note-input {
     flex: 1;
     min-width: 0;
@@ -1594,192 +1532,12 @@
   }
   .meal-note-input:focus { outline: none; border-color: var(--accent-soft); box-shadow: 0 0 0 2px rgba(139,111,71,0.08); }
   .meal-note-input::placeholder { color: var(--accent-soft); font-style: italic; font-size: 0.95em; }
-  /* Meal like / dislike buttons — shown only after a meal note is entered */
-  .meal-rate-wrap {
-    display: none;            /* revealed via .has-note */
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .meal-rate-wrap.has-note { display: inline-flex; }
-  .meal-rate-btn {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    border: 1.5px solid var(--line);
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 0.92em;
-    line-height: 1;
-    padding: 0;
-    transition: all 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .meal-rate-btn .thumb-emoji {
-    display: inline-block;
-    filter: grayscale(0.85);
-    opacity: 0.55;
-    transition: filter 0.18s, opacity 0.18s, transform 0.18s;
-  }
-  .meal-rate-btn:hover { transform: translateY(-1px); }
-  .meal-rate-btn:hover .thumb-emoji { filter: grayscale(0); opacity: 1; }
-  .meal-rate-btn:active { transform: scale(0.9); }
-  /* Active LIKE */
-  .meal-rate-like.active {
-    background: #eaf6ea;
-    border-color: var(--good);
-    box-shadow: 0 2px 7px rgba(90, 138, 90, 0.3);
-  }
-  .meal-rate-like.active .thumb-emoji { filter: grayscale(0); opacity: 1; }
-  /* Active DISLIKE */
-  .meal-rate-dislike.active {
-    background: #fdecec;
-    border-color: #c0552a;
-    box-shadow: 0 2px 7px rgba(192, 85, 42, 0.3);
-  }
-  .meal-rate-dislike.active .thumb-emoji { filter: grayscale(0); opacity: 1; }
-  .meal-rate-btn.thumb-pop .thumb-emoji { animation: thumbEmojiPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  @keyframes thumbEmojiPop {
-    0%   { transform: scale(1) rotate(0); }
-    40%  { transform: scale(1.45) rotate(-12deg); }
-    70%  { transform: scale(1.1) rotate(6deg); }
-    100% { transform: scale(1) rotate(0); }
-  }
   /* Inside the inline meal row, label should shrink-wrap its text */
   .meal-inline-row { flex: 1; display: flex; align-items: center; gap: 8px 10px; min-width: 0; flex-wrap: wrap; }
   .meal-inline-row label { flex: 0 1 auto; white-space: nowrap; }
   .meal-inline-row .meal-note-input { flex: 1 1 140px; }
 
-  /* ── Consolidated Food table & Water row (Today's Entry, Body & Rhythm) ── */
-  .food-block, .water-block {
-    padding: 14px 14px 13px;
-    background: linear-gradient(180deg, rgba(139,111,71,0.045), rgba(139,111,71,0.015));
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
-  .food-block-head, .water-block-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 3px 10px;
-    margin-bottom: 12px;
-  }
-  .food-block-icon, .water-block-icon { font-size: 1.15em; align-self: center; }
-  .food-block-title, .water-block-title { font-weight: bold; font-size: 1.02em; color: var(--ink); }
-  .food-block-sub, .water-block-sub { font-size: 0.82em; color: var(--soft); font-style: italic; }
-
-  /* Meals — one column per meal */
-  .meal-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .meal-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    padding: 12px 8px 11px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    transition: background 0.15s, border-color 0.15s;
-    min-width: 0;
-  }
-  .meal-col.checked   { background: #f0f5ed; border-color: var(--good); }
-  .meal-col.marked-no { background: #fdf0ec; border-color: #d98060; }
-  .meal-col-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1px;
-    width: 100%;
-  }
-  .meal-col-icon { font-size: 1.45em; line-height: 1.1; }
-  .meal-col-name { font-weight: bold; font-size: 0.9em; color: var(--ink); line-height: 1.2; }
-  .meal-col-time { font-size: 0.72em; color: var(--soft); font-style: italic; }
-  .meal-col-streak { margin-left: 0; margin-top: 3px; }
-  .meal-col-tog .ptog-wrap { margin-right: 0; margin-top: 0; justify-content: center; }
-  .meal-col .meal-cell-note {
-    max-width: none;
-    width: 100%;
-    text-align: center;
-  }
-  .meal-col .meal-rate-wrap { justify-content: center; gap: 8px; }
-
-  /* Water count nested inside the Food Through the Day card — no card chrome
-     of its own, just a soft divider above it. */
-  .water-block.water-block-inline {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line);
-  }
-  .water-block-inline .water-block-head { margin-bottom: 9px; }
-  .water-block-inline .water-block-title { font-size: 0.95em; }
-
-  /* Cups of water — a simple −/+ stepper (0–6) */
-  .water-counter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 12px 10px 11px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    flex-wrap: wrap;
-  }
-  .water-step-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid #7aa9d6;
-    background: #eef4fa;
-    color: #35618c;
-    font-size: 1.3em;
-    font-weight: bold;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.15s, transform 0.1s, opacity 0.15s;
-  }
-  .water-step-btn:hover:not(:disabled) { background: #dceaf7; }
-  .water-step-btn:active:not(:disabled) { transform: scale(0.92); }
-  .water-step-btn:disabled { opacity: 0.35; cursor: default; }
-  .water-count-wrap {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    min-width: 76px;
-    justify-content: center;
-  }
-  .water-count-val {
-    font-size: 1.7em;
-    font-weight: bold;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .water-count-max { font-size: 0.9em; color: var(--soft); }
-  .water-cups-vis { display: flex; gap: 4px; font-size: 1.15em; line-height: 1; }
-  .water-cups-vis span { opacity: 0.22; transition: opacity 0.15s; }
-  .water-cups-vis span.filled { opacity: 1; }
-
-  @media (max-width: 600px) {
-    .meal-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .food-block, .water-block { padding: 12px 10px; }
-    .water-block.water-block-inline { padding: 12px 0 0; }
-    .water-counter { gap: 10px; }
-  }
-
-  /* ── Grouped single practices in one row (Prayers & Devotion; People & Connection) ── */
+  /* ── Grouped single practices in one row (Sunday Grooming & Care) ── */
   .practice-block {
     padding: 14px 14px 13px;
     background: linear-gradient(180deg, rgba(139,111,71,0.045), rgba(139,111,71,0.015));
@@ -2635,23 +2393,40 @@
     color: var(--line);
     font-style: italic;
   }
-  .food-status {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    font-size: 0.7em;
-    line-height: 14px;
-    text-align: center;
-    flex-shrink: 0;
-    margin-right: 4px;
-    vertical-align: middle;
-    position: relative;
-    top: -1px;
+  /* Editable version of the table (Today's Entry) */
+  .food-edit-table { min-width: 740px; table-layout: fixed; }
+  .food-edit-table th,
+  .food-edit-table td { padding: 8px 6px; }
+  .food-edit-table th:first-child,
+  .food-edit-table td:first-child {
+    position: sticky;      /* keep the day in view when scrolling sideways */
+    left: 0;
+    z-index: 1;
+    width: 66px;
+    background: var(--card);
   }
-  .food-status.fs-yes  { background: var(--good);  color: #fff; }
-  .food-status.fs-no   { background: #d98060;      color: #fff; }
-  .food-status.fs-open { background: var(--line);  color: var(--soft); }
+  .food-edit-table thead th:first-child { background: var(--bg); }
+  .food-edit-table tr.is-selected td,
+  .food-edit-table tbody tr.is-selected:hover td { background: #f8f1e6; }
+  .food-edit-table tr.is-selected td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .food-edit-table tr.is-future { opacity: 0.45; }
+  .food-edit-note {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 1em;
+    line-height: 1.35;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--ink);
+    box-sizing: border-box;
+    resize: vertical;
+  }
+  .food-edit-note:focus { outline: none; border-color: var(--accent-soft); box-shadow: 0 0 0 2px rgba(139,111,71,0.08); }
 
   /* ── Calendar / Day Type styling (used in Data & History tab) ── */
   .cal-event-form {
@@ -3788,11 +3563,10 @@
   </div>
 
   <div class="card card-core" id="sec-plan">
-    <h2>⏱ Small Goals for Today</h2>
+    <h2>⏱ Goals for Today</h2>
 
-    <!-- Small Goals -->
+    <!-- Goals -->
     <div class="goals-section">
-      <p class="goals-hint">Add goals with an optional start time &amp; estimated duration. Reorder with the arrows; the Day report lays them out by start time so you can map out your day. Tick them off this evening.</p>
       <p style="margin:0 0 10px;"><a href="javascript:void(0)" onclick="showUncheckedGoals30()" style="color:var(--accent); font-size:0.88em;">View unchecked goals in last 30 days</a></p>
       <div class="goals-input-row">
         <input type="text" id="goalInput" placeholder="e.g. Finish chapter 3 of the book…"
@@ -3857,12 +3631,6 @@
     <div class="checklist" id="dailyChecklist"></div>
   </div>
 
-  <div class="card card-core" id="sec-mind">
-    <h2>Mind &amp; Self-Discipline</h2>
-    <p style="color:var(--soft); margin-top:0;">Did you uphold each practice today? Mark Yes or No.</p>
-    <div id="mindSlotTable"></div>
-  </div>
-
   <div class="card-pair">
     <div class="card" id="sec-week">
       <button class="collapsible-toggle" id="weeklyToggle" onclick="toggleSection('weeklyBody','weeklyToggle')" aria-expanded="true">
@@ -3893,8 +3661,14 @@
     <label for="gratefulText" style="margin-top:12px;">Three things I'm grateful for today</label>
     <textarea id="gratefulText" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
 
-    <label for="helpedText" style="margin-top:12px;">Helped someone today</label>
-    <textarea id="helpedText" placeholder="Money to the needy, a donation, or a hand with their work — how did you help?"></textarea>
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="helpedChk" style="width:16px; height:16px; cursor:pointer;" onchange="onHelpedToggle()">
+        <span>🤝 Did you help someone today?</span>
+      </label>
+      <textarea id="helpedText" rows="1" placeholder="How did you help? (e.g. Money to the needy, a donation, a hand with their work…)"
+             style="display:none; margin-top:8px; min-height:42px;"></textarea>
+    </div>
 
     <div class="special-event-block" style="margin-top:16px;">
       <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
@@ -3902,6 +3676,24 @@
         <span>⭐ Was today a special day or event?</span>
       </label>
       <input type="text" id="specialEventText" placeholder="What was the special event? (e.g. Anniversary, Promotion, Festival…)"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="nutritiousFoodChk" style="width:16px; height:16px; cursor:pointer;" onchange="onNutritiousFoodToggle()">
+        <span>🥗 Did you have nutritious food today?</span>
+      </label>
+      <input type="text" id="nutritiousFoodText" placeholder="What did you eat? (e.g. Dal, green veggies, fruits, sprouts, nuts…)"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="enoughWaterChk" style="width:16px; height:16px; cursor:pointer;" onchange="onEnoughWaterToggle()">
+        <span>💧 Did you drink sufficient water today?</span>
+      </label>
+      <input type="text" id="enoughWaterText" placeholder="Roughly how much? (e.g. 6 cups, 2 litres…)"
              style="display:none; margin-top:8px;">
     </div>
 
@@ -3934,10 +3726,19 @@
 
     <div class="special-event-block" style="margin-top:16px;">
       <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
-        <input type="checkbox" id="sixPackChk" style="width:16px; height:16px; cursor:pointer;" onchange="onSixPackToggle()">
-        <span>💪 What did you do for your six pack abs goal?</span>
+        <input type="checkbox" id="gotAngryChk" style="width:16px; height:16px; cursor:pointer;" onchange="onGotAngryToggle()">
+        <span>😠 Did you get angry today?</span>
       </label>
-      <input type="text" id="sixPackText" placeholder="e.g. Core workout, 30-min run, ate clean, tracked calories, no sugar…"
+      <input type="text" id="gotAngryText" placeholder="What triggered it, and how did you respond?"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="sixPackChk" style="width:16px; height:16px; cursor:pointer;" onchange="onSixPackToggle()">
+        <span>💪 Did you exercise today?</span>
+      </label>
+      <input type="text" id="sixPackText" placeholder="What did you do? (e.g. Core workout, 30-min run, yoga, gym…)"
              style="display:none; margin-top:8px;">
     </div>
 
@@ -3946,6 +3747,33 @@
         <input type="checkbox" id="wakeSunriseChk" style="width:16px; height:16px; cursor:pointer;" onchange="autosave()">
         <span>🌄 Did you wake up before sunrise?</span>
       </label>
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="morningMeditationChk" style="width:16px; height:16px; cursor:pointer;" onchange="onMorningMeditationToggle()">
+        <span>🧘 Did you do morning meditation?</span>
+      </label>
+      <input type="text" id="morningMeditationText" placeholder="How long, and how did it feel? (e.g. 10 mins, calm and focused…)"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="eveningMeditationChk" style="width:16px; height:16px; cursor:pointer;" onchange="onEveningMeditationToggle()">
+        <span>🌙 Did you do evening meditation?</span>
+      </label>
+      <input type="text" id="eveningMeditationText" placeholder="How long, and how did it feel? (e.g. 10 mins, let go of the day…)"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="sumiranChk" style="width:16px; height:16px; cursor:pointer;" onchange="onSumiranToggle()">
+        <span>🙏 Did you do Sumiran today?</span>
+      </label>
+      <input type="text" id="sumiranText" placeholder="How was it? (2 mins — Guru's Grace, Wisdom, Love, Family, Health, Prosperity)"
+             style="display:none; margin-top:8px;">
     </div>
 
     <div class="special-event-block" style="margin-top:16px;">
@@ -3982,6 +3810,33 @@
              style="display:none; margin-top:8px;">
     </div>
 
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="laughedChk" style="width:16px; height:16px; cursor:pointer;" onchange="onLaughedToggle()">
+        <span>😂 Did you laugh through the day?</span>
+      </label>
+      <input type="text" id="laughedText" placeholder="What made you laugh?"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="respectfulChk" style="width:16px; height:16px; cursor:pointer;" onchange="onRespectfulToggle()">
+        <span>🤲 Did you treat everyone with dignity &amp; respect?</span>
+      </label>
+      <input type="text" id="respectfulText" placeholder="With whom, and how did it go?"
+             style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="special-event-block" style="margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; color:var(--ink); font-size:0.98em; cursor:pointer;">
+        <input type="checkbox" id="diplomaticChk" style="width:16px; height:16px; cursor:pointer;" onchange="onDiplomaticToggle()">
+        <span>🕊️ Did you try to be diplomatic and be indirect?</span>
+      </label>
+      <input type="text" id="diplomaticText" placeholder="What was the situation, and how did you put it?"
+             style="display:none; margin-top:8px;">
+    </div>
+
     <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--line);">
       <button class="collapsible-toggle reflection-optional-toggle" id="reflectionOptToggle"
               onclick="toggleSection('reflectionOptBody','reflectionOptToggle')" aria-expanded="false">
@@ -4000,6 +3855,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Weekly Food Log (editable) — filled by renderFoodEditor() -->
+  <div class="card card-core" id="sec-food"></div>
 
   <div class="button-row">
     <button class="primary" onclick="saveEntry()">Save Today's Entry</button>
@@ -4120,9 +3978,8 @@
     <h3>Daily intentions</h3>
     <ul>
       <li>Wake before sunrise</li>
-      <li>Morning walk or jogging</li>
-      <li>Home-made meals at proper times</li>
-      <li>Morning &amp; evening prayers (or during commute on busy days)</li>
+      <li>Home-made meals</li>
+      <li>Morning &amp; evening meditation</li>
       <li>Help someone — money, donation, or a hand with their work</li>
       <li>No anger today</li>
       <li>Made someone happy (extra marks)</li>
@@ -4155,8 +4012,16 @@
     </ul>
   </div>
 
-  <!-- Manage Mind & Self-Discipline practices -->
-  <div id="mindManageSection"></div>
+  <!-- Mind & Self-Discipline (collapsible, editable list) -->
+  <div class="card">
+    <button class="collapsible-toggle" id="mindToggle" onclick="toggleSection('mindBody','mindToggle')" aria-expanded="false">
+      <span>🧠 Mind &amp; Self-Discipline</span>
+      <span class="collapsible-icon">▸</span>
+    </button>
+    <div id="mindBody" class="collapsible-body" style="display:none;">
+      <div id="mindManageSection"></div>
+    </div>
+  </div>
 
   <div class="quote">"Small disciplines done daily, with love, become a beautiful life."</div>
 
@@ -4365,7 +4230,7 @@
   <div class="card">
     <h2>How to use this diary</h2>
     <ol>
-      <li><strong>Morning:</strong> Open the diary and add your <em>Small Goals for Today</em> with start times.</li>
+      <li><strong>Morning:</strong> Open the diary and add your <em>Goals for Today</em> with start times.</li>
       <li><strong>Throughout the day:</strong> No need to revisit — just live the day.</li>
       <li><strong>Evening:</strong> Tick the practices you did, fill in reflection, save the entry.</li>
       <li><strong>Weekly &amp; monthly:</strong> Visit Reports to see how you're tracking.</li>
@@ -4457,44 +4322,45 @@ const DAILY_ITEMS = [
   // 'wakeSunrise' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
   // past records stay in entry.daily.wakeSunrise and still count in the Reflection Tracker.
   { id: 'greetSeniors',       label: 'Greet & Kiss Senior Members in the Family', retired: true, retiredOn: '2026-12-18' },
-  // Carries the section header now that greetSeniors above it is retired
-  { id: 'morningWalk',        section: 'Body & Rhythm', label: 'Morning walk or jogging', subratings: [
+  { id: 'morningWalk',        label: 'Morning walk or jogging', subratings: [
     { id: 'suryanamaskar', title: 'Suryanamaskar', starLabels: ['', '1', '2', '3', '4', '5'] },
     { id: 'pranayam',      title: 'Pranayam',      starLabels: ['', '100+', '200+', '300+', '400+', '500+'] }
-  ]},
-  { id: 'trimNailsCut',  label: 'Trimming & nails cut', hint: 'Sunday grooming — keep it a weekly habit', sundayOnly: true },
+  ], retired: true, retiredOn: '2027-01-02' },
+  // Carries the section header now that the practices above it are retired
+  { id: 'trimNailsCut',  section: 'Body & Rhythm', label: 'Trimming & nails cut', hint: 'Sunday grooming — keep it a weekly habit', sundayOnly: true },
   { id: 'takeSupplements', label: 'Take supplements (Vitamin-D, Iron, Calcium, etc) if needed', hint: 'Weekly top-up — only what you actually need', sundayOnly: true },
-  { id: 'waterSumiran1', label: 'Cup of water 1' },
-  // Sits with the Prayers & Devotion group — kept next to morningPrayer so that
-  // card still renders in its usual place in the day.
-  { id: 'sumiranPapaji', label: 'Sumiran (2 mins) - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity' },
-  { id: 'morningPrayer', label: 'Morning prayer', hint: 'On busy days, can be done during home → office commute', stars: true },
-  { id: 'homemadeBreakfast',    label: 'Breakfast at proper time',         hint: '🕗 7:45–8:15 AM',   mealKey: 'breakfast'    },
-  { id: 'waterSumiran2', label: 'Cup of water 2' },
+  { id: 'waterSumiran1', label: 'Cup of water 1', retired: true, retiredOn: '2027-01-02' },
+  // 'sumiranPapaji' moved to the Daily Reflection ('sumiran' checkbox) on 2027-01-02 —
+  // past records stay in entry.daily.sumiranPapaji and still count in the Reflection Tracker.
+  { id: 'sumiranPapaji', label: 'Sumiran (2 mins) - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity', retired: true, retiredOn: '2027-01-02' },
+  { id: 'morningPrayer', label: 'Morning prayer', hint: 'On busy days, can be done during home → office commute', stars: true, retired: true, retiredOn: '2027-01-02' },
+  { id: 'homemadeBreakfast',    label: 'Breakfast at proper time',         hint: '🕗 7:45–8:15 AM',   mealKey: 'breakfast', retired: true, retiredOn: '2027-01-02' },
+  { id: 'waterSumiran2', label: 'Cup of water 2', retired: true, retiredOn: '2027-01-02' },
   { id: 'walkBreak1', label: 'Walk 5 mins & Toilet Break 1', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
   { id: 'readHN',        label: 'Read HackerNews', hint: 'Stay curious — skim the front page for 5–10 minutes', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you learn today?', retired: true, retiredOn: '2026-12-18' },
   { id: 'checkedEmails', label: 'Checked Emails', hint: 'Skim your inbox — clear anything urgent before deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'Anything that needs follow-up?', retired: true, retiredOn: '2026-12-18' },
   { id: 'officeWork1', label: 'Productive Work Hour (1)', hint: '🕘 8:45–9:45 AM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'homemadeMorningSnack', label: 'Morning snacks at proper time',    hint: '🕙 10:40–11:10 AM', mealKey: 'morningSnack' },
+  { id: 'homemadeMorningSnack', label: 'Morning snacks at proper time',    hint: '🕙 10:40–11:10 AM', mealKey: 'morningSnack', retired: true, retiredOn: '2027-01-02' },
   { id: 'walkBreak2', label: 'Walk 5 mins & Toilet Break 2', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'waterSumiran3', label: 'Cup of water 3' },
+  { id: 'waterSumiran3', label: 'Cup of water 3', retired: true, retiredOn: '2027-01-02' },
   { id: 'officeWork2', label: 'Productive Work Hour (2)', hint: '🕛 11:45–12:45 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'callWifey', label: 'Call Wifey', hint: 'A quick call before lunch — stay connected', officeOnly: true },
-  { id: 'homemadeLunch',        label: 'Lunch at proper time',             hint: '🕜 1:30–2:00 PM',   mealKey: 'lunch'        },
+  { id: 'callWifey', label: 'Call Wifey', hint: 'A quick call before lunch — stay connected', officeOnly: true, retired: true, retiredOn: '2027-01-02' },
+  { id: 'homemadeLunch',        label: 'Lunch at proper time',             hint: '🕜 1:30–2:00 PM',   mealKey: 'lunch', retired: true, retiredOn: '2027-01-02' },
   { id: 'chairPose', label: 'Sit in Chair Position for 1 minute', hint: 'Utkatasana — a short post-lunch hold to build strength & focus', retired: true, retiredOn: '2026-12-18' },
   { id: 'walkBreak3', label: 'Walk 5 mins & Toilet Break 3', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'waterSumiran4', label: 'Cup of water 4' },
+  { id: 'waterSumiran4', label: 'Cup of water 4', retired: true, retiredOn: '2027-01-02' },
   { id: 'officeWork3', label: 'Productive Work Hour (3)', hint: '🕒 3:00–4:00 PM — Focused deep work', officeOnly: true, yesNote: true, yesNotePlaceholder: 'What did you work on?', noReason: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'homemadeEveningSnack', label: 'Evening snacks at proper time',    hint: '🕟 4:45–5:15 PM',   mealKey: 'eveningSnack' },
+  { id: 'homemadeEveningSnack', label: 'Evening snacks at proper time',    hint: '🕟 4:45–5:15 PM',   mealKey: 'eveningSnack', retired: true, retiredOn: '2027-01-02' },
   { id: 'walkBreak4', label: 'Walk 5 mins & Toilet Break 4', hint: 'Get up, move & reset — a healthy backbone starts with not sitting all day', officeOnly: true, retired: true, retiredOn: '2026-12-18' },
-  { id: 'calledFriend', label: 'Called a friend', hint: 'Touch base — strengthens close & good friend tiers', multiPeoplePick: true },
-  { id: 'waterSumiran5', label: 'Cup of water 5' },
-  { id: 'eveningGym',   label: 'Evening Gym for 5 mins', hint: 'Home day — a short movement session before dinner', homeOnly: true, noReason: true },
-  { id: 'eveningPrayer', label: 'Evening prayer', hint: 'On busy days, can be done during office → home commute', stars: true },
-  { id: 'familyTime',  label: 'Spent time with family', hint: 'Grandma, parents, brother, wife' },
-  { id: 'homemadeDinner',       label: 'Dinner at proper time',            hint: '🕗 8:00–8:30 PM',   mealKey: 'dinner'       },
-  { id: 'reciteShabad', label: 'Recite Shabad', hint: 'A short evening recitation', yesNote: true, yesNotePlaceholder: 'Which Shabad did you recite?' },
-  { id: 'waterSumiran6', label: 'Cup of water 6' },
+  { id: 'calledFriend', label: 'Called a friend', hint: 'Touch base — strengthens close & good friend tiers', multiPeoplePick: true, retired: true, retiredOn: '2027-01-02' },
+  { id: 'waterSumiran5', label: 'Cup of water 5', retired: true, retiredOn: '2027-01-02' },
+  { id: 'eveningGym',   label: 'Evening Gym for 5 mins', hint: 'Home day — a short movement session before dinner', homeOnly: true, noReason: true, retired: true, retiredOn: '2027-01-02' },
+  { id: 'eveningPrayer', label: 'Evening prayer', hint: 'On busy days, can be done during office → home commute', stars: true, retired: true, retiredOn: '2027-01-02' },
+  // Separate from the Daily Reflection's own family-time question (entry.familyTime)
+  { id: 'familyTime',  label: 'Spent time with family', hint: 'Grandma, parents, brother, wife', retired: true, retiredOn: '2027-01-02' },
+  { id: 'homemadeDinner',       label: 'Dinner at proper time',            hint: '🕗 8:00–8:30 PM',   mealKey: 'dinner', retired: true, retiredOn: '2027-01-02' },
+  { id: 'reciteShabad', label: 'Recite Shabad', hint: 'A short evening recitation', yesNote: true, yesNotePlaceholder: 'Which Shabad did you recite?', retired: true, retiredOn: '2027-01-02' },
+  { id: 'waterSumiran6', label: 'Cup of water 6', retired: true, retiredOn: '2027-01-02' },
   { id: 'cyberMindMap',  label: 'Went through Cybersecurity MindMaps', hint: 'Review mind maps to keep the knowledge fresh', retired: true, retiredOn: '2026-07-26' },
   { id: 'noMilkBeforeSleep', label: 'Did not drink milk before sleeping', hint: 'Drinking milk at night causes acid reflux to you, so don\'t drink milk within 2 hours of sleep', retired: true, retiredOn: '2026-12-18' },
   // 'brushNight' moved to the Daily Reflection (checkbox, no note) on 2026-12-18 —
@@ -4502,8 +4368,10 @@ const DAILY_ITEMS = [
   { id: 'brushNight',    label: 'Brushed teeth at night', hint: 'A small discipline that protects the day from carrying over', retired: true, retiredOn: '2026-12-18' },
   { id: 'lightsOff11',   label: 'Lights off at 11 PM', hint: 'Only baby-related tasks allowed after 11 PM — protect your sleep', retired: true, retiredOn: '2026-12-18' },
 
-  // ── Mind & Self-Discipline (Yes/No for the whole day — see separate table card) ──
-  { id: 'noAnger',    section: 'Mind & Self-Discipline', label: 'Anger Management', mindSlot: true },
+  // ── Mind & Self-Discipline — a reading list in the Goals tab since 2027-01-02.
+  // Before that each had a daily Yes/No; applyMindPractices() marks them retired
+  // so those records are kept.
+  { id: 'noAnger',    label: 'Anger Management', mindSlot: true },
   { id: 'stayHappy',  label: 'Stay Happy, Bindaas & Nischint', hint: 'Khush reh kar apna karam bhogo. Accha hai toh Malik ka shukrana karo, bura hai toh maafi mango', mindSlot: true },
   { id: 'nsfwFree',   label: 'Treat all ladies as mothers, sisters & daughters', mindSlot: true },
   { id: 'noIllSpeak', label: 'Observe qualities in others & speak positive about others', hint: 'Do not ill-speak about anyone', mindSlot: true },
@@ -4520,18 +4388,6 @@ const DAILY_ITEMS = [
   { id: 'noFlatWrong',      label: 'Be Diplomatic & Don\'t Argue with Anyone', hint: 'Call attention to your point indirectly, do not flatly contradict', mindSlot: true },
 ];
 
-// Legacy time slots — the Mind table used per-slot ticks, then a 0–5 star
-// rating, and since 2026-12-18 a plain Yes/No for the whole day. Kept only so
-// old entries (entry.mindSlots) can still be read back. See mindStateOf().
-const MIND_SLOTS = [
-  { id: 0, label: '7–10 AM' },
-  { id: 1, label: '10 AM–1 PM' },
-  { id: 2, label: '1–4 PM' },
-  { id: 3, label: '4–7 PM' },
-  { id: 4, label: '7–10 PM' }
-];
-// Convenience accessor for the Mind & Self-Discipline practices
-function getMindItems() { return DAILY_ITEMS.filter(i => i.mindSlot); }
 // Fast id → item lookup
 const DAILY_ITEM_MAP = {};
 DAILY_ITEMS.forEach(i => { DAILY_ITEM_MAP[i.id] = i; });
@@ -4546,11 +4402,10 @@ const MONTHLY_ITEMS = [
   { id: 'ashram2', label: 'Visit to Ashram / Satsang / Satguru #2 (this month)' }
 ];
 
-// Cups of water — entered as one count in Today's Entry, but stored as the
-// 6 waterSumiran booleans: a count of N means waterSumiran1..N are true.
+// Cups of water — retired 2027-01-02 in favour of the "sufficient water" checkbox
+// in the Daily Reflection. Past counts stay stored as the 6 waterSumiran booleans
+// (a count of N means waterSumiran1..N are true) and show in the Retired card.
 const WATER_SUMIRAN_IDS = ['waterSumiran1','waterSumiran2','waterSumiran3','waterSumiran4','waterSumiran5','waterSumiran6'];
-const WATER_CUPS_MAX = WATER_SUMIRAN_IDS.length;
-const WATER_CUPS_DEFAULT = 6;
 
 /* Time Allocation (minutes per area) was removed on 2026-12-18. */
 
@@ -4606,10 +4461,9 @@ function applyMindPractices() {
     if (DAILY_ITEMS[i].mindSlot) DAILY_ITEMS.splice(i, 1);
   }
   if (insertAt > DAILY_ITEMS.length) insertAt = DAILY_ITEMS.length;
-  const newItems = list.map((p, idx) => {
-    const item = { id: p.id, label: p.label, mindSlot: true };
+  const newItems = list.map(p => {
+    const item = { id: p.id, label: p.label, mindSlot: true, retired: true, retiredOn: '2027-01-02' };
     if (p.hint) item.hint = p.hint;
-    if (idx === 0) item.section = 'Mind & Self-Discipline';
     return item;
   });
   DAILY_ITEMS.splice(insertAt, 0, ...newItems);
@@ -4762,12 +4616,11 @@ function resetDietPlan() {
 
 /* ---------- INIT ---------- */
 function init() {
-  applyMindPractices();   // rebuild the Mind section from the user's saved practice list
+  applyMindPractices();   // use the user's saved Mind practice list
   document.getElementById('entryDate').value = todayISO();
   buildChecklist('dailyChecklist', DAILY_ITEMS, 'daily');
   buildChecklist('weeklyChecklist', WEEKLY_ITEMS, 'weekly');
   buildChecklist('monthlyChecklist', MONTHLY_ITEMS, 'monthly');
-  buildMindSlotTable();
   buildTimeSelects();
   loadEntry();
   refreshHistoryList();
@@ -4870,14 +4723,14 @@ function updateDaySummaryChip() {
   try {
     const entry = readForm();
     if (!entry || !entry.date) { chip.classList.remove('show'); return; }
-    // "Practices done" counts the Body & Rhythm practices only — the Mind &
-    // Self-Discipline table is its own card and is counted separately.
     let done = 0, total = 0;
     DAILY_ITEMS.forEach(i => {
-      if (i.mindSlot || i.retired) return;   // retired practices aren't tracked anymore
+      if (i.retired) return;   // retired practices aren't tracked anymore
+      if (!isPracticeApplicable(i, entry, entry.date)) return;   // e.g. Sunday-only on a weekday
       total++;
       if (entry.daily && entry.daily[i.id] === true) done++;
     });
+    if (total === 0) { chip.classList.remove('show'); return; }
     document.getElementById('chipPractices').textContent = done + ' / ' + total;
     chip.classList.add('show');
   } catch (e) {
@@ -4889,20 +4742,16 @@ function updateDaySummaryChip() {
    Surfaces yesterday's missed daily practices with streak counters, and
    updates live as the user marks them as done today. */
 
-// A "miss" = explicit "No" was clicked yesterday. Mind & Self-Discipline
-// practices are Yes/No too now, so they go through mindStateOf, which also
-// reads back the days they were still rated out of 5.
+// A "miss" = explicit "No" was clicked yesterday.
 // Unfilled days don't count — could just mean "didn't journal".
 function _practiceMissedOn(item, entry) {
   if (!entry || !entry.daily) return false;
-  if (item.mindSlot) return mindStateOf(entry, item.id) === 'no';
   return !!(entry.dailyNo && entry.dailyNo[item.id]);
 }
 
 // Same but for "recovered today" — practice marked Yes
 function _practiceRecoveredOn(item, entry) {
   if (!entry || !entry.daily) return false;
-  if (item.mindSlot) return mindStateOf(entry, item.id) === 'yes';
   return entry.daily[item.id] === true;
 }
 
@@ -5013,9 +4862,7 @@ function renderNeverMissTwice(currentDate) {
 }
 
 function scrollToPractice(itemId) {
-  let target = document.getElementById('pitem_' + itemId);
-  // The 6 water practices share one counter card
-  if (!target && WATER_SUMIRAN_IDS.includes(itemId)) target = document.getElementById('pitem_waterCups');
+  const target = document.getElementById('pitem_' + itemId);
   if (!target) return;
   target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   // Briefly highlight the practice row
@@ -5026,11 +4873,12 @@ function scrollToPractice(itemId) {
 
 /* ── Section quick-jump rail ── */
 const TODAY_SECTIONS = [
-  { id: 'sec-plan',       label: 'Small Goals' },
+  { id: 'sec-plan',       label: 'Goals' },
   { id: 'sec-practices',  label: 'Daily Practices' },
   { id: 'sec-week',       label: 'This Week' },
   { id: 'sec-month',      label: 'This Month' },
-  { id: 'sec-reflection', label: 'Reflection' }
+  { id: 'sec-reflection', label: 'Reflection' },
+  { id: 'sec-food',       label: 'Food Log' }
 ];
 let _sectionObserver = null;
 
@@ -5046,6 +4894,7 @@ function buildSectionRail() {
   });
   rail.innerHTML = html;
   setupSectionObserver();
+  updateGroupedCardVisibility();   // hides the Daily Practices dot when its card is empty
 }
 
 function scrollToSection(id) {
@@ -5086,14 +4935,11 @@ function buildChecklist(containerId, items, kind) {
   const el = document.getElementById(containerId);
   el.innerHTML = '';
   const isPeriodKind = (kind === 'weekly' || kind === 'monthly');
-  let mealTableRendered = false;   // consolidated 5-column meal table + water count (Body & Rhythm)
   const groupedRendered = {};      // one flag per PRACTICE_GROUPS entry (by key)
   items.forEach(item => {
     // Retired practices are no longer tracked — hidden from the entry form,
     // but their past records are preserved and shown in the Retired card in Stats.
     if (item.retired) return;
-    // Mind & Self-Discipline items are rendered in their own slot-table card
-    if (!isPeriodKind && item.mindSlot) return;
     // Section header (daily checklist only) — emitted before the consolidated
     // widgets below so the "Body & Rhythm" divider still leads the section.
     if (!isPeriodKind && item.section) {
@@ -5102,19 +4948,11 @@ function buildChecklist(containerId, items, kind) {
       hdr.textContent = item.section;
       el.appendChild(hdr);
     }
-    // The 5 meals collapse into one "Food Through the Day" table, which also
-    // carries the Water count stepper (the 6 water practices); related single
-    // practices collapse into titled side-by-side rows (see PRACTICE_GROUPS).
-    // Each consolidated widget is rendered once, in place of the first item it
-    // contains; later members are skipped. Every element id
-    // (pitem_/ptog_/mealNote_/stars_/mpp_…) is preserved so save, load,
-    // streaks and reports keep working.
-    if (!isPeriodKind && item.mealKey) {
-      if (!mealTableRendered) { el.appendChild(buildMealTableCard()); mealTableRendered = true; }
-      return;
-    }
-    // Water practices live inside the food card above — nothing to render here.
-    if (!isPeriodKind && /^waterSumiran\d+$/.test(item.id)) return;
+    // Related single practices collapse into titled side-by-side rows (see
+    // PRACTICE_GROUPS). Each group is rendered once, in place of the first item
+    // it contains; later members are skipped. Every element id
+    // (pitem_/ptog_/stars_/mpp_…) is preserved so save, load, streaks and
+    // reports keep working.
     if (!isPeriodKind) {
       const grp = PRACTICE_GROUPS.find(g => g.ids.indexOf(item.id) !== -1);
       if (grp) {
@@ -5333,18 +5171,6 @@ function buildChecklist(containerId, items, kind) {
   });
 }
 
-/* ── Consolidated Food & Water widgets (Today's Entry, Body & Rhythm) ── */
-
-// Short, friendly meta for each meal column. Time text is pulled live from the
-// matching DAILY_ITEMS hint so the two never drift apart.
-const MEAL_COL_META = {
-  breakfast:    { name: 'Breakfast',      icon: '🍳' },
-  morningSnack: { name: 'Morning Snacks', icon: '🍎' },
-  lunch:        { name: 'Lunch',          icon: '🍽️' },
-  eveningSnack: { name: 'Evening Snacks', icon: '🍵' },
-  dinner:       { name: 'Dinner',         icon: '🍲' }
-};
-
 // Build a tri-state Yes/No toggle for practice `id`. Mirrors the toggle created
 // inline in buildChecklist so setPracticeState / readForm / populate all work.
 function buildTristateToggle(id) {
@@ -5369,187 +5195,6 @@ function buildTristateToggle(id) {
   return togWrap;
 }
 
-// Strip a leading clock emoji (🕗 etc.) from a meal-time hint for a clean label.
-function cleanMealTime(hint) {
-  return (hint || '').replace(/^[\u{1F550}-\u{1F567}\u{1F55C}-\u{1F567}]?\s*/u, '').trim();
-}
-
-// The 5-meal table: one column per meal, each with a header (icon / name / time),
-// a Yes/No toggle, a "what did you eat?" note and 👍/👎 rating.
-function buildMealTableCard() {
-  const meals = DAILY_ITEMS.filter(i => i.mealKey && !i.retired);
-  const card = document.createElement('div');
-  card.className = 'food-block';
-
-  const head = document.createElement('div');
-  head.className = 'food-block-head';
-  head.innerHTML = '<span class="food-block-icon">🍽️</span>'
-                 + '<span class="food-block-title">Food Through the Day</span>'
-                 + '<span class="food-block-sub">Tick each meal, note what you ate, rate how it felt</span>';
-  card.appendChild(head);
-
-  const grid = document.createElement('div');
-  grid.className = 'meal-grid';
-
-  meals.forEach(item => {
-    const meta    = MEAL_COL_META[item.mealKey] || { name: item.label, icon: '🍴' };
-    const mealKey = item.mealKey;
-
-    const col = document.createElement('div');
-    col.className = 'meal-col';
-    col.id = 'pitem_' + item.id;   // setPracticeState + scrollToPractice target
-
-    // Header: icon, name, time, streak badge
-    const colHead = document.createElement('div');
-    colHead.className = 'meal-col-head';
-    const timeTxt = cleanMealTime(item.hint);
-    colHead.innerHTML = '<span class="meal-col-icon">' + meta.icon + '</span>'
-                      + '<span class="meal-col-name">' + meta.name + '</span>'
-                      + (timeTxt ? '<span class="meal-col-time">' + timeTxt + '</span>' : '');
-    const streakBadge = document.createElement('span');
-    streakBadge.className = 'streak-badge meal-col-streak';
-    streakBadge.id = 'streak_' + item.id;
-    streakBadge.style.display = 'none';
-    colHead.appendChild(streakBadge);
-    col.appendChild(colHead);
-
-    // Yes / No toggle
-    const togRow = document.createElement('div');
-    togRow.className = 'meal-col-tog';
-    togRow.appendChild(buildTristateToggle(item.id));
-    col.appendChild(togRow);
-
-    // "What did you eat?" note
-    const noteInp = document.createElement('input');
-    noteInp.type = 'text';
-    noteInp.className = 'meal-note-input meal-cell-note';
-    noteInp.id = 'mealNote_' + mealKey;
-    noteInp.placeholder = 'What did you eat?';
-    col.appendChild(noteInp);
-
-    // Like / dislike (revealed once a note is typed)
-    const rateWrap = document.createElement('div');
-    rateWrap.className = 'meal-rate-wrap';
-    rateWrap.id = 'mealRateWrap_' + mealKey;
-    const likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = 'meal-rate-btn meal-rate-like';
-    likeBtn.id = 'mealLike_' + mealKey;
-    likeBtn.title = 'Liked it — healthy & tasty';
-    likeBtn.innerHTML = '<span class="thumb-emoji">👍</span>';
-    const dislikeBtn = document.createElement('button');
-    dislikeBtn.type = 'button';
-    dislikeBtn.className = 'meal-rate-btn meal-rate-dislike';
-    dislikeBtn.id = 'mealDislike_' + mealKey;
-    dislikeBtn.title = 'Didn\'t like it';
-    dislikeBtn.innerHTML = '<span class="thumb-emoji">👎</span>';
-    const popEmoji = btn => { btn.classList.remove('thumb-pop'); void btn.offsetWidth; btn.classList.add('thumb-pop'); };
-    likeBtn.addEventListener('click', () => {
-      const on = !likeBtn.classList.contains('active');
-      likeBtn.classList.toggle('active', on);
-      dislikeBtn.classList.remove('active');   // mutually exclusive
-      if (on) popEmoji(likeBtn);
-      debounce(autosave, 500)();
-    });
-    dislikeBtn.addEventListener('click', () => {
-      const on = !dislikeBtn.classList.contains('active');
-      dislikeBtn.classList.toggle('active', on);
-      likeBtn.classList.remove('active');      // mutually exclusive
-      if (on) popEmoji(dislikeBtn);
-      debounce(autosave, 500)();
-    });
-    rateWrap.appendChild(likeBtn);
-    rateWrap.appendChild(dislikeBtn);
-    col.appendChild(rateWrap);
-
-    const syncRateVisibility = () => {
-      rateWrap.classList.toggle('has-note', noteInp.value.trim().length > 0);
-    };
-    noteInp.addEventListener('input', () => { syncRateVisibility(); debounce(autosave, 1500)(); });
-
-    grid.appendChild(col);
-  });
-
-  card.appendChild(grid);
-  // Water count sits inside this card, under the meals
-  card.appendChild(buildWaterRowCard());
-  return card;
-}
-
-// Cups of water as a single −/+ stepper (0–6, default 6).
-// The count is still stored as the 6 underlying waterSumiran1–6 booleans
-// (cup N drunk → waterSumiranN true), so streaks and the history reports
-// keep working exactly as before.
-function buildWaterRowCard() {
-  const card = document.createElement('div');
-  card.className = 'water-block water-block-inline';
-  card.id = 'pitem_waterCups';   // scrollToPractice target
-
-  const head = document.createElement('div');
-  head.className = 'water-block-head';
-  head.innerHTML = '<span class="water-block-icon">💧</span>'
-                 + '<span class="water-block-title">Water count</span>'
-                 + '<span class="water-block-sub">Aim for six through the day</span>';
-  card.appendChild(head);
-
-  const counter = document.createElement('div');
-  counter.className = 'water-counter';
-  counter.innerHTML =
-      '<button type="button" class="water-step-btn" id="waterMinus" aria-label="One cup fewer">−</button>'
-    + '<div class="water-count-wrap">'
-    +   '<span class="water-count-val" id="waterCupsVal">' + WATER_CUPS_DEFAULT + '</span>'
-    +   '<span class="water-count-max">/ ' + WATER_CUPS_MAX + '</span>'
-    + '</div>'
-    + '<button type="button" class="water-step-btn" id="waterPlus" aria-label="One cup more">+</button>'
-    + '<div class="water-cups-vis" id="waterCupsVis"></div>';
-  card.appendChild(counter);
-
-  const vis = counter.querySelector('#waterCupsVis');
-  for (let i = 0; i < WATER_CUPS_MAX; i++) {
-    const c = document.createElement('span');
-    c.textContent = '🥛';
-    vis.appendChild(c);
-  }
-
-  counter.querySelector('#waterMinus').addEventListener('click', () => setWaterCups(getWaterCups() - 1));
-  counter.querySelector('#waterPlus').addEventListener('click',  () => setWaterCups(getWaterCups() + 1));
-
-  setTimeout(() => paintWaterCups(), 0);
-  return card;
-}
-
-// Current count shown in the stepper
-function getWaterCups() {
-  const el = document.getElementById('waterCupsVal');
-  if (!el) return WATER_CUPS_DEFAULT;
-  const n = parseInt(el.textContent, 10);
-  return isNaN(n) ? WATER_CUPS_DEFAULT : n;
-}
-
-// Set the count (clamped 0–6) and fire a change so autosave + the day chip update
-function setWaterCups(n, silent) {
-  const el = document.getElementById('waterCupsVal');
-  if (!el) return;
-  n = Math.max(0, Math.min(WATER_CUPS_MAX, parseInt(n, 10) || 0));
-  el.textContent = n;
-  paintWaterCups();
-  if (!silent) {
-    el.dispatchEvent(new Event('change', { bubbles: true }));   // triggers autosave
-    updateDaySummaryChip();
-  }
-}
-
-// Repaint the cup row and grey out a stepper button at either end
-function paintWaterCups() {
-  const n = getWaterCups();
-  const vis = document.getElementById('waterCupsVis');
-  if (vis) Array.from(vis.children).forEach((c, i) => c.classList.toggle('filled', i < n));
-  const minus = document.getElementById('waterMinus');
-  const plus  = document.getElementById('waterPlus');
-  if (minus) minus.disabled = n <= 0;
-  if (plus)  plus.disabled  = n >= WATER_CUPS_MAX;
-}
-
 /* ── Grouped single practices (side-by-side rows in Today's Entry) ── */
 
 // Which practices sit together in one row, and how each column is labelled.
@@ -5560,29 +5205,19 @@ const PRACTICE_GROUPS = [
   { key: 'sunday', title: 'Sunday Grooming & Care', icon: '🧼',
     sub: 'Weekly upkeep — kept for the Sunday it belongs to',
     ids: ['trimNailsCut', 'takeSupplements'] },
-  { key: 'prayers', title: 'Prayers & Devotion', icon: '📿',
-    sub: 'Rate each prayer’s intensity; note the Shabad you recited',
-    ids: ['sumiranPapaji', 'morningPrayer', 'eveningPrayer', 'reciteShabad'] },
+  // 'prayers' (Prayers & Devotion) removed 2027-01-02 — its practices are retired;
+  // meditation and Sumiran are asked in the Daily Reflection instead.
   // 'breaks' (Movement Breaks) and 'desk' (Inbox & Curiosity) removed 2026-12-18 —
   // their practices are retired, so the cards no longer have anything to show.
   // 'work' (Productive Work Hours) removed 2026-12-18 — the deep-work blocks are
-  // retired; what you worked on is captured in Small Goals for Today instead.
-  { key: 'connect', title: 'People & Connection', icon: '🫂',
-    sub: 'Reach out and stay close to the people who matter',
-    ids: ['callWifey', 'calledFriend', 'familyTime'] },
+  // retired; what you worked on is captured in Goals for Today instead.
+  // 'connect' (People & Connection) removed 2027-01-02 — its practices are retired.
   // 'night' (Wind Down for the Night) removed 2026-12-18 — its practices are
   // retired, and Brushed teeth moved to the Daily Reflection.
 ];
 const PRACTICE_CELL_META = {
-  sumiranPapaji:     { name: 'Sumiran - Guru\'s Grace, Wisdom, Love, Family, Health, Prosperity', icon: '🙏' },
   trimNailsCut:      { name: 'Trim & Nails',    icon: '✂️' },
   takeSupplements:   { name: 'Supplements',     icon: '💊' },
-  morningPrayer:     { name: 'Morning Prayer',  icon: '🌅' },
-  eveningPrayer:     { name: 'Evening Prayer',  icon: '🌆' },
-  reciteShabad:      { name: 'Recite Shabad',   icon: '📿' },
-  callWifey:         { name: 'Call Wifey',      icon: '💕' },
-  calledFriend:      { name: 'Called a Friend', icon: '📞' },
-  familyTime:        { name: 'Family Time',     icon: '👨‍👩‍👧' },
 };
 
 // Hide a whole grouped-practice card when every cell inside it is hidden
@@ -5596,6 +5231,17 @@ function updateGroupedCardVisibility() {
     cells.forEach(c => { if (c.style.display !== 'none') anyVisible = true; });
     block.style.display = anyVisible ? '' : 'none';
   });
+  // With nothing to tick today (e.g. Sunday-only practices on a weekday), hide
+  // the whole Daily Practices card and its quick-jump dot.
+  const list = document.getElementById('dailyChecklist');
+  const sec  = document.getElementById('sec-practices');
+  if (list && sec) {
+    const any = Array.from(list.children).some(c =>
+      !c.classList.contains('practice-section-header') && c.style.display !== 'none');
+    sec.style.display = any ? '' : 'none';
+    const dot = document.querySelector('.rail-dot[data-target="sec-practices"]');
+    if (dot) dot.style.display = any ? '' : 'none';
+  }
 }
 
 // One card holding a titled row of practice cells (see PRACTICE_GROUPS).
@@ -5726,8 +5372,7 @@ function buildPracticeCell(item) {
   return cell;
 }
 
-/* ── Mind & Self-Discipline slot table ── */
-/* ── Mind & Self-Discipline practice manager (Goals tab) ── */
+/* ── Mind & Self-Discipline list (Goals tab) ── */
 let mindEditingIdx = -1;
 
 function renderMindManager() {
@@ -5735,10 +5380,7 @@ function renderMindManager() {
   if (!el) return;
   const list = getMindPractices();
 
-  let html = '<div class="card">';
-  html += '<h2>🧠 Manage Mind &amp; Self-Discipline Practices</h2>';
-  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">Add, edit, remove and reorder the practices in the Mind &amp; Self-Discipline table on the Today tab. The order here is the order they appear there.</p>';
-
+  let html = '';
   // Add form
   html += '<div class="mind-add-row">';
   html += '<input type="text" id="mindNewLabel" placeholder="New practice name…" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addMindPractice();}">';
@@ -5771,18 +5413,13 @@ function renderMindManager() {
     }
   });
   html += '</div>';
-  html += '<p style="color:var(--soft); font-size:0.82em; font-style:italic; margin-top:12px; margin-bottom:0;">Deleting a practice hides it going forward; past entries keep their recorded data.</p>';
-  html += '</div>';
   el.innerHTML = html;
 }
 
 function mindGenId() { return 'mind_' + Date.now() + '_' + Math.floor(Math.random() * 9999); }
 
-// Apply a change to the mind practice list, then refresh everything that depends on it
 function refreshAfterMindChange() {
   applyMindPractices();
-  buildMindSlotTable();
-  loadEntry();          // re-fill the Today form's mind Yes/No marks from the saved entry
   renderMindManager();
 }
 
@@ -5820,7 +5457,7 @@ function deleteMindPractice(idx) {
   const list = getMindPractices();
   if (!list[idx]) return;
   if (list.length <= 1) { alert('At least one practice must remain.'); return; }
-  if (!confirm('Delete "' + list[idx].label + '"? Past entries keep their data, but it will no longer be tracked.')) return;
+  if (!confirm('Delete "' + list[idx].label + '" from the list?')) return;
   list.splice(idx, 1);
   setMindPractices(list);
   mindEditingIdx = -1;
@@ -5835,44 +5472,6 @@ function moveMindPractice(idx, dir) {
   setMindPractices(list);
   mindEditingIdx = -1;
   refreshAfterMindChange();
-}
-
-function buildMindSlotTable() {
-  const el = document.getElementById('mindSlotTable');
-  if (!el) return;
-  const items = getMindItems();
-
-  let html = '<div class="mind-table-wrap"><table class="mind-table"><thead><tr>';
-  html += '<th class="mind-col-practice">Practice</th>';
-  html += '<th class="mind-col-state">Did you?</th>';
-  html += '</tr></thead><tbody>';
-
-  items.forEach(item => {
-    // id="pitem_…" so setPracticeState, scrollToPractice and the "don't miss
-    // twice" chips treat these exactly like the Body & Rhythm practices.
-    html += '<tr id="pitem_' + item.id + '" class="mind-row">';
-    html += '<td class="mind-col-practice"><div class="mind-practice-label">' + esc(item.label);
-    if (item.hint) html += '<span class="mind-hint">' + esc(item.hint) + '</span>';
-    html += '</div></td>';
-    html += '<td class="mind-col-state"><div class="ptog-wrap mind-tog">'
-          + '<button type="button" class="ptog-btn ptog-yes" id="ptog_yes_' + item.id + '" '
-          +   'title="Yes — upheld today" onclick="clickMindToggle(\'' + item.id + '\',\'yes\')">✓</button>'
-          + '<button type="button" class="ptog-btn ptog-no" id="ptog_no_' + item.id + '" '
-          +   'title="No — slipped today" onclick="clickMindToggle(\'' + item.id + '\',\'no\')">✗</button>'
-          + '</div></td>';
-    html += '</tr>';
-  });
-
-  html += '</tbody></table></div>';
-  el.innerHTML = html;
-}
-
-// Tap Yes / No in the Mind table — tapping the active one clears it back to unfilled
-function clickMindToggle(itemId, want) {
-  const btn = document.getElementById('ptog_' + want + '_' + itemId);
-  if (!btn) return;
-  setPracticeState(itemId, btn.classList.contains('active') ? null : want);
-  debounce(autosave, 600)();
 }
 
 // A Mind practice's state for a saved entry: 'yes' | 'no' | null (not filled).
@@ -6078,25 +5677,8 @@ function readForm() {
     monthPlan:      document.getElementById('monthPlanText').value,
     weekPlan:       document.getElementById('weekPlanText').value,
     weekReflection: document.getElementById('weekReflectionText').value,
-    mealNotes: (() => {
-      const notes = {};
-      ['breakfast','morningSnack','lunch','eveningSnack','dinner'].forEach(k => {
-        const el = document.getElementById('mealNote_' + k);
-        if (el) notes[k] = el.value.trim();
-      });
-      return notes;
-    })(),
-    mealRating: (() => {
-      const rating = {};
-      ['breakfast','morningSnack','lunch','eveningSnack','dinner'].forEach(k => {
-        const likeBtn    = document.getElementById('mealLike_'    + k);
-        const dislikeBtn = document.getElementById('mealDislike_' + k);
-        if (likeBtn && likeBtn.classList.contains('active'))         rating[k] = 'like';
-        else if (dislikeBtn && dislikeBtn.classList.contains('active')) rating[k] = 'dislike';
-        else rating[k] = '';
-      });
-      return rating;
-    })(),
+    mealNotes: {},    // meals are edited in the Weekly Food Log — carried over below
+    mealRating: {},
     noReasons: (() => {
       const reasons = {};
       DAILY_ITEMS.filter(i => i.noReason).forEach(i => {
@@ -6107,21 +5689,34 @@ function readForm() {
     })(),
     actual: document.getElementById('actualText').value,
     grateful: document.getElementById('gratefulText').value,
-    helped:  document.getElementById('helpedText').value,
+    helpedSomeone: document.getElementById('helpedChk').checked,
+    helped:  document.getElementById('helpedText').value.trim(),
     apology: document.getElementById('apologyText').value,
     lesson: document.getElementById('lessonText').value,
     share:  document.getElementById('shareText').value,
     specialEvent: (() => { const el = document.getElementById('specialEventChk'); return !!(el && el.checked); })(),
     specialEventText: (() => { const el = document.getElementById('specialEventText'); return el ? el.value.trim() : ''; })(),
+    nutritiousFood: (() => { const el = document.getElementById('nutritiousFoodChk'); return !!(el && el.checked); })(),
+    nutritiousFoodText: (() => { const el = document.getElementById('nutritiousFoodText'); return el ? el.value.trim() : ''; })(),
+    enoughWater: (() => { const el = document.getElementById('enoughWaterChk'); return !!(el && el.checked); })(),
+    enoughWaterText: (() => { const el = document.getElementById('enoughWaterText'); return el ? el.value.trim() : ''; })(),
     outsideFood: (() => { const el = document.getElementById('outsideFoodChk'); return !!(el && el.checked); })(),
     outsideFoodText: (() => { const el = document.getElementById('outsideFoodText'); return el ? el.value.trim() : ''; })(),
     unwell: (() => { const el = document.getElementById('unwellChk'); return !!(el && el.checked); })(),
     unwellText: (() => { const el = document.getElementById('unwellText'); return el ? el.value.trim() : ''; })(),
     nsfwSlip: (() => { const el = document.getElementById('nsfwSlipChk'); return !!(el && el.checked); })(),
     nsfwSlipText: (() => { const el = document.getElementById('nsfwSlipText'); return el ? el.value.trim() : ''; })(),
+    gotAngry: (() => { const el = document.getElementById('gotAngryChk'); return !!(el && el.checked); })(),
+    gotAngryText: (() => { const el = document.getElementById('gotAngryText'); return el ? el.value.trim() : ''; })(),
     sixPack: (() => { const el = document.getElementById('sixPackChk'); return !!(el && el.checked); })(),
     sixPackText: (() => { const el = document.getElementById('sixPackText'); return el ? el.value.trim() : ''; })(),
     wakeSunrise: (() => { const el = document.getElementById('wakeSunriseChk'); return !!(el && el.checked); })(),
+    morningMeditation: (() => { const el = document.getElementById('morningMeditationChk'); return !!(el && el.checked); })(),
+    morningMeditationText: (() => { const el = document.getElementById('morningMeditationText'); return el ? el.value.trim() : ''; })(),
+    eveningMeditation: (() => { const el = document.getElementById('eveningMeditationChk'); return !!(el && el.checked); })(),
+    eveningMeditationText: (() => { const el = document.getElementById('eveningMeditationText'); return el ? el.value.trim() : ''; })(),
+    sumiran: (() => { const el = document.getElementById('sumiranChk'); return !!(el && el.checked); })(),
+    sumiranText: (() => { const el = document.getElementById('sumiranText'); return el ? el.value.trim() : ''; })(),
     brushNight: (() => { const el = document.getElementById('brushNightChk'); return !!(el && el.checked); })(),
     sleepAmount: (() => { const el = document.getElementById('sleepAmountChk'); return !!(el && el.checked); })(),
     sleepAmountText: (() => { const el = document.getElementById('sleepAmountText'); return el ? el.value.trim() : ''; })(),
@@ -6129,6 +5724,12 @@ function readForm() {
     leisureText: (() => { const el = document.getElementById('leisureText'); return el ? el.value.trim() : ''; })(),
     familyTime: (() => { const el = document.getElementById('familyTimeChk'); return !!(el && el.checked); })(),
     familyTimeText: (() => { const el = document.getElementById('familyTimeText'); return el ? el.value.trim() : ''; })(),
+    laughed: (() => { const el = document.getElementById('laughedChk'); return !!(el && el.checked); })(),
+    laughedText: (() => { const el = document.getElementById('laughedText'); return el ? el.value.trim() : ''; })(),
+    respectful: (() => { const el = document.getElementById('respectfulChk'); return !!(el && el.checked); })(),
+    respectfulText: (() => { const el = document.getElementById('respectfulText'); return el ? el.value.trim() : ''; })(),
+    diplomatic: (() => { const el = document.getElementById('diplomaticChk'); return !!(el && el.checked); })(),
+    diplomaticText: (() => { const el = document.getElementById('diplomaticText'); return el ? el.value.trim() : ''; })(),
     yesNotes: (() => {
       const notes = {};
       DAILY_ITEMS.filter(i => i.yesNote).forEach(i => {
@@ -6148,6 +5749,11 @@ function readForm() {
   // Previously-stored entry for this date — used to preserve retired practices'
   // records, which have no form controls to read from anymore.
   const _prevEntry = getAllEntries()[entry.date] || null;
+  // The Weekly Food Log saves meals straight into the stored entry, so keep those
+  FOOD_MEALS.forEach(m => {
+    entry.mealNotes[m.key]  = (_prevEntry && _prevEntry.mealNotes && _prevEntry.mealNotes[m.key]) || '';
+    entry.mealRating[m.key] = mealRatingOf(_prevEntry, m.key);
+  });
   DAILY_ITEMS.forEach(i => {
     if (i.retired) {
       // Retired practice: no toggle is rendered, so carry over any past records
@@ -6160,25 +5766,20 @@ function readForm() {
         });
       }
       if (_prevEntry && _prevEntry.dailyNo && _prevEntry.dailyNo[i.id]) entry.dailyNo[i.id] = true;
-      return;
-    }
-    if (i.mindSlot) {
-      // Mind item: a plain Yes / No for the whole day, stored like every other
-      // yes/no practice (was a 0–5 rating until 2026-12-18)
-      const my = document.getElementById('ptog_yes_' + i.id);
-      const mn = document.getElementById('ptog_no_' + i.id);
-      entry.daily[i.id] = !!(my && my.classList.contains('active'));
-      if (mn && mn.classList.contains('active')) entry.dailyNo[i.id] = true;
+      if (i.mindSlot && _prevEntry && _prevEntry.mindSlots) entry.mindSlots = _prevEntry.mindSlots;   // oldest format
+      // The notes written beside it have no input either — carry them over too.
+      // (Shabads were once stored weekly, as entry.weekShabad.)
+      if (_prevEntry) {
+        const oldNote = (_prevEntry.yesNotes && _prevEntry.yesNotes[i.id])
+                     || (i.id === 'reciteShabad' && _prevEntry.weekShabad);
+        if (oldNote) entry.yesNotes[i.id] = oldNote;
+        const oldReason = _prevEntry.noReasons && _prevEntry.noReasons[i.id];
+        if (oldReason) entry.noReasons[i.id] = oldReason;
+      }
       return;
     }
     if (i.rateOnly) {
       entry.daily[i.id + 'Rating'] = getStarRating(i.id);
-      return;
-    }
-    // Water cups: no per-occasion toggle — derive from the single count
-    const waterIdx = WATER_SUMIRAN_IDS.indexOf(i.id);
-    if (waterIdx !== -1) {
-      entry.daily[i.id] = waterIdx < getWaterCups();
       return;
     }
     const yBtn = document.getElementById('ptog_yes_' + i.id);
@@ -6192,6 +5793,11 @@ function readForm() {
       entry.daily[i.id + '_' + sub.id] = getStarRating(i.id + '_' + sub.id);
     });
   });
+  // Records of Mind practices since deleted from the list — keep those as well
+  if (_prevEntry) {
+    Object.keys(_prevEntry.daily || {}).forEach(k => { if (!(k in entry.daily)) entry.daily[k] = _prevEntry.daily[k]; });
+    Object.keys(_prevEntry.dailyNo || {}).forEach(k => { if (!DAILY_ITEM_MAP[k]) entry.dailyNo[k] = _prevEntry.dailyNo[k]; });
+  }
   entry.weeklyNotes = {};
   WEEKLY_ITEMS.forEach(i => {
     const c = document.getElementById('chk_' + i.id);
@@ -6229,7 +5835,14 @@ function writeForm(entry) {
   renderAdHocMeds();
   document.getElementById('actualText').value = entry.actual || '';
   document.getElementById('gratefulText').value = entry.grateful || '';
-  document.getElementById('helpedText').value = entry.helped || '';
+  // Helped someone
+  {
+    const isMarked = isHelpedOn(entry);
+    const hpTxt = document.getElementById('helpedText');
+    document.getElementById('helpedChk').checked = isMarked;
+    hpTxt.value = entry.helped || '';
+    hpTxt.style.display = isMarked ? '' : 'none';
+  }
   document.getElementById('apologyText').value = entry.apology || '';
   // Yes-note fields (restore value and visibility)
   // Backward-compat: old entries stored "Made someone happy" detail in entry.kindness
@@ -6273,6 +5886,28 @@ function writeForm(entry) {
       seTxt.style.display = isMarked ? '' : 'none';
     }
   }
+  // Nutritious food
+  {
+    const nfChk = document.getElementById('nutritiousFoodChk');
+    const nfTxt = document.getElementById('nutritiousFoodText');
+    if (nfChk && nfTxt) {
+      const isMarked = entry.nutritiousFood === true;
+      nfChk.checked = isMarked;
+      nfTxt.value = entry.nutritiousFoodText || '';
+      nfTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Sufficient water
+  {
+    const ewChk = document.getElementById('enoughWaterChk');
+    const ewTxt = document.getElementById('enoughWaterText');
+    if (ewChk && ewTxt) {
+      const isMarked = entry.enoughWater === true;
+      ewChk.checked = isMarked;
+      ewTxt.value = entry.enoughWaterText || '';
+      ewTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
   // Outside food
   {
     const ofChk = document.getElementById('outsideFoodChk');
@@ -6306,7 +5941,19 @@ function writeForm(entry) {
       nsTxt.style.display = isMarked ? '' : 'none';
     }
   }
-  // Six pack abs goal
+  // Got angry
+  {
+    const gaChk = document.getElementById('gotAngryChk');
+    const gaTxt = document.getElementById('gotAngryText');
+    if (gaChk && gaTxt) {
+      const isMarked = entry.gotAngry === true;
+      gaChk.checked = isMarked;
+      gaTxt.value = entry.gotAngryText || '';
+      gaTxt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Exercise — stored under the 'sixPack' key from when this was the
+  // "six pack abs goal" question (renamed 2027-01-02), so old entries still load
   {
     const spChk = document.getElementById('sixPackChk');
     const spTxt = document.getElementById('sixPackText');
@@ -6322,6 +5969,29 @@ function writeForm(entry) {
   {
     const wsChk = document.getElementById('wakeSunriseChk');
     if (wsChk) wsChk.checked = isWakeSunriseOn(entry);
+  }
+  // Morning & evening meditation
+  ['morningMeditation', 'eveningMeditation'].forEach(key => {
+    const mdChk = document.getElementById(key + 'Chk');
+    const mdTxt = document.getElementById(key + 'Text');
+    if (mdChk && mdTxt) {
+      const isMarked = entry[key] === true;
+      mdChk.checked = isMarked;
+      mdTxt.value = entry[key + 'Text'] || '';
+      mdTxt.style.display = isMarked ? '' : 'none';
+    }
+  });
+  // Sumiran (was a daily practice until 2027-01-02, so fall back to the old
+  // entry.daily record for past days)
+  {
+    const smChk = document.getElementById('sumiranChk');
+    const smTxt = document.getElementById('sumiranText');
+    if (smChk && smTxt) {
+      const isMarked = isSumiranOn(entry);
+      smChk.checked = isMarked;
+      smTxt.value = entry.sumiranText || '';
+      smTxt.style.display = isMarked ? '' : 'none';
+    }
   }
   // Brushed teeth at night — reflection checkbox (was a daily practice until
   // 2026-12-18, so fall back to the old entry.daily record for past days)
@@ -6362,13 +6032,40 @@ function writeForm(entry) {
       fmTxt.style.display = isMarked ? '' : 'none';
     }
   }
-  DAILY_ITEMS.forEach(i => {
-    if (i.mindSlot) {
-      // Yes / No for the day — mindStateOf also maps the old star ratings
-      // (and the even older per-slot ticks) onto Yes / No.
-      setPracticeState(i.id, mindStateOf(entry, i.id));
-      return;
+  // Laughed through the day
+  {
+    const chk = document.getElementById('laughedChk');
+    const txt = document.getElementById('laughedText');
+    if (chk && txt) {
+      const isMarked = entry.laughed === true;
+      chk.checked = isMarked;
+      txt.value = entry.laughedText || '';
+      txt.style.display = isMarked ? '' : 'none';
     }
+  }
+  // Dignity & respect
+  {
+    const chk = document.getElementById('respectfulChk');
+    const txt = document.getElementById('respectfulText');
+    if (chk && txt) {
+      const isMarked = entry.respectful === true;
+      chk.checked = isMarked;
+      txt.value = entry.respectfulText || '';
+      txt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  // Diplomatic & indirect
+  {
+    const chk = document.getElementById('diplomaticChk');
+    const txt = document.getElementById('diplomaticText');
+    if (chk && txt) {
+      const isMarked = entry.diplomatic === true;
+      chk.checked = isMarked;
+      txt.value = entry.diplomaticText || '';
+      txt.style.display = isMarked ? '' : 'none';
+    }
+  }
+  DAILY_ITEMS.forEach(i => {
     if (i.rateOnly) {
       let rating = (entry.daily && entry.daily[i.id + 'Rating']);
       // Backward-compat: legacy boolean → 5 stars if true, 0 if false/missing
@@ -6378,8 +6075,6 @@ function writeForm(entry) {
       setStarRating(i.id, rating);
       return;
     }
-    // Water cups are restored once, from the count, after this loop
-    if (WATER_SUMIRAN_IDS.includes(i.id)) return;
     const val    = entry.daily && entry.daily[i.id];
     const isNo   = !!(entry.dailyNo && entry.dailyNo[i.id]);
     // Backward-compat: old entries store false without dailyNo → treat as unfilled
@@ -6468,22 +6163,6 @@ function writeForm(entry) {
   if (wrc) wrc.style.display = isSunday(_dateVal)  ? 'block' : 'none';
   document.getElementById('weekPlanText').value       = entry.weekPlan       || '';
   document.getElementById('weekReflectionText').value = entry.weekReflection || '';
-  // Meal notes + like/dislike rating
-  ['breakfast','morningSnack','lunch','eveningSnack','dinner'].forEach(k => {
-    const el         = document.getElementById('mealNote_'     + k);
-    const likeBtn    = document.getElementById('mealLike_'     + k);
-    const dislikeBtn = document.getElementById('mealDislike_'  + k);
-    const rateWrap   = document.getElementById('mealRateWrap_' + k);
-    const note = (entry.mealNotes && entry.mealNotes[k]) || '';
-    if (el) el.value = note;
-    // Determine rating: new mealRating field, with backward-compat for old mealRecommend boolean
-    let rating = (entry.mealRating && entry.mealRating[k]) || '';
-    if (!rating && entry.mealRecommend && entry.mealRecommend[k] === true) rating = 'like';
-    if (likeBtn)    likeBtn.classList.toggle('active',    rating === 'like');
-    if (dislikeBtn) dislikeBtn.classList.toggle('active', rating === 'dislike');
-    // Show the rate buttons only when a note exists
-    if (rateWrap) rateWrap.classList.toggle('has-note', note.trim().length > 0);
-  });
   // Home-only items: show only when dayType is "home"
   const _isHome = (entry.dayType || '') === 'home';
   document.querySelectorAll('.home-only-item').forEach(el => {
@@ -6510,20 +6189,14 @@ function writeForm(entry) {
       el.style.display = isNo ? '' : 'none';
     }
   });
-  // Cups of water — count the stored waterSumiran booleans. A brand-new entry
-  // has none of them set, so it starts at the default of 6.
-  setWaterCups(
-    (entry.daily && entry.daily[WATER_SUMIRAN_IDS[0]] !== undefined)
-      ? WATER_SUMIRAN_IDS.filter(id => entry.daily[id] === true).length
-      : WATER_CUPS_DEFAULT,
-    true
-  );
   renderTodayMedicines(_dateVal);
   renderBirthdayReminders(_dateVal);
   renderUpcomingEvents(_dateVal);
   renderNeverMissTwice(_dateVal);
 
   updateStreakBadges(_dateVal);
+  renderFoodEditor(_dateVal);
+  updateDaySummaryChip();
 }
 
 function saveEntry() {
@@ -7315,7 +6988,6 @@ function updateStreakBadges(refDateStr) {
   refDateStr = refDateStr || (dateEl && dateEl.value) || todayISO();
   const all = getAllEntries();
   DAILY_ITEMS.forEach(i => {
-    if (i.mindSlot) return;    // Body & Rhythm practices only — the Mind table has no badges
     const badge = document.getElementById('streak_' + i.id);
     if (!badge) return;
     const s = practiceStreak(i.id, refDateStr, all);
@@ -7612,12 +7284,20 @@ function renderDayReport(c) {
     html += '</div>';
   }
 
-  // Practices — what was done, and the Mind ratings given
-  html += '<h3 style="margin-top:18px;">Practices</h3>';
-  DAILY_ITEMS.forEach(item => {
-    if (item.retired) return;
-    if (item.mindSlot) return;                       // listed separately below
-    if (!isPracticeApplicable(item, entry, dateStr)) return;
+  // Food eaten
+  const eaten = FOOD_MEALS.filter(m => ((entry.mealNotes && entry.mealNotes[m.key]) || '').trim());
+  if (eaten.length) {
+    html += '<h3 style="margin-top:18px;">Food</h3>';
+    eaten.forEach(m => {
+      html += '<div style="padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
+            + '<strong>' + m.label + ':</strong> ' + esc(entry.mealNotes[m.key]) + '</div>';
+    });
+  }
+
+  // Practices — what was done
+  const dayItems = DAILY_ITEMS.filter(i => isPracticeApplicable(i, entry, dateStr));
+  if (dayItems.length) html += '<h3 style="margin-top:18px;">Practices</h3>';
+  dayItems.forEach(item => {
     const isYes = entry.daily && entry.daily[item.id] === true;
     const isNo  = entry.dailyNo && entry.dailyNo[item.id];
     const stateIcon = isYes
@@ -7625,50 +7305,41 @@ function renderDayReport(c) {
       : isNo
         ? '<span title="Not done" style="color:#c0552a;font-size:1em;margin-right:6px;">✗</span>'
         : '<span title="Not filled" style="color:var(--soft);font-size:1em;margin-right:6px;">?</span>';
-    // Append meal note inline if this item has one
-    const mealNote = item.mealKey && entry.mealNotes && entry.mealNotes[item.mealKey];
-    const yesNote  = isYes && entry.yesNotes && entry.yesNotes[item.id];
-    const extra = mealNote || yesNote;
+    const extra = isYes && entry.yesNotes && entry.yesNotes[item.id];
     html += '<div style="padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
           + stateIcon + esc(item.label)
           + (extra ? ' <span style="color:var(--soft); font-style:italic; font-size:0.85em;">— ' + esc(extra) + '</span>' : '')
           + '</div>';
   });
 
-  const mindItems = DAILY_ITEMS.filter(i => i.mindSlot && !i.retired);
-  if (mindItems.length) {
-    html += '<h3 style="margin-top:18px;">Mind &amp; Self-Discipline</h3>';
-    mindItems.forEach(item => {
-      const state = mindStateOf(entry, item.id);
-      const stateIcon = state === 'yes'
-        ? '<span title="Upheld" style="color:var(--good);font-size:1em;margin-right:6px;">✓</span>'
-        : state === 'no'
-          ? '<span title="Slipped" style="color:#c0552a;font-size:1em;margin-right:6px;">✗</span>'
-          : '<span title="Not filled" style="color:var(--soft);font-size:1em;margin-right:6px;">?</span>';
-      html += '<div style="padding:5px 0; border-bottom:1px solid var(--line); font-size:0.95em;">'
-            + stateIcon + esc(item.label)
-            + '</div>';
-    });
-  }
   html += '</div>';
 
   // Reflection
   const madeHappyNote = (entry.yesNotes && entry.yesNotes.madeHappy) || entry.kindness || '';
-  if (entry.actual || entry.grateful || entry.helped || entry.lesson || madeHappyNote || entry.apology || entry.specialEvent || entry.outsideFood || entry.unwell || entry.nsfwSlip || entry.sixPack || isWakeSunriseOn(entry) || entry.sleepAmount || entry.leisure || entry.familyTime) {
+  if (entry.actual || entry.grateful || isHelpedOn(entry) || entry.lesson || madeHappyNote || entry.apology || entry.specialEvent || entry.nutritiousFood || entry.enoughWater || entry.outsideFood || entry.unwell || entry.nsfwSlip || entry.gotAngry || entry.sixPack || isWakeSunriseOn(entry) || entry.morningMeditation || entry.eveningMeditation || isSumiranOn(entry) || entry.sleepAmount || entry.leisure || entry.familyTime || entry.laughed || entry.respectful || entry.diplomatic) {
     html += '<div class="card"><h2>Reflection</h2>';
     if (isWakeSunriseOn(entry)) html += '<p><strong>🌄 Woke up before sunrise:</strong> Yes</p>';
+    if (entry.morningMeditation) html += '<p><strong>🧘 Morning meditation:</strong> ' + esc(entry.morningMeditationText || 'Yes') + '</p>';
+    if (entry.eveningMeditation) html += '<p><strong>🌙 Evening meditation:</strong> ' + esc(entry.eveningMeditationText || 'Yes') + '</p>';
+    if (isSumiranOn(entry)) html += '<p><strong>🙏 Sumiran:</strong> ' + esc(entry.sumiranText || 'Yes') + '</p>';
     if (entry.specialEvent) html += '<p><strong>⭐ Special event:</strong> ' + esc(entry.specialEventText || 'Yes') + '</p>';
+    if (entry.nutritiousFood) html += '<p><strong>🥗 Nutritious food:</strong> ' + esc(entry.nutritiousFoodText || 'Yes') + '</p>';
+    if (entry.enoughWater) html += '<p><strong>💧 Sufficient water:</strong> ' + esc(entry.enoughWaterText || 'Yes') + '</p>';
     if (entry.outsideFood) html += '<p><strong>🍔 Outside food:</strong> ' + esc(entry.outsideFoodText || 'Yes') + '</p>';
     if (entry.unwell) html += '<p><strong>🤒 Unwell / tired:</strong> ' + esc(entry.unwellText || 'Yes') + '</p>';
     if (entry.nsfwSlip) html += '<p><strong>🚫 NSFW slip:</strong> ' + esc(entry.nsfwSlipText || 'Yes') + '</p>';
-    if (entry.sixPack) html += '<p><strong>💪 Six pack abs goal:</strong> ' + esc(entry.sixPackText || 'Yes') + '</p>';
+    if (entry.gotAngry) html += '<p><strong>😠 Got angry:</strong> ' + esc(entry.gotAngryText || 'Yes') + '</p>';
+    if (entry.sixPack) html += '<p><strong>💪 Exercise:</strong> ' + esc(entry.sixPackText || 'Yes') + '</p>';
     if (entry.sleepAmount) html += '<p><strong>😴 Sleep:</strong> ' + esc(entry.sleepAmountText || 'Yes') + '</p>';
     if (entry.leisure) html += '<p><strong>🎬 Leisure:</strong> ' + esc(entry.leisureText || 'Yes') + '</p>';
     if (entry.familyTime) html += '<p><strong>👨‍👩‍👧 Family time:</strong> ' + esc(entry.familyTimeText || 'Yes') + '</p>';
+    if (entry.laughed) html += '<p><strong>😂 Laughed:</strong> ' + esc(entry.laughedText || 'Yes') + '</p>';
+    if (entry.respectful) html += '<p><strong>🤲 Dignity &amp; respect:</strong> ' + esc(entry.respectfulText || 'Yes') + '</p>';
+    if (entry.diplomatic) html += '<p><strong>🕊️ Diplomatic &amp; indirect:</strong> ' + esc(entry.diplomaticText || 'Yes') + '</p>';
     if (entry.actual)      html += '<p><strong>Day:</strong> ' + esc(entry.actual) + '</p>';
     if (entry.grateful)    html += '<p><strong>Grateful:</strong> ' + esc(entry.grateful).replace(/\n/g, '<br>') + '</p>';
     if (madeHappyNote)     html += '<p><strong>Made someone happy:</strong> ' + esc(madeHappyNote) + '</p>';
-    if (entry.helped)      html += '<p><strong>Helped someone:</strong> ' + esc(entry.helped).replace(/\n/g, '<br>') + '</p>';
+    if (isHelpedOn(entry)) html += '<p><strong>🤝 Helped someone:</strong> ' + esc(entry.helped || 'Yes').replace(/\n/g, '<br>') + '</p>';
     if (entry.lesson)      html += '<p><strong>Learned:</strong> ' + esc(entry.lesson) + '</p>';
     if (entry.apology)     html += '<p><strong>Apology:</strong> ' + esc(entry.apology) + '</p>';
     html += '</div>';
@@ -7701,30 +7372,9 @@ function renderPracticeTrackerHtml(dayResults, allEntries) {
   });
   html += '</tr></thead><tbody>';
 
-  // Water items are consolidated into one row
-  const WATER_IDS = WATER_SUMIRAN_IDS;
-  let waterRowInserted = false;
-
   // Data rows — one per practice
   DAILY_ITEMS.forEach(item => {
     if (item.retired) return;   // retired practices live in their own Stats card
-    // Consolidate all 6 water items into a single count row
-    if (WATER_IDS.includes(item.id)) {
-      if (waterRowInserted) return; // skip the remaining 5
-      waterRowInserted = true;
-      html += '<tr><td class="pt-practice-name" title="Cups of water">Cups of water</td>';
-      dayResults.forEach(d => {
-        const entry = allEntries[d.date];
-        if (!entry) { html += '<td><span class="pt-no-entry">—</span></td>'; return; }
-        const count = WATER_IDS.filter(id => entry.daily && entry.daily[id] === true).length;
-        const color = count === 6 ? 'var(--good)' : count === 0 ? 'var(--soft)' : 'var(--accent)';
-        html += '<td><span style="font-size:0.85em; font-weight:bold; color:' + color + ';" title="' + count + ' of 6 done">'
-              + count + '/6</span></td>';
-      });
-      html += '</tr>';
-      return;
-    }
-
     html += '<tr><td class="pt-practice-name" title="' + esc(item.label) + '">' + esc(item.label) + '</td>';
     dayResults.forEach(d => {
       const entry = allEntries[d.date];
@@ -7733,14 +7383,8 @@ function renderPracticeTrackerHtml(dayResults, allEntries) {
         return;
       }
       {
-        // Mind practices read through mindStateOf so days logged under the old
-        // star rating still show a ✓ / ✗ here.
-        const isYes = item.mindSlot
-          ? mindStateOf(entry, item.id) === 'yes'
-          : !!(entry.daily && entry.daily[item.id] === true);
-        const isNo  = item.mindSlot
-          ? mindStateOf(entry, item.id) === 'no'
-          : !!(entry.dailyNo && entry.dailyNo[item.id]);
+        const isYes = !!(entry.daily && entry.daily[item.id] === true);
+        const isNo  = !!(entry.dailyNo && entry.dailyNo[item.id]);
         if (isYes) {
           html += '<td><span class="pt-yes" title="Done">✓</span></td>';
         } else if (isNo) {
@@ -7906,15 +7550,23 @@ function renderWakeBedChartHtml(dayResults, allEntries) {
   return html;
 }
 
-function renderWeekFoodTableHtml(dayResults, allEntries) {
-  const MEALS = [
-    { key: 'breakfast',    itemId: 'homemadeBreakfast',    label: '🍳 Breakfast'       },
-    { key: 'morningSnack', itemId: 'homemadeMorningSnack', label: '🍎 Morning Snacks'  },
-    { key: 'lunch',        itemId: 'homemadeLunch',        label: '🍱 Lunch'           },
-    { key: 'eveningSnack', itemId: 'homemadeEveningSnack', label: '🥜 Evening Snacks'  },
-    { key: 'dinner',       itemId: 'homemadeDinner',       label: '🍽 Dinner'          },
-  ];
+const FOOD_MEALS = [
+  { key: 'breakfast',    label: '🍳 Breakfast' },
+  { key: 'morningSnack', label: '🍎 Morning Snacks' },
+  { key: 'lunch',        label: '🍱 Lunch' },
+  { key: 'eveningSnack', label: '🥜 Evening Snacks' },
+  { key: 'dinner',       label: '🍽 Dinner' },
+];
 
+// 'like' / 'dislike' / '' — also reads the old mealRecommend boolean
+function mealRatingOf(entry, mealKey) {
+  if (!entry) return '';
+  const rating = (entry.mealRating && entry.mealRating[mealKey]) || '';
+  if (!rating && entry.mealRecommend && entry.mealRecommend[mealKey] === true) return 'like';
+  return rating;
+}
+
+function renderWeekFoodTableHtml(dayResults, allEntries) {
   // Check if there's any food data at all this week
   const hasAny = dayResults.some(d => {
     const e = allEntries[d.date];
@@ -7924,7 +7576,7 @@ function renderWeekFoodTableHtml(dayResults, allEntries) {
   let html = '<div class="food-table-wrap">';
   html += '<table class="food-table"><thead><tr>';
   html += '<th style="width:80px;">Day</th>';
-  MEALS.forEach(m => { html += '<th>' + m.label + '</th>'; });
+  FOOD_MEALS.forEach(m => { html += '<th>' + m.label + '</th>'; });
   html += '</tr></thead><tbody>';
 
   dayResults.forEach(d => {
@@ -7935,25 +7587,17 @@ function renderWeekFoodTableHtml(dayResults, allEntries) {
     html += '<tr>';
     html += '<td class="food-meal-label" style="white-space:nowrap;">' + dayLabel + '</td>';
 
-    MEALS.forEach(meal => {
+    FOOD_MEALS.forEach(meal => {
       if (!entry) {
         html += '<td class="food-cell no-entry">—</td>';
         return;
       }
-      const isYes      = entry.daily   && entry.daily[meal.itemId]   === true;
-      const isNo       = entry.dailyNo && entry.dailyNo[meal.itemId] === true;
-      const note       = (entry.mealNotes && entry.mealNotes[meal.key] || '').trim();
-      // Rating: new mealRating ('like'/'dislike'), with backward-compat for old mealRecommend boolean
-      let rating = (entry.mealRating && entry.mealRating[meal.key]) || '';
-      if (!rating && entry.mealRecommend && entry.mealRecommend[meal.key] === true) rating = 'like';
-
-      const statusClass = isYes ? 'fs-yes' : isNo ? 'fs-no' : 'fs-open';
-      const statusIcon  = isYes ? '✓'      : isNo ? '✗'     : '·';
+      const note   = (entry.mealNotes && entry.mealNotes[meal.key] || '').trim();
+      const rating = mealRatingOf(entry, meal.key);   // no longer asked; shown for past meals
 
       html += '<td class="food-cell">';
-      html += '<span class="food-status ' + statusClass + '">' + statusIcon + '</span>';
       if (note) html += esc(note);
-      else if (!isYes && !isNo) html += '<span style="color:var(--line);">—</span>';
+      else html += '<span style="color:var(--line);">—</span>';
       if (rating === 'like')         html += ' <span title="Liked — healthy &amp; tasty!" style="font-size:0.85em;">👍</span>';
       else if (rating === 'dislike') html += ' <span title="Didn\'t like it" style="font-size:0.85em;">👎</span>';
       html += '</td>';
@@ -7970,15 +7614,102 @@ function renderWeekFoodTableHtml(dayResults, allEntries) {
   return html;
 }
 
+/* ── Weekly Food Log in Today's Entry (editable) ──
+   Shows the week of the day being viewed. Every edit is written straight into
+   that day's stored entry; readForm() carries the meals over on save. */
+let foodEditMonday = null;
+const _foodNotesPending = {};   // 'date|mealKey' → text typed but not yet saved
+
+// Pass a date to jump to its week; call with nothing to redraw the current one.
+function renderFoodEditor(dateStr) {
+  const el = document.getElementById('sec-food');
+  if (!el) return;
+  flushFoodNotes();
+  const selected = document.getElementById('entryDate').value || todayISO();
+  if (dateStr || !foodEditMonday) foodEditMonday = startOfWeekMonday(parseISODate(dateStr || selected));
+  const monday = foodEditMonday;
+  const today = todayISO();
+  const thisMonday = isoDate(startOfWeekMonday(new Date()));
+  const isCurrent = isoDate(monday) === thisMonday;
+  const all = getAllEntries();
+
+  let html = '<div class="food-log-header">';
+  html += '<h2 style="margin:0;">🥗 Weekly Food Log</h2>';
+  html += '<div class="food-log-nav"><div class="report-year-nav">';
+  html += '<button type="button" onclick="foodEditShiftWeek(-1)" title="Previous week">‹</button>';
+  html += '<span class="food-log-range">' + formatShortDateRange(monday, addDays(monday, 6))
+        + (isCurrent ? '<br><span class="flr-current">This week</span>' : '') + '</span>';
+  html += '<button type="button" onclick="foodEditShiftWeek(1)" title="Next week"'
+        + (isoDate(monday) >= thisMonday ? ' disabled style="opacity:0.35; cursor:default;"' : '') + '>›</button>';
+  html += '</div></div></div>';
+  html += '<div class="food-table-wrap" style="margin-top:12px;"><table class="food-table food-edit-table"><thead><tr><th>Day</th>';
+  FOOD_MEALS.forEach(m => { html += '<th>' + m.label + '</th>'; });
+  html += '</tr></thead><tbody>';
+
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(monday, i);
+    const date = isoDate(d);
+    const entry = all[date];
+    const locked = date > today && date !== selected;   // nothing eaten yet
+    html += '<tr class="' + (date === selected ? 'is-selected' : '') + (locked ? ' is-future' : '') + '">';
+    html += '<td class="food-meal-label">' + DAY_NAMES_SHORT[i] + ' ' + d.getDate() + '</td>';
+    FOOD_MEALS.forEach(m => {
+      const note   = (entry && entry.mealNotes && entry.mealNotes[m.key]) || '';
+      const where  = m.label.replace(/^\S+\s/, '') + ', ' + DAY_NAMES_SHORT[i] + ' ' + d.getDate();
+      html += '<td><textarea class="food-edit-note" data-date="' + date + '" data-meal="' + m.key + '" aria-label="' + where + '"'
+            + (locked ? ' disabled' : '') + '>' + esc(note) + '</textarea></td>';
+    });
+    html += '</tr>';
+  }
+  html += '</tbody></table></div>';
+  el.innerHTML = html;
+}
+
+function foodEditShiftWeek(delta) {
+  renderFoodEditor(isoDate(addDays(foodEditMonday, delta * 7)));
+}
+
+// Write what was eaten at one meal into that day's stored entry
+function saveMealNote(date, mealKey, note) {
+  const all = getAllEntries();
+  let e = all[date];
+  if (!e) {
+    if (!note) return;   // nothing to record — don't create a blank day
+    const isOpenDay = date === document.getElementById('entryDate').value;
+    e = all[date] = { date: date, daily: {}, dayType: isOpenDay ? document.getElementById('dayType').value : getDefaultDayType(date) };
+  }
+  e.mealNotes = e.mealNotes || {};
+  e.mealNotes[mealKey] = note;
+  setAllEntries(all);
+}
+
+function flushFoodNotes() {
+  const keys = Object.keys(_foodNotesPending);
+  keys.forEach(k => {
+    const [date, mealKey] = k.split('|');
+    const note = _foodNotesPending[k].replace(/\s*\n\s*/g, ' ').trim();
+    delete _foodNotesPending[k];
+    saveMealNote(date, mealKey, note);
+  });
+  return keys.length > 0;
+}
+
+// One set of listeners on the card — its contents are redrawn per week
+function setupFoodEditor() {
+  const el = document.getElementById('sec-food');
+  const saveNotes = () => { if (flushFoodNotes()) { refreshHistoryList(); showAutosaved(); } };
+  const saveNotesSoon = debounce(saveNotes, 1000);
+
+  el.addEventListener('input', ev => {
+    if (!ev.target.classList.contains('food-edit-note')) return;
+    _foodNotesPending[ev.target.dataset.date + '|' + ev.target.dataset.meal] = ev.target.value;
+    saveNotesSoon();
+  });
+  el.addEventListener('focusout', saveNotes);
+}
+
 /* ── Weekly Food Log in Data & History (navigable + downloadable) ── */
 let foodLogWeekMonday = null;
-const FOOD_LOG_MEALS = [
-  ['breakfast',    'homemadeBreakfast'],
-  ['morningSnack', 'homemadeMorningSnack'],
-  ['lunch',        'homemadeLunch'],
-  ['eveningSnack', 'homemadeEveningSnack'],
-  ['dinner',       'homemadeDinner']
-];
 
 function renderFoodLogSection() {
   const el = document.getElementById('foodLogSection');
@@ -8008,13 +7739,6 @@ function renderFoodLogSection() {
         + 'onclick="downloadFoodLogJSON()" title="Download this week\'s food log as JSON">⬇ JSON</button>';
   html += '</div></div>';
 
-  // Legend
-  html += '<p style="color:var(--soft); margin:10px 0 12px; font-size:0.9em;">';
-  html += '<span style="margin-right:14px;"><span class="food-status fs-yes" style="display:inline-block;">✓</span> At proper time</span>';
-  html += '<span style="margin-right:14px;"><span class="food-status fs-no" style="display:inline-block;">✗</span> Skipped / missed</span>';
-  html += '<span><span class="food-status fs-open" style="display:inline-block;">·</span> Not filled</span>';
-  html += '</p>';
-
   html += renderWeekFoodTableHtml(dayResults, all);
   html += '</div>';
   el.innerHTML = html;
@@ -8033,15 +7757,11 @@ function buildFoodLogData(monday) {
     const date = isoDate(d);
     const entry = all[date];
     const meals = {};
-    FOOD_LOG_MEALS.forEach(([key, itemId]) => {
-      if (!entry) { meals[key] = { status: 'no entry', food: '', rating: '' }; return; }
-      const isYes = entry.daily   && entry.daily[itemId]   === true;
-      const isNo  = entry.dailyNo && entry.dailyNo[itemId] === true;
+    FOOD_MEALS.forEach(({ key }) => {
+      if (!entry) { meals[key] = { food: '', rating: '' }; return; }
       const food  = (entry.mealNotes && entry.mealNotes[key] || '').trim();
-      let rating  = (entry.mealRating && entry.mealRating[key]) || '';
-      if (!rating && entry.mealRecommend && entry.mealRecommend[key] === true) rating = 'like';
+      const rating = mealRatingOf(entry, key);
       meals[key] = {
-        status: isYes ? 'on time' : isNo ? 'skipped' : 'not filled',
         food: food,
         rating: rating
       };
@@ -8397,11 +8117,6 @@ function renderWeekReport(c) {
   // ── Weekly Food Log ──
   html += '<div class="card">';
   html += '<h2>🥗 Weekly Food Log</h2>';
-  html += '<p style="color:var(--soft); margin-top:0; font-size:0.9em;">';
-  html += '<span style="margin-right:14px;"><span class="food-status fs-yes" style="display:inline-block;">✓</span> At proper time</span>';
-  html += '<span style="margin-right:14px;"><span class="food-status fs-no" style="display:inline-block;">✗</span> Skipped / missed</span>';
-  html += '<span><span class="food-status fs-open" style="display:inline-block;">·</span> Not filled</span>';
-  html += '</p>';
   html += renderWeekFoodTableHtml(r.dayResults, _allEntries);
   html += '</div>';
 
@@ -8430,6 +8145,7 @@ function getReflectionText(e, sec) {
   if (sec.fromYesNotes) {
     return (e.yesNotes && e.yesNotes[sec.key]) || (sec.key === 'madeHappy' ? e.kindness : '') || '';
   }
+  if (sec.key === 'helped' && !isHelpedOn(e)) return '';   // unticked — its old note no longer counts
   return e[sec.key] || '';
 }
 
@@ -9021,7 +8737,7 @@ function renderLast30DaysReport(c) {
 
   // Practice completion rate over 30 days
   const practiceStats = {};
-  DAILY_ITEMS.filter(i => !i.mindSlot && !i.retired).forEach(item => {
+  DAILY_ITEMS.filter(i => !i.retired).forEach(item => {
     let done = 0, applicable = 0;
     dayResults.forEach(d => {
       if (!d.hasEntry) return;
@@ -9055,23 +8771,39 @@ function renderLast30DaysReport(c) {
 
   // Retired practices — no longer tracked daily, but their full lifetime history
   // is preserved here so the records stay viewable. Scans ALL entries, not the range.
-  const retiredItems = DAILY_ITEMS.filter(i => i.retired);
+  const retiredItems = DAILY_ITEMS.filter(i => i.retired && !WATER_SUMIRAN_IDS.includes(i.id));
   if (retiredItems.length > 0) {
     const retiredStats = retiredItems.map(item => {
       let done = 0, recorded = 0, firstDate = null, lastDate = null;
       Object.keys(all).forEach(date => {
         const e = all[date];
         if (!e || !e.daily) return;
-        const isYes = e.daily[item.id] === true;
-        const isNo  = !!(e.dailyNo && e.dailyNo[item.id]);
+        // Mind practices go through mindStateOf, which also reads their old star ratings
+        const mind  = item.mindSlot ? mindStateOf(e, item.id) : null;
+        const isYes = item.mindSlot ? mind === 'yes' : e.daily[item.id] === true;
+        const isNo  = item.mindSlot ? mind === 'no'  : !!(e.dailyNo && e.dailyNo[item.id]);
         if (!isYes && !isNo) return;   // not recorded that day
         recorded++;
         if (isYes) done++;
         if (!firstDate || date < firstDate) firstDate = date;   // ISO dates sort lexically
         if (!lastDate  || date > lastDate)  lastDate  = date;
       });
-      return { item, done, recorded, firstDate, lastDate };
-    });
+      return { item, done, recorded, firstDate, lastDate, unit: 'days recorded' };
+    }).filter(st => !st.item.mindSlot || st.recorded > 0);   // the Mind list can hold lines that were never tracked
+    // The 6 water practices were one daily count — show them as a single row
+    {
+      const wDays = Object.keys(all).filter(date => {
+        const e = all[date];
+        return e && e.daily && WATER_SUMIRAN_IDS.some(id => e.daily[id] === true || (e.dailyNo && e.dailyNo[id]));
+      }).sort();
+      const cups = wDays.reduce((n, date) => n + WATER_SUMIRAN_IDS.filter(id => all[date].daily[id] === true).length, 0);
+      retiredStats.push({
+        item: { label: 'Cups of water (6 a day)', retiredOn: DAILY_ITEM_MAP[WATER_SUMIRAN_IDS[0]].retiredOn },
+        done: cups, recorded: wDays.length * WATER_SUMIRAN_IDS.length,
+        firstDate: wDays[0], lastDate: wDays[wDays.length - 1],
+        unit: 'cups over ' + wDays.length + ' day' + (wDays.length === 1 ? '' : 's')
+      });
+    }
     html += '<div class="card"><h2>🗄️ Retired Practices</h2>';
     html += '<p style="color:var(--soft); margin-top:0; font-size:0.88em;">No longer tracked daily — kept here so their past records stay viewable.</p>';
     retiredStats.forEach(s => {
@@ -9079,7 +8811,7 @@ function renderLast30DaysReport(c) {
       const range = s.recorded > 0 ? (s.firstDate + ' → ' + s.lastDate) : 'No records';
       html += '<div style="padding:10px 0; border-top:1px solid var(--line);">';
       html += '<div style="font-weight:600;">' + esc(s.item.label) + '</div>';
-      html += '<div class="progress-row" style="margin-top:6px;"><span>Done <span style="color:var(--soft); font-size:0.85em;">(' + s.done + '/' + s.recorded + ' days recorded)</span></span>';
+      html += '<div class="progress-row" style="margin-top:6px;"><span>Done <span style="color:var(--soft); font-size:0.85em;">(' + s.done + '/' + s.recorded + ' ' + s.unit + ')</span></span>';
       html += '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
       html += '<span class="pct">' + pct + '%</span></div>';
       html += '<div style="color:var(--soft); font-size:0.82em; margin-top:4px;">Tracked ' + esc(range)
@@ -9173,29 +8905,52 @@ function renderLast30ReflectionsHtml(dayResults, allEntries) {
 // Checkbox-style reflections from the daily entry — shown as chips on the page
 const REFLECTION_FLAGS = [
   { key: 'wakeSunrise',  emoji: '🌄', title: 'Woke up before sunrise', legacyDailyKey: 'wakeSunrise' },
+  { key: 'morningMeditation', textKey: 'morningMeditationText', emoji: '🧘', title: 'Morning meditation' },
+  { key: 'eveningMeditation', textKey: 'eveningMeditationText', emoji: '🌙', title: 'Evening meditation' },
+  { key: 'sumiran',      textKey: 'sumiranText',      emoji: '🙏', title: 'Sumiran', legacyDailyKey: 'sumiranPapaji' },
   { key: 'brushNight',   emoji: '🪥', title: 'Brushed teeth at night', legacyDailyKey: 'brushNight' },
+  // Its note is also a starrable REFLECTION_SECTIONS entry, so the book prints it there
+  { key: 'helpedSomeone', textKey: 'helped',          emoji: '🤝', title: 'Helped someone', noteInSection: true },
   { key: 'specialEvent', textKey: 'specialEventText', emoji: '⭐', title: 'Special day' },
+  { key: 'nutritiousFood', textKey: 'nutritiousFoodText', emoji: '🥗', title: 'Nutritious food' },
+  { key: 'enoughWater',  textKey: 'enoughWaterText',  emoji: '💧', title: 'Sufficient water' },
   { key: 'outsideFood',  textKey: 'outsideFoodText',  emoji: '🍔', title: 'Outside food' },
   { key: 'unwell',       textKey: 'unwellText',       emoji: '🤒', title: 'Unwell / tired' },
   { key: 'nsfwSlip',     textKey: 'nsfwSlipText',     emoji: '🚫', title: 'NSFW slip' },
-  { key: 'sixPack',      textKey: 'sixPackText',      emoji: '💪', title: 'Six pack abs goal' },
+  { key: 'gotAngry',     textKey: 'gotAngryText',     emoji: '😠', title: 'Got angry' },
+  { key: 'sixPack',      textKey: 'sixPackText',      emoji: '💪', title: 'Exercise' },
   { key: 'sleepAmount',  textKey: 'sleepAmountText',  emoji: '😴', title: 'Sleep' },
   { key: 'leisure',      textKey: 'leisureText',      emoji: '🎬', title: 'Leisure' },
   { key: 'familyTime',   textKey: 'familyTimeText',   emoji: '👨‍👩‍👧', title: 'Family time' },
+  { key: 'laughed', textKey: 'laughedText', emoji: '😂', title: 'Laughed' },
+  { key: 'respectful', textKey: 'respectfulText', emoji: '🤲', title: 'Dignity and respect' },
+  { key: 'diplomatic', textKey: 'diplomaticText', emoji: '🕊️', title: 'Diplomatic and indirect' },
 ];
 
 // Is a reflection flag ticked on this entry? A flag with legacyDailyKey also
 // honours its old home in entry.daily, so records from before it moved into the
-// Daily Reflection keep counting.
+// Daily Reflection keep counting. Once a day is saved with the checkbox, its own
+// true/false wins — so unticking it on an old day sticks.
 function reflFlagOn(entry, flag) {
   if (!entry || !flag) return false;
-  if (entry[flag.key] === true) return true;
+  if (typeof entry[flag.key] === 'boolean') return entry[flag.key];
+  // 'Helped someone' was a plain text box until 2027-01-02: a written note means yes
+  if (flag.key === 'helpedSomeone') return !!(entry.helped || '').trim();
   return !!(flag.legacyDailyKey && entry.daily && entry.daily[flag.legacyDailyKey] === true);
 }
 
 // 'Woke up before sunrise' was a daily practice until 2026-12-18
 function isWakeSunriseOn(entry) {
   return reflFlagOn(entry, { key: 'wakeSunrise', legacyDailyKey: 'wakeSunrise' });
+}
+
+// 'Sumiran' was a daily practice (sumiranPapaji) until 2027-01-02
+function isSumiranOn(entry) {
+  return reflFlagOn(entry, { key: 'sumiran', legacyDailyKey: 'sumiranPapaji' });
+}
+
+function isHelpedOn(entry) {
+  return reflFlagOn(entry, { key: 'helpedSomeone' });
 }
 
 const DAY_NAMES_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -9326,7 +9081,7 @@ function renderReflectionsBookReport(c) {
   if (flags.length) {
     html += '<div class="book-flags">';
     flags.forEach(f => {
-      const note = (entry[f.textKey] || '').trim();
+      const note = f.noteInSection ? '' : (entry[f.textKey] || '').trim();
       html += '<span class="book-flag">' + f.emoji + ' ' + f.title
             + (note ? ' — ' + esc(note) : '') + '</span>';
     });
@@ -9771,7 +9526,7 @@ function importJSON(ev) {
         if (data.__meta.calendar) setCalendarData(data.__meta.calendar);
         if (data.__meta.dietPlan) setDietPlan(data.__meta.dietPlan);
         if (data.__meta.reflectionHL) setReflectionHighlights(data.__meta.reflectionHL);
-        if (data.__meta.mindPractices) { setMindPractices(data.__meta.mindPractices); applyMindPractices(); buildMindSlotTable(); }
+        if (data.__meta.mindPractices) { setMindPractices(data.__meta.mindPractices); applyMindPractices(); renderMindManager(); }
         if (data.__meta.blogs) setBlogs(data.__meta.blogs);
         if (data.__meta.vision) setVisionItems(data.__meta.vision);
         if (data.__meta.bodyMeasurements) setBodyMeasurements(data.__meta.bodyMeasurements);
@@ -9830,7 +9585,7 @@ function showTab(name) {
   // Day-summary chip and section rail are only useful on Today
   const onToday = (name === 'today');
   setSectionRailVisible(onToday);
-  if (onToday) updateDaySummaryChip();
+  if (onToday) { renderFoodEditor(); updateDaySummaryChip(); }
   else { const c = document.getElementById('daySummaryChip'); if (c) c.classList.remove('show'); }
 }
 
@@ -9850,23 +9605,24 @@ function autosave() {
   setAllEntries(all);
   syncSpecialEventFromEntry(entry);
   refreshHistoryList();
+  showAutosaved();
+  updateDaySummaryChip();
+  renderNeverMissTwice();
+  updateStreakBadges();
+}
+
+function showAutosaved() {
   const ind = document.getElementById('autosaveIndicator');
   const t = new Date();
   const hhmm = t.getHours().toString().padStart(2,'0') + ':' + t.getMinutes().toString().padStart(2,'0');
   ind.textContent = '✓ Autosaved at ' + hhmm;
   ind.style.opacity = '1';
   setTimeout(() => { ind.style.opacity = '0'; }, 3000);
-  updateDaySummaryChip();
-  renderNeverMissTwice();
-  updateStreakBadges();
-  if (entry.daily && entry.daily.calledFriend === true && entry.calledFriends && entry.calledFriends.length > 0) {
-    updateLastCalledOn(entry.calledFriends, entry.date);
-  }
 }
 
 function setupAutosave() {
   const debouncedSave = debounce(autosave, 1500);
-  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','outsideFoodText','unwellText','nsfwSlipText','sixPackText','sleepAmountText','leisureText','familyTimeText'];
+  const ids = ['dayType','dayMood','wakeTime','bedTime','screenTime','monthPlanText','weekPlanText','weekReflectionText','actualText','gratefulText','helpedText','apologyText','lessonText','shareText','specialEventText','nutritiousFoodText','enoughWaterText','outsideFoodText','unwellText','nsfwSlipText','gotAngryText','sixPackText','morningMeditationText','eveningMeditationText','sumiranText','sleepAmountText','leisureText','familyTimeText','laughedText','respectfulText','diplomaticText'];
   ids.forEach(id => document.getElementById(id).addEventListener('input', debouncedSave));
   ['dailyChecklist','weeklyChecklist','monthlyChecklist'].forEach(cId => {
     document.getElementById(cId).addEventListener('change', debouncedSave);
@@ -10626,17 +10382,6 @@ function getMppSelected(itemId) {
 function setMppSelected(itemId, names) {
   _mppSelections[itemId] = (names || []).slice();
   renderMppChips(itemId);
-}
-
-function updateLastCalledOn(names, dateStr) {
-  if (!names || names.length === 0) return;
-  const list = getSocial();
-  let changed = false;
-  names.forEach(name => {
-    const p = list.find(x => x.name === name);
-    if (p) { p.lastCalledOn = dateStr; changed = true; }
-  });
-  if (changed) setSocial(list);
 }
 
 /* ========== SOCIAL CIRCLE ========== */
@@ -11686,6 +11431,33 @@ function onSpecialEventToggle() {
   autosave();
 }
 
+function onHelpedToggle() {
+  const chk = document.getElementById('helpedChk');
+  const txt = document.getElementById('helpedText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onNutritiousFoodToggle() {
+  const chk = document.getElementById('nutritiousFoodChk');
+  const txt = document.getElementById('nutritiousFoodText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onEnoughWaterToggle() {
+  const chk = document.getElementById('enoughWaterChk');
+  const txt = document.getElementById('enoughWaterText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
 function onOutsideFoodToggle() {
   const chk = document.getElementById('outsideFoodChk');
   const txt = document.getElementById('outsideFoodText');
@@ -11713,9 +11485,45 @@ function onNsfwSlipToggle() {
   autosave();
 }
 
+function onGotAngryToggle() {
+  const chk = document.getElementById('gotAngryChk');
+  const txt = document.getElementById('gotAngryText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
 function onSixPackToggle() {
   const chk = document.getElementById('sixPackChk');
   const txt = document.getElementById('sixPackText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onMorningMeditationToggle() {
+  const chk = document.getElementById('morningMeditationChk');
+  const txt = document.getElementById('morningMeditationText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onEveningMeditationToggle() {
+  const chk = document.getElementById('eveningMeditationChk');
+  const txt = document.getElementById('eveningMeditationText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onSumiranToggle() {
+  const chk = document.getElementById('sumiranChk');
+  const txt = document.getElementById('sumiranText');
   if (!chk || !txt) return;
   txt.style.display = chk.checked ? '' : 'none';
   if (chk.checked) setTimeout(() => txt.focus(), 50);
@@ -11734,6 +11542,33 @@ function onSleepAmountToggle() {
 function onLeisureToggle() {
   const chk = document.getElementById('leisureChk');
   const txt = document.getElementById('leisureText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onLaughedToggle() {
+  const chk = document.getElementById('laughedChk');
+  const txt = document.getElementById('laughedText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onRespectfulToggle() {
+  const chk = document.getElementById('respectfulChk');
+  const txt = document.getElementById('respectfulText');
+  if (!chk || !txt) return;
+  txt.style.display = chk.checked ? '' : 'none';
+  if (chk.checked) setTimeout(() => txt.focus(), 50);
+  autosave();
+}
+
+function onDiplomaticToggle() {
+  const chk = document.getElementById('diplomaticChk');
+  const txt = document.getElementById('diplomaticText');
   if (!chk || !txt) return;
   txt.style.display = chk.checked ? '' : 'none';
   if (chk.checked) setTimeout(() => txt.focus(), 50);
@@ -12930,11 +12765,13 @@ document.addEventListener('DOMContentLoaded', () => {
   init();
   document.getElementById('entryDate').addEventListener('change', loadEntry);
   setupAutosave();
-  // Never let an in-progress blog edit or draft die with the page.
-  window.addEventListener('beforeunload', flushBlogAutosave);
-  window.addEventListener('pagehide', flushBlogAutosave);
+  setupFoodEditor();
+  // Never let an in-progress blog edit, draft or meal note die with the page.
+  const flushPending = () => { flushBlogAutosave(); flushFoodNotes(); };
+  window.addEventListener('beforeunload', flushPending);
+  window.addEventListener('pagehide', flushPending);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushBlogAutosave();
+    if (document.visibilityState === 'hidden') flushPending();
   });
   // Live-toggle home-only practices when day type changes
   const dayTypeSel = document.getElementById('dayType');
